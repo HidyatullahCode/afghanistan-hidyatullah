@@ -2,70 +2,117 @@ import {useEffect} from "react";
 import {useLocation} from "react-router-dom";
 import {destinations,tours} from "./data";
 
-const pages={
- "/":["Afghanistan Tours | Explore Afghanistan with Local Travel Experiences","Discover Afghanistan tours, destination guides and cultural travel experiences. Explore Kabul, Bamiyan, Band-e-Amir and more. Enquire about a carefully planned trip."],
- "/tours":["Afghanistan Tour Packages | Private & Group Tours","Explore sample Afghanistan tour packages, private journeys and small-group itineraries. Compare destinations and send an enquiry about dates, availability and pricing."],
- "/destinations":["Places to Visit in Afghanistan | Destination Guides","Explore Afghanistan destination guides, from Kabul and Herat to Bamiyan, Band-e-Amir, Panjshir and Mazar-i-Sharif."],
- "/about":["About Afghanistan Tours | Discover Afghanistan Responsibly","Learn about Afghanistan Tours, destination guides and the enquiry process for exploring Afghanistan's heritage and landscapes."],
- "/guides":["Local Tour Guides in Afghanistan | Travel Planning","Learn what to ask when arranging a local tour guide in Afghanistan, including language, experience, itinerary, costs and availability."],
- "/tourism":["Afghanistan Tourism | Culture, Heritage & Landscapes","Discover Afghanistan's cultural heritage, historic cities, mountain landscapes and travel experiences."],
- "/historical-places":["Historical Places in Afghanistan | Heritage Guide","Learn about Afghanistan's historic cities, monuments and cultural heritage, including Herat, Bamiyan, Balkh and Ghazni."],
- "/gallery":["Afghanistan Travel Gallery | Landscapes & Heritage","View photographs of Afghanistan's landscapes, historic places, lakes, valleys and cultural heritage."],
- "/blog":["Afghanistan Travel Blog | Guides & Travel Ideas","Read travel information, cultural insights and practical ideas for learning about Afghanistan."],
- "/team":["Our Team | Afghanistan Tours","Learn how to contact the Afghanistan Tours team and what information to confirm about travel coordinators and local guides."],
- "/faq":["Afghanistan Travel FAQs | Tours, Visas & Planning","Read answers to common questions about Afghanistan travel planning, tour enquiries, documentation, payments and local arrangements."],
- "/contact":["Contact Afghanistan Tours | Plan Your Trip","Contact Afghanistan Tours about destinations, tour enquiries, preferred dates, group size and travel arrangements."],
- "/book":["Enquire About an Afghanistan Tour | Booking Request","Send an enquiry about an Afghanistan tour. Share your preferred dates, group size and interests so details can be confirmed."]
+const copy={
+en:{
+ "/":["Afghanistan Tours | Discover Afghanistan with Local Travel Guides","Explore Afghanistan tours, destination guides and cultural heritage. Discover Bamiyan, Band-e-Amir, Kabul and Herat, then send a travel enquiry."],
+ "/tours":["Afghanistan Tour Packages | Private & Group Tours","Compare sample Afghanistan tour itineraries, destinations and starting prices. Ask about current availability, inclusions and travel arrangements."],
+ "/destinations":["Places to Visit in Afghanistan | Travel Destination Guides","Explore Afghanistan destination guides for Bamiyan, Band-e-Amir, Kabul, Herat, Mazar-i-Sharif and more. Learn about heritage, landscapes and local travel planning."],
+ "/guides":["Tour Guides in Afghanistan | Guide & Trip Planning","Learn what to confirm when enquiring about a local guide in Afghanistan, including language, experience, itinerary, costs and arrangements."],
+ "/tourism":["Afghanistan Tourism | Culture, Landscapes & Heritage","Discover Afghanistan's historic cities, cultural heritage, mountain valleys and natural landscapes. Find destination information and travel planning ideas."],
+ "/historical-places":["Historical Places in Afghanistan | Heritage Guide","Explore information about Afghanistan's historic places, architecture and cultural heritage, including Herat, Bamiyan, Balkh and Ghazni."],
+ "/gallery":["Afghanistan Travel Photo Gallery | Landscapes & Places","Explore photographs of Afghanistan's mountains, lakes, historic architecture, valleys and cultural places."],
+ "/blog":["Afghanistan Travel Blog | Guides, Culture & Ideas","Read destination guides, cultural background and practical information to help you learn about Afghanistan and plan responsibly."],
+ "/team":["About Our Team | Afghanistan Tours","Find out how to contact Afghanistan Tours and what to verify about trip coordinators and local guides before confirming arrangements."],
+ "/faq":["Afghanistan Travel FAQ | Visas, Tours & Planning","Read travel planning FAQs about visas, local arrangements, tour enquiries, payment confirmation, cultural etiquette and current travel advice."],
+ "/about":["About Afghanistan Tours | Our Travel Information Service","Learn about Afghanistan Tours, our destination information, sample itineraries and enquiry process for exploring Afghanistan's heritage and landscapes."],
+ "/contact":["Contact Afghanistan Tours | Travel Enquiries","Contact Afghanistan Tours with your preferred destination, travel dates, group size and questions about possible travel arrangements."],
+ "/book":["Tour Enquiry | Plan an Afghanistan Tour","Send an enquiry about an Afghanistan tour. Share your preferred itinerary, dates, group size and interests for a follow-up."],
+ "/terms":["Terms & Conditions | Afghanistan Tours","Read the terms and conditions for using the Afghanistan Tours website and submitting a travel enquiry."],
+ "/privacy":["Privacy Policy | Afghanistan Tours","Learn how information submitted through Afghanistan Tours website forms and enquiries is handled."]
+},
+ps:{
+ "/":["د افغانستان سفرونه | د افغانستان سفر او ځایونه وپېژنئ","د افغانستان سفرونه، تاریخي ځایونه او کلتوري میراث وپېژنئ. بامیان، بند امیر، کابل او هرات وګورئ او د سفر غوښتنه واستوئ."],
+ "/tours":["د افغانستان سیاحتي سفرونه | شخصي او ډله‌ییز سفرونه","د افغانستان د سفرونو نمونې، ځایونه او پیل بیې پرتله کړئ. د موجودیت، خدماتو او ترتیباتو په اړه پوښتنه وکړئ."],
+ "/destinations":["په افغانستان کې د لیدو ځایونه | د سیمو لارښود","د بامیان، بند امیر، کابل، هرات او نورو سیمو په اړه معلومات، کلتوري میراث او د سفر لارښوونې ولولئ."],
+ "/guides":["په افغانستان کې د سفر لارښودان | د سفر پلان","د ځايي لارښود د ژبې، تجربې، مهالوېش، لګښتونو او ترتیباتو په اړه د پوښتنې مهم ټکي زده کړئ."],
+ "/tourism":["د افغانستان سیاحت | کلتور، منظرې او میراث","د افغانستان تاریخي ښارونه، کلتوري میراث، غرونه او طبیعي منظرې وپېژنئ."],
+ "/historical-places":["د افغانستان تاریخي ځایونه | د میراث لارښود","د افغانستان د تاریخي ځایونو، معمارۍ او کلتوري میراث په اړه معلومات ولولئ."],
+ "/gallery":["د افغانستان انځوریزه ګالري | منظرې او تاریخي ځایونه","د افغانستان د غرونو، جهیلونو، تاریخي ودانیو او درو انځورونه وګورئ."],
+ "/blog":["د افغانستان د سفر بلاګ | کلتور او لارښوونې","د افغانستان د سیمو لارښودونه، کلتوري معلومات او د سفر عملي لارښوونې ولولئ."],
+ "/faq":["د افغانستان سفر پوښتنې | ویزه، سفر او پلان","د ویزې، سفر، ځايي ترتیباتو، تادیاتو او کلتوري دودونو په اړه عامې پوښتنې ولولئ."],
+ "/about":["زموږ په اړه | د افغانستان سفرونه","د افغانستان سفرونو، د ځایونو معلوماتو، نمونوي سفرونو او د اړیکې د لارې په اړه ولولئ."],
+ "/contact":["اړیکه | د افغانستان د سفر غوښتنې","د خپلې خوښې سیمې، نېټې، د ډلې شمېر او پوښتنې له موږ سره شریکې کړئ."],
+ "/book":["د سفر غوښتنه | خپل د افغانستان سفر پلان کړئ","د افغانستان د سفر په اړه غوښتنه واستوئ او د خپلې خوښې نېټې، ډلې شمېر او علاقې شریکې کړئ."]
+},
+fa:{
+ "/":["تورهای افغانستان | کشف افغانستان و مقصدهای دیدنی","تورهای افغانستان، راهنمای مقصدها و میراث فرهنگی را کشف کنید. بامیان، بند امیر، کابل و هرات را بشناسید و درخواست سفر بفرستید."],
+ "/tours":["پکیج‌های تور افغانستان | سفرهای خصوصی و گروهی","برنامه‌های نمونه سفر افغانستان، مقصدها و قیمت آغازین را مقایسه کنید و درباره موجودیت و جزئیات سفر بپرسید."],
+ "/destinations":["جاهای دیدنی افغانستان | راهنمای مقصدهای سفر","با راهنمای مقصدهای بامیان، بند امیر، کابل، هرات و دیگر مناطق افغانستان آشنا شوید."],
+ "/guides":["راهنمایان تور در افغانستان | برنامه‌ریزی سفر","درباره زبان، تجربه، برنامه سفر، هزینه و ترتیبات راهنمای محلی پرسش‌های لازم را بدانید."],
+ "/tourism":["گردشگری افغانستان | فرهنگ، طبیعت و میراث","شهرهای تاریخی، میراث فرهنگی، دره‌های کوهستانی و مناظر طبیعی افغانستان را کشف کنید."],
+ "/historical-places":["مکان‌های تاریخی افغانستان | راهنمای میراث","درباره مکان‌های تاریخی، معماری و میراث فرهنگی افغانستان اطلاعات بخوانید."],
+ "/gallery":["گالری عکس افغانستان | طبیعت و مکان‌های دیدنی","تصاویر کوه‌ها، دریاچه‌ها، معماری تاریخی و دره‌های افغانستان را ببینید."],
+ "/blog":["وبلاگ سفر افغانستان | راهنما و فرهنگ","راهنمای مقصدها، اطلاعات فرهنگی و نکته‌های عملی برای آشنایی با افغانستان بخوانید."],
+ "/faq":["پرسش‌های سفر افغانستان | ویزا، تور و برنامه‌ریزی","پاسخ پرسش‌های رایج درباره ویزا، ترتیبات محلی، تورها و برنامه‌ریزی سفر را بخوانید."],
+ "/about":["درباره تورهای افغانستان | اطلاعات سفر","با اطلاعات مقصدها، برنامه‌های نمونه سفر و روش ارسال درخواست در وب‌سایت تورهای افغانستان آشنا شوید."],
+ "/contact":["تماس با ما | درخواست سفر افغانستان","مقصد، تاریخ سفر، تعداد مسافران و پرسش‌های خود را با تورهای افغانستان شریک کنید."],
+ "/book":["درخواست تور | برنامه‌ریزی سفر افغانستان","برای تور افغانستان درخواست بفرستید و تاریخ، تعداد مسافران و علاقه‌مندی‌های خود را شریک سازید."]
+}};
+const defaults={
+en:["Afghanistan Tours | Discover Afghanistan","Explore Afghanistan destinations, cultural heritage, sample tours and travel information."],
+ps:["د افغانستان سفرونه | افغانستان وپېژنئ","د افغانستان د ځایونو، کلتوري میراث او سفرونو په اړه معلومات ترلاسه کړئ."],
+fa:["تورهای افغانستان | کشف افغانستان","درباره مقصدها، میراث فرهنگی و سفرهای افغانستان اطلاعات دریافت کنید."]
 };
-function meta(name,content,property=false){
- const selector=property?'meta[property="'+name+'"]':'meta[name="'+name+'"]';
- let el=document.head.querySelector(selector);
- if(!el){el=document.createElement("meta");el.setAttribute(property?"property":"name",name);document.head.appendChild(el);}
- el.setAttribute("content",content);
+function setMeta(key,value,property=false){
+ const selector=property?'meta[property="'+key+'"]':'meta[name="'+key+'"]';
+ let node=document.head.querySelector(selector);
+ if(!node){node=document.createElement("meta");node.setAttribute(property?"property":"name",key);document.head.appendChild(node);}
+ node.setAttribute("content",value);
 }
-function canonical(href){
- let el=document.head.querySelector('link[rel="canonical"]');
- if(!el){el=document.createElement("link");el.rel="canonical";document.head.appendChild(el);}
- el.href=href;
+function setCanonical(url){
+ let node=document.head.querySelector('link[rel="canonical"]');
+ if(!node){node=document.createElement("link");node.rel="canonical";document.head.appendChild(node);}
+ node.href=url;
 }
-export default function SEO(){
+export default function SEO({lang="en"}){
  const {pathname}=useLocation();
  useEffect(()=>{
+  const language=copy[lang]?lang:"en";
   const path=decodeURI(pathname).replace(/\/+$/,"")||"/";
-  const parts=path.split("/");
-  let title,description;
-  if(parts[1]==="tours"&&parts[2]){
-   const tour=tours.find(x=>x.id===parts[2]);
-   title=tour?tour.title.en+" | Afghanistan Tour Package":"Afghanistan Tour Details";
-   description=tour?tour.description.en+" View tour information and enquire about dates and arrangements.":"Explore Afghanistan tour options and send an enquiry.";
-  }else if(parts[1]==="destinations"&&parts[2]){
-   const place=destinations.find(x=>x.slug===parts[2]);
-   title=place?place.name+" Afghanistan | Destination Guide":"Afghanistan Destination Guide";
-   description=place?place.description.en+" Learn about this destination and check current travel arrangements.":"Explore destination guides for Afghanistan.";
-  }else{
-   [title,description]=pages[path]||["Afghanistan Tours | Explore Afghanistan","Explore Afghanistan destinations, travel guides and tour enquiry information."];
+  const segments=path.split("/").filter(Boolean);
+  const tour=segments[0]==="tours"&&segments[1]?tours.find(item=>item.id===segments[1]):null;
+  const place=segments[0]==="destinations"&&segments[1]?destinations.find(item=>item.slug===segments[1]):null;
+  let [title,description]=copy[language][path]||defaults[language];
+  if(segments[0]==="tours"&&segments[1]){
+   title=tour?(tour.title[language]||tour.title.en)+" | "+(language==="ps"?"د افغانستان سفر":language==="fa"?"تور افغانستان":"Afghanistan Tour Package"):(language==="ps"?"د سفر جزییات":language==="fa"?"جزئیات تور":"Afghanistan Tour Details");
+   description=tour?(tour.description[language]||tour.description.en)+" "+(language==="ps"?"د سفر د نېټو او ترتیباتو په اړه پوښتنه وکړئ.":language==="fa"?"درباره تاریخ و ترتیبات سفر پرسش کنید.":"Enquire about dates and travel arrangements."):"Explore Afghanistan tour information and send an enquiry.";
+  }else if(segments[0]==="destinations"&&segments[1]){
+   title=place?(language==="ps"?place.name+" | د افغانستان ځایونه":language==="fa"?place.name+" | مقصد افغانستان":place.name+" Afghanistan | Destination Guide"):"Afghanistan Destination Guide";
+   description=place?(place.description[language]||place.description.en):"Explore destination information for Afghanistan.";
   }
   const origin=window.location.origin;
   const url=origin+path;
+  const isAdmin=path==="/admin";
   document.title=title;
-  meta("description",description);
-  meta("robots",path==="/admin"?"noindex,nofollow":"index,follow,max-image-preview:large");
-  meta("googlebot",path==="/admin"?"noindex,nofollow":"index,follow,max-image-preview:large");
-  meta("author","Afghanistan Tours");
-  meta("og:type","website",true);meta("og:site_name","Afghanistan Tours",true);
-  meta("og:title",title,true);meta("og:description",description,true);meta("og:url",url,true);
-  meta("og:image","https://upload.wikimedia.org/wikipedia/commons/e/ee/Band_Amir.jpg",true);
-  meta("twitter:card","summary_large_image");meta("twitter:title",title);
-  meta("twitter:description",description);meta("twitter:image","https://upload.wikimedia.org/wikipedia/commons/e/ee/Band_Amir.jpg");
-  canonical(url);
+  document.documentElement.lang=language;
+  document.documentElement.dir=language==="en"?"ltr":"rtl";
+  setMeta("description",description);
+  setMeta("robots",isAdmin?"noindex,nofollow":"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1");
+  setMeta("googlebot",isAdmin?"noindex,nofollow":"index,follow,max-image-preview:large");
+  setMeta("author","Afghanistan Tours");
+  setMeta("og:type","website",true);setMeta("og:site_name","Afghanistan Tours",true);
+  setMeta("og:title",title,true);setMeta("og:description",description,true);setMeta("og:url",url,true);
+  setMeta("og:image","https://upload.wikimedia.org/wikipedia/commons/e/ee/Band_Amir.jpg",true);
+  setMeta("og:locale",language==="ps"?"ps_AF":language==="fa"?"fa_AF":"en_US",true);
+  setMeta("twitter:card","summary_large_image");setMeta("twitter:title",title);
+  setMeta("twitter:description",description);setMeta("twitter:image","https://upload.wikimedia.org/wikipedia/commons/e/ee/Band_Amir.jpg");
+  setCanonical(url);
   const graph={"@context":"https://schema.org","@graph":[
-   {"@type":"TravelAgency","@id":origin+"/#organization","name":"Afghanistan Tours","url":origin,"description":"Travel information, destination guides and tour enquiry services for exploring Afghanistan.","email":"hidyatullah602@gmail.com","telephone":"+93770808269","address":{"@type":"PostalAddress","streetAddress":"Shahr-e-Naw, Ansari Square","addressLocality":"Kabul","addressCountry":"AF"}},
+   {"@type":"Organization","@id":origin+"/#organization","name":"Afghanistan Tours","url":origin,"description":"Travel information, destination guides, sample itineraries and tour enquiry information for Afghanistan.","email":"hidyatullah602@gmail.com","telephone":"+93770808269","address":{"@type":"PostalAddress","streetAddress":"Shahr-e-Naw, Ansari Square","addressLocality":"Kabul","addressCountry":"AF"}},
    {"@type":"WebSite","@id":origin+"/#website","url":origin,"name":"Afghanistan Tours","inLanguage":["en","ps","fa"],"publisher":{"@id":origin+"/#organization"}},
-   {"@type":"WebPage","@id":url+"#webpage","url":url,"name":title,"description":description,"isPartOf":{"@id":origin+"/#website"},"inLanguage":"en"}
+   {"@type":"WebPage","@id":url+"#webpage","url":url,"name":title,"description":description,"isPartOf":{"@id":origin+"/#website"},"inLanguage":language}
   ]};
+  if(segments.length>1&&["tours","destinations"].includes(segments[0])){
+   const label=tour?(tour.title[language]||tour.title.en):place?(place.name):segments[1];
+   graph["@graph"].push({"@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":1,"name":language==="ps"?"کور":language==="fa"?"خانه":"Home","item":origin+"/"},
+    {"@type":"ListItem","position":2,"name":segments[0]==="tours"?(language==="ps"?"سفرونه":language==="fa"?"تورها":"Tours"):(language==="ps"?"ځایونه":language==="fa"?"مقصدها":"Destinations"),"item":origin+"/"+segments[0]},
+    {"@type":"ListItem","position":3,"name":label,"item":url}
+   ]});
+  }
   let script=document.getElementById("site-structured-data");
   if(!script){script=document.createElement("script");script.id="site-structured-data";script.type="application/ld+json";document.head.appendChild(script);}
   script.textContent=JSON.stringify(graph);
- },[pathname]);
+ },[pathname,lang]);
  return null;
 }
