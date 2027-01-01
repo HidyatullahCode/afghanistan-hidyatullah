@@ -155,7 +155,18 @@ sitemap:{title:"نقشه وب‌سایت",intro:"برای دیدن بخش‌ها
 }
 };
 const galleryItems=[
- ["Jam","Ghazni","ghazni"],["Takht-e-Rustam","Samangan","samangan"],["Views","Nuristan","nuristan"],["Waakhan","Badakhshan","badakhshan"],["Ayno Mina","Kandahar","kandahar"],["Carpet Weaving","General","general"],["Hindu Kush Mountains","General","general"],["Afghan Food","General","general"],["Kabul","Kabul","kabul"],["Herat Friday Mosque","Herat","herat"],["Blue Mosque","Mazar-i-Sharif","mazar-i-sharif"],["Blue Mosque Doves","Mazar-i-Sharif","mazar-i-sharif"],["Meeting Locals","General","general"],["Traditional Afghan Cuisine","General","general"],["Cultural Exchange","General","general"],["Afghan Dining Experience","General","general"],["Tourist at Mazar-i-Sharif Mosque","Mazar-i-Sharif","mazar-i-sharif"],["Tourist at Darul Aman Palace","Kabul","kabul"],["Afghan Art Studio","Kabul","kabul"],["Shah-Do Shamshira Mosque","Kabul","kabul"],["Bamiyan Road Scenery","Bamiyan","bamiyan"],["Band-e-Amir National Park Entrance","Band-e-Amir","band-e-amir"],["Tourist at Band-e-Amir Lakes","Band-e-Amir","band-e-amir"],["Band-e-Amir Lakes View","Band-e-Amir","band-e-amir"],["Tourist with Guide at Mazar","Mazar-i-Sharif","mazar-i-sharif"],["Tourist Group Selfie","Kabul","kabul"],["Tourist Mountain Selfie","Bamiyan","bamiyan"],["I Love Afghanistan Sign","Mazar-i-Sharif","mazar-i-sharif"],["Tourist Group at Blue Mosque","Mazar-i-Sharif","mazar-i-sharif"],["Afghanistan Marathon","Bamiyan","bamiyan"],["Afghan Cyclist at Expo Dubai","Kabul","kabul"],["Tourist at Kabul Viewpoint","Kabul","kabul"],["Tourist Dinner in Mazar","Mazar-i-Sharif","mazar-i-sharif"],["Tourist at Babur Gardens","Kabul","kabul"],["Tourist Selfie at Airport","Kabul","kabul"],["Tourist at Panjshir Waterfall","Panjshir","panjshir"]
+ ["Panjshir Valley","Panjshir","panjshir","A view of Panjshir.jpg","Daniel Wilkinson / U.S. Department of State · Public domain","https://commons.wikimedia.org/wiki/File:A_view_of_Panjshir.jpg"],
+ ["Band-e-Amir Lakes","Band-e-Amir","band-e-amir","Band-e-Amir, Afghanistan.jpg","Carl Montgomery · CC BY 2.0","https://commons.wikimedia.org/wiki/File:Band-e-Amir,_Afghanistan.jpg"],
+ ["Band-e-Amir National Park","Band-e-Amir","band-e-amir","Band-e-Amir National Park.jpg","U.S. Department of State · Public domain","https://commons.wikimedia.org/wiki/File:Band-e-Amir_National_Park.jpg"],
+ ["Bamiyan Valley","Bamiyan","bamiyan","Bamiyan Valley from the Buddha niches.jpg","Wendy Tanner · CC BY 2.0","https://commons.wikimedia.org/wiki/File:Bamiyan_Valley_from_the_Buddha_niches.jpg"],
+ ["Takht-e Rostam","Samangan","samangan","Takht-E rostum.jpg","AhmadElhan · CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Takht-E_rostum.jpg"],
+ ["Nuristan Village","Nuristan","nuristan","Village terraced up the hillside above the Parun river, Nuristan, Afghanistan.jpg","Nuristani.com · CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Village_terraced_up_the_hillside_above_the_Parun_river,_Nuristan,_Afghanistan.jpg"],
+ ["Wakhan Corridor","Badakhshan","badakhshan","Wakhan, Tajikistan (44127130352).jpg","Ninara · CC BY 2.0","https://commons.wikimedia.org/wiki/File:Wakhan,_Tajikistan_(44127130352).jpg"],
+ ["Blue Mosque","Mazar-i-Sharif","mazar-i-sharif","Blue Mosque in Mazar-e-Sharif.jpg","ISAF Headquarters Public Affairs Office · CC BY 2.0","https://commons.wikimedia.org/wiki/File:Blue_Mosque_in_Mazar-e-Sharif.jpg"],
+ ["Herat Friday Mosque","Herat","herat","Friday Mosque in Herat, Afghanistan.jpg","Koldo Hormaza · CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Friday_Mosque_in_Herat,_Afghanistan.jpg"],
+ ["Minaret of Jam","Ghor","ghor","Minaret Jam ghor Afghanistan.jpg","AhmadElhan · CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Minaret_Jam_ghor_Afghanistan.jpg"],
+ ["Kabul Skyline","Kabul","kabul","Kabul skyline -a.jpg","Jim Kelly · CC BY 2.0","https://commons.wikimedia.org/wiki/File:Kabul_skyline_-a.jpg"],
+ ["Kabul from TV Hill","Kabul","kabul","Kabul TV Hill view.jpg","Sven Dirks · CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Kabul_TV_Hill_view.jpg"]
 ];
 const galleryTranslations={
  en:{eyebrow:"VISUAL JOURNEY",title:"Photo Gallery",intro:"Explore the breathtaking beauty of Afghanistan through our curated collection of photographs.",filter:"Filter by Destination",all:"All Destinations",showing:"Showing",photos:"photos",seoTitle:"Afghanistan Photo Gallery – Landscapes, Heritage & Culture",seo1:"Explore photographs representing Afghanistan’s historic places, mountain scenery, lakes, architecture and cultural life. Browse by destination to discover more about each region.",seo2:"Images on this page are illustrative selections from the website’s existing destination photography. Always check current access and local guidance before planning a visit.",categories:"Gallery Categories",categoryItems:["Landscapes – Mountains, valleys, lakes and natural scenery","Historical Sites – Ancient places, mosques and architecture","Cultural Life – Crafts, food, markets and traditions","People & Experiences – Travel moments and local encounters","Adventure – Outdoor scenery and exploration"],cta:"Want to learn more about a destination?",ctaText:"Explore destination guides or contact us with your travel questions.",ctaLink:"Explore destinations"},
@@ -213,20 +224,16 @@ export default function ExtraPage({page,lang}){
  <section className="section extra-section"><div className="container">
  {page==="gallery"&&(()=>{
    const g=galleryTranslations[lang]||galleryTranslations.en;
-   const categories=["Ghazni","Samangan","Nuristan","Badakhshan","Kandahar","General","Kabul","Herat","Mazar-i-Sharif","Bamiyan","Band-e-Amir","Panjshir"];
+   const categories=["Panjshir","Band-e-Amir","Bamiyan","Samangan","Nuristan","Badakhshan","Mazar-i-Sharif","Herat","Ghor","Kabul"];
    const visible=selectedGallery==="All Destinations"?galleryItems:galleryItems.filter(item=>item[1]===selectedGallery);
-   const imageFor=(slug,index)=>{
-    const found=destinations.find(d=>d.slug===slug);
-    if(found)return found.image;
-    return destinations[index%destinations.length]?.image||"";
-   };
+   const imageFor=(item)=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(item[3])+"?width=1200";
    return <div className="gallery-page">
     <div className="gallery-heading"><div className="gallery-heading-icon"><Camera size={24}/></div><div><small>{g.eyebrow}</small><h2>{g.title}</h2><p>{g.intro}</p></div></div>
     <section className="gallery-filter-panel" aria-label={g.filter}><div className="gallery-filter-title"><b>{g.filter}</b><span>{g.showing} <strong>{visible.length}</strong> {g.photos}</span></div><div className="gallery-filter-list"><button type="button" className={selectedGallery==="All Destinations"?"selected":""} onClick={()=>setSelectedGallery("All Destinations")}>{g.all}</button>{categories.map(category=><button type="button" key={category} className={selectedGallery===category?"selected":""} onClick={()=>setSelectedGallery(category)}>{category}</button>)}</div></section>
     <div className="gallery-grid gallery-photo-grid">{visible.map((item,index)=>{
       const [title,category,slug]=item;
       const destination=destinations.find(d=>d.slug===slug);
-      const photo=<article className="gallery-photo-card"><div className="gallery-photo-image"><img loading="lazy" src={imageFor(slug,index)} alt={title}/><span className="gallery-photo-view"><Camera size={15}/></span></div><div className="gallery-photo-caption"><b>{title}</b><span>{category}</span></div></article>;
+      const photo=<article className="gallery-photo-card"><div className="gallery-photo-image"><img loading="lazy" src={imageFor(item)} alt={title}/><span className="gallery-photo-view"><Camera size={15}/></span></div><div className="gallery-photo-caption"><b>{title}</b><span>{category}</span></div><a className="gallery-photo-credit" href={item[5]} target="_blank" rel="noreferrer">Photo: {item[4]}</a></article>;
       return destination?<Link to={"/destinations/"+destination.slug} key={title+"-"+index} aria-label={title+" — "+category}>{photo}</Link>:<div key={title+"-"+index}>{photo}</div>;
     })}</div>
     <section className="gallery-editorial"><small>AFGHANISTAN / VISUAL STORIES</small><h2>{g.seoTitle}</h2><p>{g.seo1}</p><p>{g.seo2}</p><h3>{g.categories}</h3><ul>{g.categoryItems.map(item=><li key={item}>{item}</li>)}</ul><div className="gallery-bottom-cta"><div><h3>{g.cta}</h3><p>{g.ctaText}</p></div><Link to="/destinations">{g.ctaLink} <ArrowRight size={16}/></Link></div></section>
