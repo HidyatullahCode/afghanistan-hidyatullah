@@ -43,7 +43,7 @@ faq:{title:"Frequently Asked Questions",intro:"Clear answers to common questions
 "What is the dress code? Modest clothing is generally advisable. Local expectations can vary by place and situation, so ask for current destination-specific guidance.",
 "Can I take photographs? Always ask permission before photographing people, private property or sensitive locations. Follow posted restrictions and local instructions.",
 "What currency is used and can I use credit cards? The Afghan afghani is the local currency. Card acceptance and access to cash can be limited, so confirm practical payment arrangements before travel."
-]}
+]},
 book:{title:"Start planning your journey",intro:"Browse the sample itineraries and send an enquiry. Your request is not a confirmed booking until details are agreed.",items:["Choose an itinerary that interests you.","Share your preferred dates, group size and questions.","Wait for availability, final pricing and arrangements to be confirmed."]},
 about:{title:"A thoughtful way to discover Afghanistan",intro:"Afghanistan Tours is a travel information and enquiry website designed to help visitors explore destinations, learn about local heritage and ask about travel arrangements.",items:["Explore destination guides, sample itineraries and travel articles in English, Pashto and Dari.","Learn what to ask about local guides, cultural visits and trip arrangements before travelling.","Send an enquiry with your preferred dates, interests, group size and questions.","Services, availability, guide assignments and final prices must be confirmed individually before any booking is accepted.","Our aim is to share useful information while respecting local communities, cultural heritage and responsible travel."]}
 },
@@ -86,7 +86,7 @@ faq:{title:"ډېرې پوښتل شوې پوښتنې",intro:"د سفر، اسنا
 "د جامو مناسب ډول څه دی؟ باحیاه او مناسبې جامې غوره دي. د سیمې او حالت له مخې تمې توپیر لري؛ د ځای ځانګړې لارښوونه وغواړئ.",
 "ایا عکسونه اخیستلی شم؟ د خلکو، شخصي ملکیت او حساسو ځایونو د عکس اخیستو مخکې اجازه وغواړئ او د عکس اخیستو محدودیتونه مراعت کړئ.",
 "کومه پیسه کارېږي او بانکي کارتونه منل کېږي؟ افغانۍ د افغانستان ملي پیسه ده. د کارت منل او نغدو پیسو ته لاسرسی محدود کېدای شي؛ مخکې یې تایید کړئ."
-]}
+]},
 book:{title:"د خپل سفر پلان پیل کړئ",intro:"نمونه‌یي سفرونه وګورئ او غوښتنه واستوئ. تر هغه بکینګ قطعي نه دی چې جزیات تایید شوي نه وي.",items:["د خپلې خوښې سفر وټاکئ.","خپلې نېټې، د ډلې شمېر او پوښتنې شریکې کړئ.","د موجودیت، وروستي قیمت او ترتیباتو تایید ته انتظار وکړئ."]} ,
 about:{title:"د افغانستان د پېژندلو یوه سنجول شوې لاره",intro:"افغانستان ټورز د سفر د معلوماتو او غوښتنو وېبپاڼه ده چې له لیدونکو سره د ځایونو په پېژندلو، د کلتوري میراث په اړه زده کړه او د سفر د ترتیباتو په اړه پوښتنو کې مرسته کوي.",items:["د انګلیسي، پښتو او دري ژبو له لارې د ځایونو لارښودونه، نمونه‌یي سفرونه او لیکنې وګورئ.","د ځايي لارښود، کلتوري لیدنو او د سفر له تایید مخکې د مهمو پوښتنو په اړه معلومات ترلاسه کړئ.","د سفر نېټه، خپلې غوښتنې، د ډلې شمېر او پوښتنې د اړیکې له لارې راولېږئ.","خدمات، بیې، موجودیت او د لارښود ټاکنه له هر بکینګ مخکې په جلا توګه تاییدېږي.","موخه مو د ځايي ټولنو، کلتوري میراث او مسؤلانه سفر په درناوي ګټور معلومات شریکول دي."]}
 },
