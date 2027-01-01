@@ -160,9 +160,10 @@ export default function ExtraPage({page,lang}){
  const isRtl=lang!=="en";
  const bookingParams=new URLSearchParams(window.location.search);
  const selectedTour=bookingParams.get("tour")||"";
+  const selectedDestination=bookingParams.get("destination")||"";
  let selectedTourData=null;
  try{selectedTourData=JSON.parse(bookingParams.get("tourData")||"null");}catch{selectedTourData=null;}
- const [bookingForm,setBookingForm]=React.useState({name:"",email:"",phone:"",nationality:"",tourType:selectedTourData?.kind==="group"?"Group Tour":selectedTourData?.kind==="solo"?"Solo Tour":selectedTourData?"Combined Tour":"",destination:selectedTourData?.places||"",groupSize:"",duration:selectedTourData?.days?selectedTourData.days+" days":"",startDate:"",message:selectedTour?"I am interested in: "+selectedTour:""});
+ const [bookingForm,setBookingForm]=React.useState({name:"",email:"",phone:"",nationality:"",tourType:selectedTourData?.kind==="group"?"Group Tour":selectedTourData?.kind==="solo"?"Solo Tour":selectedTourData?"Combined Tour":"",destination:selectedTourData?.places||selectedDestination,groupSize:"",duration:selectedTourData?.days?selectedTourData.days+" days":"",startDate:"",message:selectedTour?"I am interested in: "+selectedTour:""});
  const [bookingErrors,setBookingErrors]=React.useState([]);
  const [newsletterEmail,setNewsletterEmail]=React.useState("");
  function sendBooking(e){
