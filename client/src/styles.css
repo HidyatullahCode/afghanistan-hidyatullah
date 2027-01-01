@@ -1358,3 +1358,22 @@ input,select,textarea{max-width:100%;min-width:0}
 }
 .gallery-photo-credit:hover{color:#987746;text-decoration:underline}
 .gallery-photo-caption{padding-bottom:8px}
+
+
+/* Slightly roomier, more readable desktop navigation */
+@media (min-width: 1051px) {
+  .links {
+    gap: clamp(10px, 1.25vw, 19px);
+  }
+  .links a,.links a.active {
+    padding: 8px 10px;
+    font-size: clamp(12px, .95vw, 14px);
+  }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .links { gap: 7px 12px; }
+  .links a,.links a.active {
+    padding: 8px 9px;
+    font-size: 12px;
+  }
+}
