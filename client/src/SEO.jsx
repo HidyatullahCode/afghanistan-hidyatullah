@@ -84,8 +84,8 @@ export default function SEO({lang="en"}){
   const url=origin+path;
   const isAdmin=path==="/admin";
   document.title=title;
-  document.documentElement.lang=language;
-  document.documentElement.dir=language==="en"?"ltr":"rtl";
+  document.documentElement.lang=language==="zh"?"zh-CN":language;
+  document.documentElement.dir=["ps","fa","ar","ur"].includes(language)?"rtl":"ltr";
   setMeta("description",description);
   setMeta("robots",isAdmin?"noindex,nofollow":"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1");
   setMeta("googlebot",isAdmin?"noindex,nofollow":"index,follow,max-image-preview:large");
@@ -95,13 +95,13 @@ export default function SEO({lang="en"}){
   const shareImage=tour?.image||place?.image||"https://upload.wikimedia.org/wikipedia/commons/e/ee/Band_Amir.jpg";
   setMeta("og:image",shareImage,true);
   setMeta("og:image:alt",tour?(tour.title[language]||tour.title.en):place?place.name+" Afghanistan destination":"Afghanistan landscapes and travel destinations",true);
-  setMeta("og:locale",language==="ps"?"ps_AF":language==="fa"?"fa_AF":"en_US",true);
+  setMeta("og:locale",({en:"en_US",ps:"ps_AF",fa:"fa_AF",ru:"ru_RU",de:"de_DE",nl:"nl_NL",ar:"ar",fr:"fr_FR",zh:"zh_CN",ur:"ur_PK"})[language]||"en_US",true);
   setMeta("twitter:card","summary_large_image");setMeta("twitter:title",title);
   setMeta("twitter:description",description);setMeta("twitter:image",shareImage);
   setCanonical(url);
   const graph={"@context":"https://schema.org","@graph":[
    {"@type":"Organization","@id":origin+"/#organization","name":"Afghanistan Tours","url":origin,"description":"Travel information, destination guides, sample itineraries and tour enquiry information for Afghanistan.","image":shareImage,"email":"hidyatullah602@gmail.com","telephone":"+93770808269","address":{"@type":"PostalAddress","streetAddress":"Shahr-e-Naw, Ansari Square","addressLocality":"Kabul","addressCountry":"AF"}},
-   {"@type":"WebSite","@id":origin+"/#website","url":origin,"name":"Afghanistan Tours","inLanguage":["en","ps","fa"],"publisher":{"@id":origin+"/#organization"}},
+   {"@type":"WebSite","@id":origin+"/#website","url":origin,"name":"Afghanistan Tours","inLanguage":["en","ps","fa","ru","de","nl","ar","fr","zh-CN","ur"],"publisher":{"@id":origin+"/#organization"}},
    {"@type":"WebPage","@id":url+"#webpage","url":url,"name":title,"description":description,"isPartOf":{"@id":origin+"/#website"},"inLanguage":language}
   ]};
   if(segments.length>1&&["tours","destinations"].includes(segments[0])){
