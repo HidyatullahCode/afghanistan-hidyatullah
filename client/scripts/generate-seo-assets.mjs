@@ -17,4 +17,3 @@ if(siteUrl){
  await writeFile(resolve(publicDir,"sitemap.xml"),xml);
  console.log("Generated sitemap.xml with "+routes.length+" public routes for "+siteUrl);
 }else console.warn("Set SITE_URL to the final HTTPS domain to generate an absolute sitemap.xml.");
-}
