@@ -1211,3 +1211,35 @@ input,select,textarea{max-width:100%;min-width:0}
 .destination-highlight-list{margin-top:20px}
 @media(max-width:760px){.destination-directory{grid-template-columns:1fr}.destination-directory-cta>.container,.destination-detail-cta>.container{align-items:flex-start;flex-direction:column}.destination-directory-cta .home-primary-btn,.destination-detail-cta .home-primary-btn{width:100%;justify-content:center}.destination-seo ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.destinations-intro{padding:58px 0 48px}.destinations-intro h1{font-size:clamp(36px,10vw,50px)}.destination-directory-card .destination-image-link{height:205px}.destination-directory-content{padding:19px}.destination-directory-content h3{font-size:25px}.destination-directory-content ul{gap:7px 10px}.destination-directory-content li{font-size:11px}.destination-seo{padding:50px 0}.destination-seo ul{grid-template-columns:1fr}.destination-newsletter{align-items:flex-start;flex-direction:column;padding:20px}.destination-directory-cta,.destination-detail-cta{padding:45px 0}}
+
+
+/* Navigation spacing: distribute links across the available width */
+@media (min-width: 761px){
+  .nav-shell{width:min(1320px,calc(100% - 64px))}
+  .links{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:nowrap;
+    gap:clamp(12px,1.7vw,26px);
+    padding:15px 10px 17px;
+  }
+  .links a,.links a.active{
+    flex:0 1 auto;
+    padding:5px 4px;
+    font-size:clamp(12px,.95vw,14px);
+    line-height:1.4;
+    white-space:nowrap;
+  }
+  .links a.active:after{bottom:-10px}
+}
+@media (min-width: 761px) and (max-width: 1050px){
+  .nav-shell{width:calc(100% - 40px)}
+  .links{justify-content:center;flex-wrap:wrap;column-gap:clamp(18px,3vw,30px);row-gap:10px;padding:13px 8px 16px}
+  .links a,.links a.active{font-size:12px}
+}
+@media (max-width: 760px){
+  .links{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;row-gap:0}
+  .links a,.links a.active{min-width:0;white-space:normal;padding:13px 8px}
+}
