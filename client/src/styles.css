@@ -712,3 +712,7 @@ main{background:transparent}
 .payment-footer .payment-provider span{color:#ffc08f;font-size:13px}
 .payment-footer .payment-provider:hover{transform:translateY(-2px);background:rgba(255,255,255,.14);border-color:#ffc08f;box-shadow:0 7px 16px rgba(0,0,0,.16)}
 .payment-footer .payment-provider:focus-visible{outline:3px solid #ffc08f;outline-offset:3px}
+
+
+/* Home hero action buttons */
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:25px}.hero-actions .gold{margin-top:0}
