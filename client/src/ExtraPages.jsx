@@ -158,7 +158,7 @@ export default function ExtraPage({page,lang}){
  const data=(pages[lang]||pages.en)[page]||legalPages[lang]?.[page]||legalPages.en[page]||{title:"Information",intro:"",items:[]};
  const articleList=articles[lang]||articles.en;
  const isRtl=lang!=="en";
- const [bookingForm,setBookingForm]=React.useState({name:"",email:"",phone:"",date:"",guests:"1",message:""});
+ const selectedTour=new URLSearchParams(window.location.search).get("tour")||"";\n const [bookingForm,setBookingForm]=React.useState({name:"",email:"",phone:"",date:"",guests:"1",message:selectedTour?"I am interested in: "+selectedTour:""});
  function sendBooking(e){
   e.preventDefault();
   const body="Name: "+bookingForm.name+"\nEmail: "+bookingForm.email+"\nPhone: "+(bookingForm.phone||"Not provided")+"\nPreferred date: "+(bookingForm.date||"Flexible")+"\nGuests: "+bookingForm.guests+"\n\n"+bookingForm.message;
