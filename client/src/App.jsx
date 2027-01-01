@@ -11,7 +11,7 @@ fa:{nav:["خانه","تورها","مقصدها","درباره ما","تماس"],
 function Header({lang,setLang,t}) {
  const [open,setOpen]=useState(false);
  const close=()=>setOpen(false);
- const links=[["/",t.nav[0]],["/tours",t.nav[1]],["/destinations",t.nav[2]],["/guides",t.guides],["/tourism",t.tourism],["/gallery",t.gallery],["/blog",t.blog],["/about",t.nav[3]],["/faq",t.faq],["/contact",t.nav[4]],["#our-app","Download App"]];
+ const links=[["/",t.nav[0]],["/tours",t.nav[1]],["/destinations",t.nav[2]],["/guides",t.guides],["/gallery",t.gallery],["/blog",t.blog],["/about",t.nav[3]],["/faq",t.faq],["/contact",t.nav[4]]];
  return <header><div className="container nav-shell">
   <div className="nav-top">
    <Link className="brand" to="/" onClick={close}><span className="brand-flag" role="img" aria-label="Afghanistan flag"><i/><i/><i/><b>✦</b></span><span>AFGHANISTAN<small>TOURS & EXPERIENCES</small></span></Link>
