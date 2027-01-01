@@ -403,3 +403,102 @@ footer{background:#0b252e}
 .rtl .contact-cta{direction:rtl}
 @media(max-width:760px){.contact-layout{grid-template-columns:1fr}.contact-info{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-info article{min-width:0}.map-link{grid-column:1/-1}.contact-cta{align-items:flex-start;flex-direction:column}.contact-story{margin-top:48px}}
 @media(max-width:520px){.contact-info{grid-template-columns:1fr}.contact-page{padding-top:54px}.contact-form{padding:21px}.contact-cta>div:last-child{width:100%}.contact-cta>div:last-child a{flex:1;text-align:center}.newsletter-note{padding:22px}}
+
+
+/* 2027 visual identity: modern ocean teal, deep ink and warm coral */
+:root{
+ --green:#123B50;
+ --deep:#092B3A;
+ --gold:#F2A36B;
+ --ink:#183746;
+ --muted:#617985;
+ --paper:#F4F8FA;
+ --line:#DCE8EC;
+ color:#183746;
+ background:#F4F8FA;
+}
+body{background:var(--paper);color:var(--ink)}
+::selection{background:#B9E3E1;color:#092B3A}
+header{background:rgba(248,252,253,.94);border-bottom-color:#DCE8EC;box-shadow:0 8px 30px rgba(9,43,58,.07)}
+.brand{color:#123B50}
+.brand b{background:#123B50;border-color:#F2A36B;color:#fff;box-shadow:4px 4px 0 rgba(242,163,107,.28)}
+.brand small{color:#64808A}
+.links a,.more-menu{color:#58717C}
+.links a.active{color:#087E83}
+.links a.active:after{background:#F2A36B}
+.lang{background:#fff;border-color:#DCE8EC}
+.lang select{color:#123B50}
+.hero{background-image:linear-gradient(90deg,rgba(5,31,43,.94),rgba(8,48,61,.73) 52%,rgba(8,48,61,.12)),url("https://upload.wikimedia.org/wikipedia/commons/e/ee/Band_Amir.jpg")}
+.hero:after{background:linear-gradient(90deg,rgba(5,31,43,.94),rgba(8,48,61,.73) 52%,rgba(8,48,61,.12))}
+.hero small,.intro small,.section small,.dark small,.about small{color:#FFC08F}
+.gold{background:#F2A36B;border-color:#F2A36B;color:#092B3A;box-shadow:0 8px 22px rgba(9,43,58,.18)}
+.gold:hover{background:#FFBD8D;border-color:#FFBD8D}
+.darkbtn{background:#087E83;color:#fff}
+.darkbtn:hover{background:#06676C}
+.section h2,.about h2,.intro h1,.contact-heading h2,.contact-form h2,.contact-story h2,.contact-story h3,.newsletter-note h2{color:#123B50}
+.intro{background:linear-gradient(115deg,#E5F1F3,#F4F8FA 72%);border-bottom-color:#DCE8EC}
+.intro:after{border-color:rgba(8,126,131,.18);box-shadow:0 0 0 28px rgba(8,126,131,.035),0 0 0 56px rgba(8,126,131,.025)}
+.intro p{color:#617985}
+.card,.destination-card,.extra-card,.article-card,.faq-item,.contact-info article,.map-link,.contact-form,.stats article,.message,.empty{background:#fff;border-color:#DCE8EC}
+.card,.destination-card,.extra-card,.article-card,.faq-item,.stats article{box-shadow:0 9px 28px rgba(18,59,80,.055)}
+.card:hover,.destination-card:hover{box-shadow:0 18px 42px rgba(18,59,80,.13)}
+.card small,.article-card>span{color:#087E83}
+.card h3,.card h3 a:hover,.card b,.article-card h2,.faq-item summary,.destination-card h3,.extra-cta h2,.extra-bottom-cta h2{color:#123B50}
+.card p,.about p,.destination-card p,.destination-info p,.article-card p,.faq-item p,.extra-card p{color:#617985}
+.dark{background:linear-gradient(135deg,#092B3A,#11566A)}
+.dark:before{border-color:rgba(242,163,107,.2);box-shadow:0 0 0 35px rgba(242,163,107,.035),0 0 0 70px rgba(242,163,107,.02)}
+.places article{background:#123B50}
+.places b{color:#fff}
+.about img,.destination-info img{box-shadow:20px 20px 0 #DCE8EC}
+.destination-info .darkbtn{background:#087E83}
+.destination-info .darkbtn:hover{background:#06676C}
+.contact form,.admin form{background:#fff;border-color:#DCE8EC;box-shadow:0 14px 45px rgba(18,59,80,.07)}
+.contact label,.admin label{color:#365665}
+.contact input,.contact textarea,.admin input,.contact-form input,.contact-form textarea{background:#FAFCFD;border-color:#D5E3E7;color:#183746}
+.contact input:focus,.contact textarea:focus,.admin input:focus,.contact-form input:focus,.contact-form textarea:focus{border-color:#087E83;box-shadow:0 0 0 3px rgba(8,126,131,.13)}
+.contact>div>a,.contact>div p a,.contact-info article>a{color:#087E83;border-color:#F2A36B}
+.contact-info article>span,.map-link span,.extra-card span,.article-card summary,.faq-item summary:after{color:#087E83}
+.map-link:hover{border-color:#F2A36B}
+.safety-note{background:#EAF3F5;color:#46636F;border-left-color:#F2A36B}
+.extra-lead{color:#123B50}
+.extra-lead>svg{background:#E2F0F1;color:#087E83}
+.extra-cta,.extra-bottom-cta{background:#E8F2F4;border-color:#DCE8EC}
+.extra-cta>div>svg,.extra-bottom-cta>div>svg,.extra-bottom-cta>a{color:#087E83}
+.faq-item summary:after{color:#F2A36B}
+footer{background:#082632;color:#EAF3F5}
+.foot>div{color:#B9CCD2}
+.foot b{color:#fff}
+.foot p,.copy{color:#A7BEC6}
+.copy{border-top-color:#244653}
+.footerlinks a{color:#C1D4DA}
+.footerlinks a:hover,.foot a:hover{color:#F2A36B}
+.dashboard{background:#EDF4F6}
+.dashhead h1,.admin h1{color:#123B50}
+.stats article{border-color:#DCE8EC}
+.stats small{color:#66808A}
+.stats strong{color:#087E83}
+.dash-tabs button,.dashactions button,.message button{background:#fff;border-color:#D5E3E7;color:#123B50}
+.dash-tabs button.selected{background:#087E83;border-color:#087E83;color:#fff}
+.dashboard th{background:#E5F0F2;color:#365665}
+.dashboard table{border-color:#DCE8EC}
+.more-panel{background:#fff;border-color:#DCE8EC;box-shadow:0 15px 40px rgba(9,43,58,.15)}
+.more-panel a{color:#365665}
+.more-panel a:hover{background:#EAF3F5;color:#087E83}
+.nav-book{background:#087E83;border-color:#087E83;color:#fff!important}
+.nav-book:hover{background:#06676C}
+.contact-heading>small{color:#087E83}
+.contact-info article>span{color:#087E83}
+.contact-cta{background:linear-gradient(130deg,#092B3A,#11566A)}
+.contact-cta .darkbtn{background:#fff;color:#123B50}
+.contact-cta .gold{background:#F2A36B;color:#092B3A}
+.newsletter-note{background:#E8F2F4;border-color:#DCE8EC}
+.newsletter-note a{color:#087E83;border-color:#F2A36B}
+.rtl .hero{background-image:linear-gradient(270deg,rgba(5,31,43,.94),rgba(8,48,61,.73) 52%,rgba(8,48,61,.12)),url("https://upload.wikimedia.org/wikipedia/commons/e/ee/Band_Amir.jpg")}
+.rtl .hero:after{background:linear-gradient(270deg,rgba(5,31,43,.94),rgba(8,48,61,.73) 52%,rgba(8,48,61,.12))}
+.rtl .about img,.rtl .destination-info img{box-shadow:-20px 20px 0 #DCE8EC}
+.rtl .safety-note{border-right-color:#F2A36B}
+@media(max-width:620px){
+ .links{background:#F8FCFD;border-top-color:#DCE8EC;box-shadow:0 18px 30px rgba(9,43,58,.13)}
+ .about img,.destination-info img{box-shadow:10px 10px 0 #DCE8EC}
+ .rtl .about img,.rtl .destination-info img{box-shadow:-10px 10px 0 #DCE8EC}
+}
