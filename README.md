@@ -1,49 +1,65 @@
 # Afghanistan Tours
 
-A multilingual tourism website starter inspired by the broad layout and travel-business structure of the supplied reference website. It uses its own original project styling and sample content.
+A multilingual tourism website starter with original styling and content placeholders.
 
 ## Included
 - Responsive React + Vite frontend
 - English, Pashto and Dari language switcher with RTL direction for Pashto and Dari
-- Home, Tours, Destinations, About and Contact pages
+- Tours, destinations, about, contact and supporting information pages
 - Tour enquiry form and contact form
 - Express API with PostgreSQL persistence through Prisma
 - Protected admin login, booking list, booking status updates and customer message inbox
-- Optional SMTP email notifications
-- Vercel frontend and Render backend configuration
+- Optional email notification configuration
 
 ## Local setup
 1. Install a current Node.js LTS release and have a PostgreSQL database ready.
-2. Run \`npm install\` in the repository root, then in \`client/\` and \`server/\`.
-3. Copy \`server/.env.example\` to \`server/.env\` and fill in the database URL, a long random JWT secret and admin password hash.
-4. From \`server/\`, run \`npx prisma generate\`. The server start script applies the schema with \`prisma db push\`.
-5. Run \`npm run dev\` from the repository root. The client uses port 5173 and the API uses port 5000.
+2. Run `npm install` in the repository root, then in `client/` and `server/`.
+3. Copy `server/.env.example` to `server/.env` and fill in the database URL, a long random JWT secret and admin password hash.
+4. From `server/`, run `npx prisma generate`. The server start script applies the schema with `prisma db push`.
+5. Run `npm run dev` from the repository root. The client uses port 5173 and the API uses port 5000.
 
-To create an admin password hash, from the \`server/\` folder run:
-\`\`\`bash
+To create an admin password hash, from the `server/` folder run:
+```bash
 node --input-type=module -e "import bcrypt from 'bcryptjs'; console.log(await bcrypt.hash('REPLACE_WITH_YOUR_OWN_PASSWORD', 12));"
-\`\`\`
-Put the resulting hash in \`ADMIN_PASSWORD_HASH\`. Do not put your plain password in GitHub.
+```
+Put the resulting hash in `ADMIN_PASSWORD_HASH`. Never put a plain password or secret in GitHub.
 
-## Deployment
-### Frontend on Vercel
-- Import this GitHub repository.
-- Set the project Root Directory to \`client\`.
-- Use \`npm run build\` as the build command and \`dist\` as the output directory.
-- Add \`VITE_API_URL\` with the public URL of the deployed API (no trailing slash).
+## Free-tier deployment for preview/testing
 
-### Backend on Render
-- Create a Web Service from this repository and use \`render.yaml\`, or set Root Directory to \`server\`.
-- Add the environment variables in \`server/.env.example\` in the Render dashboard.
-- Set \`CLIENT_ORIGIN\` to the exact deployed Vercel site URL.
-- Set \`DATABASE_URL\` to a PostgreSQL connection string.
-- Set \`JWT_SECRET\` to a long, random secret and \`ADMIN_PASSWORD_HASH\` to the generated bcrypt hash.
-- Configure SMTP variables if email notifications should be sent to \`hidyatullah602@gmail.com\`.
+This stack can be used to create a $0 preview, but it is **not a reliable production setup for a live travel business**. Free services have usage limits, may sleep or pause, and may not provide backups or uptime guarantees. Keep a separate backup of booking data and do not promise customers uninterrupted availability.
 
-Never commit real credentials, API keys, database passwords or email passwords.
+### Frontend: Cloudflare Pages
+1. Import this GitHub repository into Cloudflare Pages.
+2. Set the project root/build directory to `client`.
+3. Build command: `npm run build`.
+4. Build output directory: `dist`.
+5. Add `VITE_API_URL` with the public Render API URL, without a trailing slash.
+6. Deploy. The `client/public/_redirects` file provides the SPA fallback for React Router.
+
+### API: Render free web service (preview/testing)
+1. Create a Web Service from this repository, using the `server` root directory.
+2. Build command: `npm install && npx prisma generate`.
+3. Start command: `npm start`.
+4. Set `CLIENT_ORIGIN` to the exact Cloudflare Pages site URL.
+5. Set `DATABASE_URL` to the Neon PostgreSQL connection string.
+6. Set `JWT_SECRET` to a long random secret and `ADMIN_PASSWORD_HASH` to the bcrypt hash described above.
+7. Add other variables from `server/.env.example` only when configured.
+
+Render free web services sleep after 15 minutes without traffic and may take about a minute to wake. Render's free Postgres database expires after 30 days, so do not use it for this project.
+
+### Database: Neon free PostgreSQL
+Create a PostgreSQL project on Neon and copy its connection string into Render as `DATABASE_URL`. Neon Free currently has a 1 GB storage limit per project and 100 compute-hours per month. It scales to zero when idle and has limited restore history. Check the current plan limits before launch.
+
+### Email
+Email notification variables are optional. Render free services block outbound SMTP ports 25, 465 and 587, so SMTP notifications will not work from a Render free service. Booking and contact messages should still be stored in the database; use an email provider with a supported HTTPS API if email alerts are required.
 
 ## Payments
-The payment endpoint is intentionally disabled. A real payment provider must be selected and checked for merchant eligibility, supported country, currency, settlement and refund handling before integration. Do not collect or store card details in this application. Any merchant or financial account must be configured by an authorized adult business owner.
+The payment endpoint is intentionally disabled. Do not collect or store card details in this application. Any merchant or financial account and payment-provider setup must be handled by the authorized business owner in line with provider requirements and local law.
 
-## Before public launch
-Replace the example tour names, prices, descriptions and images with verified business content and properly licensed images. Confirm the business phone/WhatsApp number, business address if it should be public, travel arrangements, cancellation/refund terms, privacy policy and terms. Test all three languages, booking submissions, email delivery, dashboard access, mobile layout and backups. The reference website's contact details and business claims have not been copied.
+## Before public business launch
+- Move to hosting and database plans suitable for production, with backups and uptime support.
+- Replace example tour names, prices, descriptions and images with verified business content and properly licensed images.
+- Confirm business contact details, travel arrangements, cancellation/refund terms, privacy policy and terms.
+- Test all three languages, booking submissions, dashboard access, mobile layout, security and database backups.
+- Keep admin credentials private and use a unique strong password.
+- The reference website's contact details and business claims have not been copied.
