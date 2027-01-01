@@ -1,0 +1,36 @@
+import React from "react";
+import {Link} from "react-router-dom";
+import {destinations,tours} from "./data";
+const pages={
+en:{
+guides:{title:"Meet Afghanistan through local knowledge",intro:"A thoughtful trip starts with clear communication and knowledgeable local support.",items:["Local cultural context","Flexible private and small-group enquiries","Clear trip planning before confirmation"]},
+tourism:{title:"Discover Afghanistan",intro:"From historic cities to mountain valleys, explore the country's diverse landscapes and heritage with careful planning.",items:["Historic cities and architecture","Mountain scenery and nature","Local culture, crafts and hospitality"]},
+history:{title:"Historical places",intro:"Explore places connected with Afghanistan's long and varied history. Trip access and conditions must be checked before travel.",items:["Herat","Bamiyan","Ghazni","Mazar-i-Sharif","Kandahar","Jam Minaret","Balkh","Band-e-Amir"]},
+blog:{title:"Travel journal",intro:"Stories, practical updates and destination notes from Afghanistan Tours.",items:["Destination stories — coming soon","Travel planning notes — coming soon","Culture and heritage — coming soon"]},
+team:{title:"The people behind your journey",intro:"We are preparing verified profiles of the local team and guides. Contact us to ask who would support your planned trip.",items:["Local guide information available on enquiry","Guide identity and experience confirmed before booking","Clear contact with the trip coordinator"]},
+faq:{title:"Frequently asked questions",intro:"A few useful details before sending a tour enquiry.",items:["How do I request a tour? Choose a tour and send the enquiry form. The team will contact you to discuss availability.","Is the form a confirmed booking? No. It is an enquiry only; dates, final price and arrangements must be confirmed directly.","When do I pay? Payment instructions are provided only after the trip details and terms are agreed.","Can I request a private trip? Send your preferred dates, group size and interests in the enquiry form."]},
+book:{title:"Start planning your trip",intro:"Choose a tour and send a booking enquiry. A request is not a confirmed reservation until the team confirms it.",items:["Choose a sample tour below","Tell us your preferred dates and group size","Wait for confirmation of availability and final terms"]}
+},
+ps:{
+guides:{title:"افغانستان د ځايي پوهې له لارې وپېژنئ",intro:"ښه سفر روښانه اړیکو او د ځايي خلکو لارښوونې ته اړتیا لري.",items:["د ځايي کلتور پېژندنه","د شخصي او کوچنیو ډلو د سفر غوښتنې","له تایید مخکې د سفر روښانه پلان"]},
+tourism:{title:"افغانستان وپېژنئ",intro:"له تاریخي ښارونو تر غرنیو درو پورې، د افغانستان بېلابېلې منظرې او میراث د منظم پلان له لارې وپلټئ.",items:["تاریخي ښارونه او ودانۍ","غرنۍ منظرې او طبیعت","ځايي کلتور، لاسي صنایع او مېلمه پالنه"]},
+history:{title:"تاریخي ځایونه",intro:"هغه ځایونه وپېژنئ چې د افغانستان له اوږد تاریخ سره تړاو لري. د سفر مخکې د لاسرسي او شرایطو په اړه معلومات تایید کړئ.",items:["هرات","بامیان","غزني","مزار شریف","کندهار","د جام منار","بلخ","بند امیر"]},
+blog:{title:"د سفر یادښتونه",intro:"د افغانستان د ځایونو کیسې، ګټور معلومات او تازه یادښتونه.",items:["د ځایونو کیسې — ژر به خپرې شي","د سفر پلان — ژر به خپرې شي","کلتور او میراث — ژر به خپرې شي"]},
+team:{title:"ستاسو د سفر تر شا خلک",intro:"موږ د ځايي ټیم او لارښودانو تایید شوي معلومات چمتو کوو. د خپل سفر لپاره د لارښود په اړه له موږ پوښتنه وکړئ.",items:["د ځايي لارښود معلومات د غوښتنې پر مهال","د لارښود هویت او تجربه له بکینګ مخکې تاییدېږي","له همغږي کوونکي سره روښانه اړیکه"]},
+faq:{title:"ډېرې پوښتل شوې پوښتنې",intro:"د سفر د غوښتنې له لېږلو مخکې څو مهم معلومات.",items:["څنګه د سفر غوښتنه وکړم؟ سفر وټاکئ او د غوښتنې فورمه ډکه کړئ. ډله به له تاسو سره اړیکه ونیسي.","ایا فورمه بکینګ تاییدوي؟ نه، دا یوازې غوښتنه ده؛ نېټه، وروستی قیمت او ترتیبات باید تایید شي.","کله پیسې ورکوم؟ د سفر د جزیاتو او شرایطو له موافقې وروسته د تادیې معلومات درکول کېږي.","ایا شخصي سفر غوښتلی شم؟ خپلې نېټې، د ډلې شمېر او غوښتنې په فورمه کې ولیکئ."]},
+book:{title:"د خپل سفر پلان پیل کړئ",intro:"یو سفر وټاکئ او د بکینګ غوښتنه واستوئ. تر تایید مخکې غوښتنه قطعي ریزرف نه ده.",items:["یو نمونه‌یي سفر وټاکئ","خپله نېټه او د ډلې شمېر ولیکئ","د موجودیت او وروستیو شرایطو تایید ته انتظار وکړئ"]}
+},
+fa:{
+guides:{title:"افغانستان را با دانش محلی بشناسید",intro:"یک سفر سنجیده با ارتباط روشن و پشتیبانی آگاهانه محلی آغاز می‌شود.",items:["آشنایی با فرهنگ محلی","درخواست سفر خصوصی و گروه‌های کوچک","برنامه‌ریزی روشن پیش از تأیید"]},
+tourism:{title:"افغانستان را کشف کنید",intro:"از شهرهای تاریخی تا دره‌های کوهستانی، چشم‌اندازها و میراث گوناگون کشور را با برنامه‌ریزی دقیق ببینید.",items:["شهرها و معماری تاریخی","مناظر کوهستانی و طبیعت","فرهنگ محلی، صنایع دستی و مهمان‌نوازی"]},
+history:{title:"مکان‌های تاریخی",intro:"مکان‌های پیوندخورده با تاریخ طولانی افغانستان را بشناسید. دسترسی و شرایط سفر باید پیش از حرکت بررسی شود.",items:["هرات","بامیان","غزنی","مزار شریف","قندهار","منار جام","بلخ","بند امیر"]},
+blog:{title:"یادداشت‌های سفر",intro:"داستان مکان‌ها، نکته‌های برنامه‌ریزی و خبرهای سفر در افغانستان.",items:["داستان مقصدها — به‌زودی","نکته‌های برنامه‌ریزی سفر — به‌زودی","فرهنگ و میراث — به‌زودی"]},
+team:{title:"افرادی که سفر شما را همراهی می‌کنند",intro:"ما در حال آماده‌سازی معرفی‌نامه‌های تأییدشده تیم و راهنمایان محلی هستیم. برای دانستن جزئیات راهنمای سفر خود با ما تماس بگیرید.",items:["اطلاعات راهنمای محلی هنگام درخواست","هویت و تجربه راهنما پیش از رزرو تأیید می‌شود","ارتباط روشن با هماهنگ‌کننده سفر"]},
+faq:{title:"پرسش‌های رایج",intro:"چند نکته مهم پیش از فرستادن درخواست سفر.",items:["چگونه درخواست سفر بدهم؟ یک تور انتخاب کنید و فورم درخواست را بفرستید. تیم برای بررسی موجودیت با شما تماس می‌گیرد.","آیا فورم به معنی رزرو قطعی است؟ خیر، این فقط درخواست است؛ تاریخ، قیمت نهایی و برنامه باید تأیید شود.","چه زمانی پرداخت می‌کنم؟ پس از توافق بر جزئیات و شرایط سفر، معلومات پرداخت ارائه می‌شود.","آیا سفر خصوصی ممکن است؟ تاریخ، تعداد همراهان و علاقه‌مندی‌های خود را در فورم بنویسید."]},
+book:{title:"برنامه‌ریزی سفر خود را آغاز کنید",intro:"یک تور انتخاب کنید و درخواست رزرو بفرستید. تا زمان تأیید تیم، درخواست رزرو قطعی نیست.",items:["یک تور نمونه انتخاب کنید","تاریخ و تعداد همراهان را مشخص کنید","منتظر تأیید موجودیت و شرایط نهایی بمانید"]}
+}
+};
+export default function ExtraPage({page,lang}) {
+ const data=(pages[lang]||pages.en)[page]||pages.en[page];
+ return <><section className="intro"><div className="container"><small>AFGHANISTAN / TRAVEL EXPERIENCES</small><h1>{data.title}</h1><p>{data.intro}</p></div></section><section className="section"><div className="container"><div className="extra-grid">{data.items.map((item,i)=><article className="extra-card" key={i}><span>{String(i+1).padStart(2,"0")}</span><p>{item}</p></article>)}</div>{page==="book"&&<><h2 className="extra-heading">Available sample tours</h2><div className="cards">{tours.map(t=><article className="card" key={t.id}><img src={t.image} alt={t.title[lang]}/><div><h3>{t.title[lang]}</h3><p>{t.description[lang]}</p><Link className="gold" to={"/tours/"+t.id}>View tour</Link></div></article>)}</div></>}{page==="history"&&<p className="safety-note">Travel conditions can change. Confirm current local conditions and official travel advice before making plans.</p>}{page==="team"&&<p><Link to="/contact">Contact the team</Link></p>}</div></section></>;
+}
