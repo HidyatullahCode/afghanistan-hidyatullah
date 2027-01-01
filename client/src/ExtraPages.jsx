@@ -166,7 +166,7 @@ export default function ExtraPage({page,lang}){
   e.preventDefault();
   const errors=[];
   if(bookingForm.name.trim().length<2)errors.push("Name must be at least 2 characters");
-  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(bookingForm.email.trim()))errors.push("Please enter a valid email address");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(bookingForm.email.trim()))errors.push("Please enter a valid email address");
   if(bookingForm.phone.trim().length<8)errors.push("Phone number must be at least 8 characters");
   if(bookingForm.nationality.trim().length<2)errors.push("Nationality must be at least 2 characters");
   if(!bookingForm.tourType)errors.push("Please select a tour type");
@@ -176,12 +176,12 @@ export default function ExtraPage({page,lang}){
   if(!bookingForm.startDate)errors.push("Please select a start date");
   setBookingErrors(errors);
   if(errors.length)return;
-  const body="Full Name: "+bookingForm.name+"\\nEmail: "+bookingForm.email+"\\nPhone: "+bookingForm.phone+"\\nNationality: "+bookingForm.nationality+"\\nTour Type: "+bookingForm.tourType+"\\nDestination: "+bookingForm.destination+"\\nGroup Size: "+bookingForm.groupSize+"\\nDuration: "+bookingForm.duration+"\\nPreferred Start Date: "+bookingForm.startDate+"\\n\\nSpecial Requests or Questions:\\n"+bookingForm.message;
+  const body="Full Name: "+bookingForm.name+"\nEmail: "+bookingForm.email+"\nPhone: "+bookingForm.phone+"\nNationality: "+bookingForm.nationality+"\nTour Type: "+bookingForm.tourType+"\nDestination: "+bookingForm.destination+"\nGroup Size: "+bookingForm.groupSize+"\nDuration: "+bookingForm.duration+"\nPreferred Start Date: "+bookingForm.startDate+"\n\nSpecial Requests or Questions:\n"+bookingForm.message;
   window.location.href="mailto:info@afghanistantours.af?subject="+encodeURIComponent("Tour Booking Request")+"&body="+encodeURIComponent(body);
  }
  function subscribeNewsletter(e){
   e.preventDefault();
-  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(newsletterEmail.trim()))return;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newsletterEmail.trim()))return;
   window.location.href="mailto:info@afghanistantours.af?subject="+encodeURIComponent("Newsletter subscription")+"&body="+encodeURIComponent("Please add this email address to the Afghanistan Tours newsletter: "+newsletterEmail.trim());
  }
  return <>
