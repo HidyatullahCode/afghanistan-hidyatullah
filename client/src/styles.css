@@ -765,3 +765,6 @@ main{background:transparent}
 .booking-newsletter button{background:var(--gold);color:#172c23}
 @media(max-width:850px){.booking-layout{grid-template-columns:1fr}.booking-sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.footer-app{align-items:flex-start;flex-direction:column}.booking-form-section{grid-template-columns:1fr}.booking-newsletter{grid-template-columns:1fr;padding:22px}.booking-newsletter form{grid-template-columns:1fr}.booking-sidebar{grid-template-columns:1fr}.booking-page-heading{text-align:left}}
+
+/* WhatsApp brand mark */
+.floating-whatsapp .whatsapp-brand-icon{display:block;width:25px;height:25px;flex:0 0 25px;fill:currentColor}
