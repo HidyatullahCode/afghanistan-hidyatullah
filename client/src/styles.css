@@ -620,9 +620,12 @@ main{background:transparent}
 
 .payment-footer{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;padding:22px 0;border-top:1px solid rgba(208,231,236,.16);color:#e0edf0;font-size:12px}
 .payment-footer>b{color:#ffc08f;margin-right:6px}
-.payment-footer>span{padding:7px 10px;border:1px solid rgba(220,236,240,.25);border-radius:5px;font-weight:700;letter-spacing:.3px}
+.payment-intro{flex-basis:100%;margin:0;color:#d5e2e5;line-height:1.6}
+.payment-provider-list{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .payment-footer>small{flex-basis:100%;color:#aac6ce;line-height:1.6}
-.payment-footer>a{color:#ffc08f;text-decoration:underline;text-underline-offset:3px;font-size:11px}
+.payment-provider{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:7px 12px;border:1px solid rgba(220,236,240,.3);border-radius:6px;background:rgba(255,255,255,.06);color:#f3fafc;font-size:12px;font-weight:750;letter-spacing:.2px;text-decoration:none}
+.payment-provider img{display:block;width:auto;height:24px;max-width:76px;object-fit:contain}
+.payment-provider-list .payment-provider{cursor:default;user-select:none}
 
 
 /* Tours catalogue — responsive package cards, filters and enquiry panels */
