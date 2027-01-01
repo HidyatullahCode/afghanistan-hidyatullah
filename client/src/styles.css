@@ -836,3 +836,21 @@ main{background:transparent}
 .rtl .faq-seo ul{padding-left:0;padding-right:21px}
 .rtl .faq-cta-actions{flex-direction:row-reverse}
 @media(max-width:520px){.rtl .faq-item summary{padding:17px 16px 17px 52px}.rtl .faq-item summary:after{left:13px}.rtl .faq-item p{padding:0 17px 18px}}
+
+/* Selected tour details carried into the booking page */
+.selected-tour-summary{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,1.5fr);gap:24px;margin:0 0 30px;padding:22px;background:#f4f7f5;border:1px solid #dce7df;border-radius:18px;overflow:hidden}
+.selected-tour-summary-image{min-height:220px}
+.selected-tour-summary-image img{width:100%;height:100%;min-height:220px;max-height:340px;object-fit:cover;border-radius:12px}
+.selected-tour-summary-content>small:first-child{display:inline-block;color:#a77a31;font-weight:800;letter-spacing:.12em;margin-bottom:8px}
+.selected-tour-summary-content h2{margin:0 0 10px;color:#173b30;font-size:clamp(1.35rem,2.5vw,2rem)}
+.selected-tour-summary-content>p{line-height:1.65;color:#53635b}
+.selected-tour-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.selected-tour-facts span{display:flex;flex-direction:column;gap:4px;padding:12px;background:#fff;border-radius:10px;color:#33483d}
+.selected-tour-facts b{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#8a7652}
+.selected-tour-destinations{margin:12px 0}
+.selected-tour-price{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:18px 0;padding:15px 17px;background:#173b30;color:#fff;border-radius:12px}
+.selected-tour-price strong,.selected-tour-price span b{font-size:1.25rem;color:#f1c875}
+.selected-tour-price del{color:#c7d1cb}
+.selected-tour-summary-content ul{padding-left:20px;line-height:1.8;color:#3e5147}
+.selected-tour-note{display:block;margin-top:12px;color:#68776e;line-height:1.5}
+@media(max-width:680px){.selected-tour-summary{grid-template-columns:1fr;padding:15px;gap:14px}.selected-tour-summary-image,.selected-tour-summary-image img{min-height:180px;max-height:220px}.selected-tour-facts{gap:8px}.selected-tour-facts span{padding:10px;font-size:.9rem}}
