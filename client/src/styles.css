@@ -1167,3 +1167,47 @@ input,select,textarea{max-width:100%;min-width:0}
  .home-hero-actions{align-items:stretch;flex-direction:column}
  .home-hero-actions a{width:100%}
 }
+
+
+/* Destination directory refresh */
+.destinations-intro{padding:clamp(65px,8vw,105px) 0 72px;background:linear-gradient(120deg,#102b35,#174d55);color:#fff}
+.destinations-intro small,.destination-directory-content>.destination-kicker,.destination-directory-cta small,.destination-detail-cta small,.destination-seo>div>small{color:#d9bd83;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.destinations-intro h1{max-width:850px;margin:18px 0 12px;color:#fff;font:600 clamp(42px,6.5vw,76px)/1.08 "Playfair Display",Georgia,serif}
+.destinations-intro h2{margin:0 0 14px;color:#e8d3a9;font:500 clamp(22px,3vw,34px) "Playfair Display",Georgia,serif}
+.destinations-intro p{max-width:720px;margin:0;color:#e2eceb;font-size:15px;line-height:1.9}
+.destinations-list-section{padding-top:65px;padding-bottom:75px;background:#f7f8f6}
+.destination-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.destination-directory-card{display:flex;flex-direction:column;min-height:0;border:1px solid #dce7e8;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 10px 28px rgba(15,47,58,.06)}
+.destination-directory-card:hover{transform:translateY(-4px)}
+.destination-directory-card .destination-image-link{display:block;height:235px;overflow:hidden}
+.destination-directory-card .destination-image-link img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;transition:transform .55s}
+.destination-directory-card:hover .destination-image-link img{transform:scale(1.045)}
+.destination-directory-content{display:flex;flex:1;flex-direction:column;align-items:stretch;padding:23px}
+.destination-directory-content h3{margin:9px 0 3px;color:#123b50;font:600 28px "Playfair Display",Georgia,serif}
+.destination-directory-content h4{margin:0 0 10px;color:#947747;font:600 16px "Playfair Display",Georgia,serif}
+.destination-directory-content p{margin:0 0 13px;color:#617477;font-size:13px;line-height:1.8}
+.destination-directory-content ul,.destination-highlight-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 15px;margin:0 0 20px;padding:0;list-style:none}
+.destination-directory-content li,.destination-highlight-list li{position:relative;padding-left:16px;color:#435a60;font-size:12px;line-height:1.55}
+.destination-directory-content li:before,.destination-highlight-list li:before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:#c9a66b}
+.destination-card-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:14px;border-top:1px solid #edf0ed}
+.destination-explore-link,.destination-book-link{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800}
+.destination-explore-link{color:#987746;text-transform:uppercase;letter-spacing:.5px}
+.destination-book-link{padding:11px 13px;border-radius:5px;background:#123b50;color:#fff}
+.destination-directory-cta,.destination-detail-cta{padding:58px 0;background:#123b50;color:#fff}
+.destination-directory-cta>.container,.destination-detail-cta>.container{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.destination-directory-cta h2,.destination-detail-cta h2{margin:12px 0;color:#fff;font:600 clamp(28px,4vw,42px)/1.15 "Playfair Display",Georgia,serif}
+.destination-directory-cta p,.destination-detail-cta p{max-width:650px;margin:0;color:#dce7e8;font-size:13px;line-height:1.8}
+.destination-directory-cta .home-primary-btn,.destination-detail-cta .home-primary-btn{flex:none}
+.destination-seo{padding:70px 0;background:#fff}
+.destination-seo h2{max-width:850px;margin:12px 0 18px;color:#123b50;font:600 clamp(28px,4vw,42px)/1.15 "Playfair Display",Georgia,serif}
+.destination-seo p{max-width:900px;color:#617477;font-size:14px;line-height:1.9}
+.destination-seo h3{margin:35px 0 15px;color:#123b50;font:600 25px "Playfair Display",Georgia,serif}
+.destination-seo ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 25px;padding-left:20px;color:#435a60;font-size:13px}
+.destination-newsletter{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:40px;padding:23px 26px;background:#edf4f4;border-radius:10px}
+.destination-newsletter h3{margin:0 0 5px}
+.destination-newsletter p{margin:0}
+.destination-newsletter a{display:inline-flex;align-items:center;gap:8px;flex:none;color:#087e83;font-weight:800;font-size:12px}
+.destination-hero h2{margin:0 0 12px;color:#e4c995;font:500 clamp(22px,3vw,34px) "Playfair Display",Georgia,serif}
+.destination-highlight-list{margin-top:20px}
+@media(max-width:760px){.destination-directory{grid-template-columns:1fr}.destination-directory-cta>.container,.destination-detail-cta>.container{align-items:flex-start;flex-direction:column}.destination-directory-cta .home-primary-btn,.destination-detail-cta .home-primary-btn{width:100%;justify-content:center}.destination-seo ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.destinations-intro{padding:58px 0 48px}.destinations-intro h1{font-size:clamp(36px,10vw,50px)}.destination-directory-card .destination-image-link{height:205px}.destination-directory-content{padding:19px}.destination-directory-content h3{font-size:25px}.destination-directory-content ul{gap:7px 10px}.destination-directory-content li{font-size:11px}.destination-seo{padding:50px 0}.destination-seo ul{grid-template-columns:1fr}.destination-newsletter{align-items:flex-start;flex-direction:column;padding:20px}.destination-directory-cta,.destination-detail-cta{padding:45px 0}}
