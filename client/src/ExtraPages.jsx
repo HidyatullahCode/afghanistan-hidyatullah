@@ -44,7 +44,7 @@ faq:{title:"Frequently Asked Questions",intro:"Clear answers to common questions
 "Can I take photographs? Always ask permission before photographing people, private property or sensitive locations. Follow posted restrictions and local instructions.",
 "What currency is used and can I use credit cards? The Afghan afghani is the local currency. Card acceptance and access to cash can be limited, so confirm practical payment arrangements before travel."
 ]},
-book:{title:"Start planning your journey",intro:"Browse the sample itineraries and send an enquiry. Your request is not a confirmed booking until details are agreed.",items:["Choose an itinerary that interests you.","Share your preferred dates, group size and questions.","Wait for availability, final pricing and arrangements to be confirmed."]},
+book:{title:"Book Your Afghan Tour",intro:"Fill out the form below and our team will create a personalized itinerary tailored to your interests and schedule.",items:["Choose an itinerary that interests you.","Share your preferred dates, group size and questions.","Wait for availability, final pricing and arrangements to be confirmed."]},
 about:{title:"A thoughtful way to discover Afghanistan",intro:"Afghanistan Tours is a travel information and enquiry website designed to help visitors explore destinations, learn about local heritage and ask about travel arrangements.",items:["Explore destination guides, sample itineraries and travel articles in English, Pashto and Dari.","Learn what to ask about local guides, cultural visits and trip arrangements before travelling.","Send an enquiry with your preferred dates, interests, group size and questions.","Services, availability, guide assignments and final prices must be confirmed individually before any booking is accepted.","Our aim is to share useful information while respecting local communities, cultural heritage and responsible travel."]}
 },
 ps:{
@@ -159,11 +159,30 @@ export default function ExtraPage({page,lang}){
  const articleList=articles[lang]||articles.en;
  const isRtl=lang!=="en";
  const selectedTour=new URLSearchParams(window.location.search).get("tour")||"";
- const [bookingForm,setBookingForm]=React.useState({name:"",email:"",phone:"",date:"",guests:"1",message:selectedTour?"I am interested in: "+selectedTour:""});
+ const [bookingForm,setBookingForm]=React.useState({name:"",email:"",phone:"",nationality:"",tourType:"",destination:"",groupSize:"",duration:"",startDate:"",message:selectedTour?"I am interested in: "+selectedTour:""});
+ const [bookingErrors,setBookingErrors]=React.useState([]);
+ const [newsletterEmail,setNewsletterEmail]=React.useState("");
  function sendBooking(e){
   e.preventDefault();
-  const body="Name: "+bookingForm.name+"\nEmail: "+bookingForm.email+"\nPhone: "+(bookingForm.phone||"Not provided")+"\nPreferred date: "+(bookingForm.date||"Flexible")+"\nGuests: "+bookingForm.guests+"\n\n"+bookingForm.message;
-  window.location.href="mailto:hidyatullah602@gmail.com?subject="+encodeURIComponent("Book a Tour enquiry")+"&body="+encodeURIComponent(body);
+  const errors=[];
+  if(bookingForm.name.trim().length<2)errors.push("Name must be at least 2 characters");
+  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(bookingForm.email.trim()))errors.push("Please enter a valid email address");
+  if(bookingForm.phone.trim().length<8)errors.push("Phone number must be at least 8 characters");
+  if(bookingForm.nationality.trim().length<2)errors.push("Nationality must be at least 2 characters");
+  if(!bookingForm.tourType)errors.push("Please select a tour type");
+  if(!bookingForm.destination)errors.push("Please select a destination");
+  if(!bookingForm.groupSize)errors.push("Please select a group size");
+  if(!bookingForm.duration)errors.push("Please select a duration");
+  if(!bookingForm.startDate)errors.push("Please select a start date");
+  setBookingErrors(errors);
+  if(errors.length)return;
+  const body="Full Name: "+bookingForm.name+"\\nEmail: "+bookingForm.email+"\\nPhone: "+bookingForm.phone+"\\nNationality: "+bookingForm.nationality+"\\nTour Type: "+bookingForm.tourType+"\\nDestination: "+bookingForm.destination+"\\nGroup Size: "+bookingForm.groupSize+"\\nDuration: "+bookingForm.duration+"\\nPreferred Start Date: "+bookingForm.startDate+"\\n\\nSpecial Requests or Questions:\\n"+bookingForm.message;
+  window.location.href="mailto:info@afghanistantours.af?subject="+encodeURIComponent("Tour Booking Request")+"&body="+encodeURIComponent(body);
+ }
+ function subscribeNewsletter(e){
+  e.preventDefault();
+  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(newsletterEmail.trim()))return;
+  window.location.href="mailto:info@afghanistantours.af?subject="+encodeURIComponent("Newsletter subscription")+"&body="+encodeURIComponent("Please add this email address to the Afghanistan Tours newsletter: "+newsletterEmail.trim());
  }
  return <>
  <section className="intro"><div className="container"><small>AFGHANISTAN / TRAVEL EXPERIENCES</small><h1>{data.title}</h1><p>{data.intro}</p></div></section>
@@ -177,18 +196,38 @@ export default function ExtraPage({page,lang}){
  {["terms","privacy"].includes(page)&&<div className="legal-list">{data.items.map((item,i)=><article className="legal-item" key={i}><span>{String(i+1).padStart(2,"0")}</span><p>{item}</p></article>)}</div>}
  {page==="sitemap"&&<div className="sitemap-links">{[["/","Home"],["/tours","Tours"],["/destinations","Destinations"],["/guides","Tour Guide"],["/tourism","Afghanistan Tourism"],["/historical-places","Historical Places"],["/gallery","Gallery"],["/blog","Blog"],["/about","About Us"],["/team","Our Team"],["/faq","FAQ"],["/contact","Contact"],["/book","Book a Tour"],["/terms","Terms & Conditions"],["/privacy","Privacy Policy"]].map(([path,label])=><Link key={path} to={path}>{label}<ArrowRight size={15}/></Link>)}</div>}
  {page==="faq"&&<div className="faq-list">{data.items.map((item,i)=>{if(!item.includes("?"))return <h2 className="faq-category" key={i}>{item}</h2>;const[q,a]=faqSplit(item);return <details className="faq-item" key={i}><summary>{q}</summary><p>{a}</p></details>})}</div>}
- {page==="book"&&<><div className="booking-enquiry">
- <div><small>{lang==="ps"?"د سفر غوښتنه":lang==="fa"?"درخواست تور":"TOUR ENQUIRY"}</small><h2>{lang==="ps"?"خپله غوښتنه واستوئ":lang==="fa"?"درخواست خود را بفرستید":"Request a Tour"}</h2><p>{lang==="ps"?"خپل معلومات ولیکئ؛ ستاسو د برېښنالیک اپلېکېشن به د پیغام له چمتو کېدو سره پرانیستل شي.":lang==="fa"?"معلومات خود را بنویسید؛ برنامه ایمیل شما با پیام آماده باز می‌شود.":"Complete this short form. Your email app will open with your enquiry ready to send. No online booking is confirmed until we reply."}</p></div>
- <form onSubmit={sendBooking}>
-  <label>{lang==="ps"?"نوم":"Name"} *<input required maxLength="120" autoComplete="name" value={bookingForm.name} onChange={e=>setBookingForm({...bookingForm,name:e.target.value})}/></label>
-  <label>{lang==="ps"?"برېښنالیک":"Email"} *<input required type="email" maxLength="180" autoComplete="email" value={bookingForm.email} onChange={e=>setBookingForm({...bookingForm,email:e.target.value})}/></label>
-  <label>{lang==="ps"?"ټیلیفون / واټساپ":"Phone / WhatsApp"}<input type="tel" maxLength="40" value={bookingForm.phone} onChange={e=>setBookingForm({...bookingForm,phone:e.target.value})}/></label>
-  <div className="booking-form-row"><label>{lang==="ps"?"د سفر نېټه":"Preferred date"}<input type="date" value={bookingForm.date} onChange={e=>setBookingForm({...bookingForm,date:e.target.value})}/></label><label>{lang==="ps"?"مسافر":"Guests"}<input type="number" min="1" max="30" required value={bookingForm.guests} onChange={e=>setBookingForm({...bookingForm,guests:e.target.value})}/></label></div>
-  <label>{lang==="ps"?"پیغام":"Message"}<textarea rows="4" maxLength="3000" value={bookingForm.message} onChange={e=>setBookingForm({...bookingForm,message:e.target.value})}/></label>
-  <button className="darkbtn" type="submit">{lang==="ps"?"د سفر غوښتنه واستوئ":lang==="fa"?"ارسال درخواست تور":"Send Tour Enquiry"} <ArrowRight size={16}/></button>
-  <p className="form-note">{lang==="ps"?"دا فورمه ستاسو ایمیل پرانیزي؛ د لېږلو لپاره باید Send کېکاږئ.":lang==="fa"?"این فورم ایمیل شما را باز می‌کند؛ برای ارسال باید روی Send بزنید.":"This opens your email app; you still need to press Send."}</p>
- </form>
- </div><div className="extra-grid">{data.items.map((item,i)=><article className="extra-card" key={i}><span>{String(i+1).padStart(2,"0")}</span><p>{item}</p></article>)}</div><h2 className="extra-heading">{lang==="ps"?"شته سفرونه":lang==="fa"?"تورهای نمونه":"Browse sample tours"}</h2><div className="cards">{tours.map(t=><article className="card" key={t.id}><Link to={"/tours/"+t.id}><img src={t.image} alt={t.title[lang]}/></Link><div><small>{t.days} {lang==="ps"?"ورځې":lang==="fa"?"روز":"days"}</small><h3><Link to={"/tours/"+t.id}>{t.title[lang]}</Link></h3><p>{t.description[lang]}</p><Link className="gold" to={"/tours/"+t.id}>{lang==="ps"?"د سفر جزییات":lang==="fa"?"جزئیات تور":"View itinerary"} <ArrowRight/></Link></div></article>)}</div></>}
+ {page==="book"&&<><div className="booking-page-heading"><small>START YOUR ADVENTURE</small><h2>Book Your Afghan Tour</h2><p>Fill out the form below and our team will create a personalized itinerary tailored to your interests and schedule.</p></div><div className="booking-layout">
+ <section className="booking-enquiry">
+  <div className="booking-form-heading"><small>TOUR BOOKING FORM</small><h2>Personal Information</h2><p>Share your details and travel preferences. Our team will contact you to discuss the itinerary, availability and final arrangements.</p>
+   {bookingErrors.length>0&&<div className="booking-error-summary" role="alert"><b>Please correct these details:</b><ul>{bookingErrors.map(error=><li key={error}>{error}</li>)}</ul></div>}
+  </div>
+  <form onSubmit={sendBooking} noValidate>
+   <div className="booking-form-section"><h3>Personal Information</h3>
+    <label>Full Name *<input required minLength="2" autoComplete="name" placeholder="Your full name" value={bookingForm.name} onChange={e=>setBookingForm({...bookingForm,name:e.target.value})}/></label>
+    <label>Email Address *<input required type="email" autoComplete="email" placeholder="your@email.com" value={bookingForm.email} onChange={e=>setBookingForm({...bookingForm,email:e.target.value})}/></label>
+    <label>Phone Number *<input required type="tel" autoComplete="tel" minLength="8" placeholder="+93 767 676 381" value={bookingForm.phone} onChange={e=>setBookingForm({...bookingForm,phone:e.target.value})}/></label>
+    <label>Nationality *<input required minLength="2" autoComplete="country-name" placeholder="Your country" value={bookingForm.nationality} onChange={e=>setBookingForm({...bookingForm,nationality:e.target.value})}/></label>
+   </div>
+   <div className="booking-form-section"><h3>Tour Details</h3>
+    <label>Tour Type *<select required value={bookingForm.tourType} onChange={e=>setBookingForm({...bookingForm,tourType:e.target.value})}><option value="">Select tour type</option>{["Group Tour","Private Tour","Solo Tour","Historical Tour","Adventure Tour","Cultural Tour"].map(x=><option key={x}>{x}</option>)}</select></label>
+    <label>Destination *<select required value={bookingForm.destination} onChange={e=>setBookingForm({...bookingForm,destination:e.target.value})}><option value="">Select destination</option>{["Kabul","Bamiyan","Band-e-Amir","Herat","Mazar-i-Sharif","Panjshir","Other / Multiple destinations"].map(x=><option key={x}>{x}</option>)}</select></label>
+    <label>Group Size *<select required value={bookingForm.groupSize} onChange={e=>setBookingForm({...bookingForm,groupSize:e.target.value})}><option value="">Select group size</option>{["1 Person","2–4 People","5–8 People","9–15 People","16+ People"].map(x=><option key={x}>{x}</option>)}</select></label>
+    <label>Duration *<select required value={bookingForm.duration} onChange={e=>setBookingForm({...bookingForm,duration:e.target.value})}><option value="">Select duration</option>{["1–2 Days","3–5 Days","6–8 Days","9–14 Days","15+ Days"].map(x=><option key={x}>{x}</option>)}</select></label>
+    <label>Preferred Start Date *<input required type="date" min={new Date().toISOString().slice(0,10)} value={bookingForm.startDate} onChange={e=>setBookingForm({...bookingForm,startDate:e.target.value})}/></label>
+   </div>
+   <div className="booking-form-section"><h3>Additional Information</h3><label>Special Requests or Questions<textarea rows="5" maxLength="3000" placeholder="Tell us about any specific interests, dietary requirements, accessibility needs, or questions you have..." value={bookingForm.message} onChange={e=>setBookingForm({...bookingForm,message:e.target.value})}/></label></div>
+   <button className="booking-submit" type="submit">Submit Booking Request <ArrowRight size={17}/></button>
+   <p className="form-note">Submitting opens your email app with the booking details prepared. You must press Send in your email app. This is an enquiry, not an instant confirmed booking.</p>
+  </form>
+ </section>
+ <aside className="booking-sidebar">
+  <section className="booking-side-card"><h3>Need Help?</h3><p>Have questions about our tours? Contact us directly:</p><a href="tel:+93767676381">+93 (0) 767 676 381</a><a href="mailto:info@afghanistantours.af">info@afghanistantours.af</a><p>Shahr-e-Naw, Ansari Square, Kabul, Afghanistan</p></section>
+  <section className="booking-side-card"><h3>What's Included</h3><ul>{["Airport pickup & drop-off","Hotel accommodation","Professional local guide","Transportation","3x meals daily","Travel permit","Invitations","All entrance fees","24/7 support during tour","Domestic flights (Optional)"].map(x=><li key={x}>{x}</li>)}</ul><p className="booking-disclaimer">Inclusions depend on the confirmed itinerary and written quote.</p></section>
+  <section className="booking-side-card"><h3>Guide Languages</h3><div className="guide-language-tags">{["English","Hindi / Urdu","Russian","Dari","Pashtu"].map(x=><span key={x}>{x}</span>)}</div><p>Guide availability and language ability must be confirmed for your dates.</p></section>
+ </aside>
+</div>
+<section className="booking-newsletter"><div><small>STAY UPDATED</small><h2>Travel inspiration in your inbox</h2><p>Subscribe to our newsletter for travel tips, exclusive offers, and stories from Afghanistan.</p></div><form onSubmit={subscribeNewsletter}><input type="email" required placeholder="Enter your email" value={newsletterEmail} onChange={e=>setNewsletterEmail(e.target.value)}/><button type="submit">Subscribe <ArrowRight size={16}/></button><small>Opens your email app to request a subscription.</small></form></section>
+<h2 className="extra-heading">{lang==="ps"?"شته سفرونه":lang==="fa"?"تورهای نمونه":"Explore Our Tours"}</h2><div className="cards">{tours.map(t=><article className="card" key={t.id}><Link to={"/tours/"+t.id}><img src={t.image} alt={t.title[lang]||t.title.en}/></Link><div><small>{t.days} {lang==="ps"?"ورځې":lang==="fa"?"روز":"days"}</small><h3><Link to={"/tours/"+t.id}>{t.title[lang]||t.title.en}</Link></h3><p>{t.description[lang]||t.description.en}</p><Link className="gold" to={"/tours/"+t.id}>{lang==="ps"?"د سفر جزییات":lang==="fa"?"جزئیات تور":"View itinerary"} <ArrowRight/></Link></div></article>)}</div></>}
  <div className="extra-bottom-cta"><div><MessageCircle/><h2>{lang==="ps"?"پوښتنه لرئ؟":lang==="fa"?"پرسشی دارید؟":"Have a question?"}</h2><p>{lang==="ps"?"موږ ته خپل پیغام واستوئ.":lang==="fa"?"پیام خود را برای ما بفرستید.":"Send us your questions before making plans."}</p></div><Link to="/contact">{lang==="ps"?"موږ سره اړیکه":lang==="fa"?"با ما تماس بگیرید":"Contact the team"} <ArrowRight size={16}/></Link></div>
  </div></section></>;
 }
