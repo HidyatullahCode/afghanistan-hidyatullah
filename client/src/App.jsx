@@ -87,7 +87,7 @@ function ToursPage({lang,t}){
  const cost=x=>x.price??x.group??x.solo??0;
  const ordered=[...visible].sort((a,b)=>sort==="low"?cost(a)-cost(b):sort==="high"?cost(b)-cost(a):0);
  const toggle=id=>setWishlist(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
- const bookingLink=x=>"/book?tour="+encodeURIComponent(x.name);
+ const bookingLink=x=>"/book?tour="+encodeURIComponent(x.name)+"&tourData="+encodeURIComponent(JSON.stringify(x));
  const renderCard=x=><article className="tour-package-card" key={x.id}>
   <div className="tour-package-photo"><img src={x.image} alt={x.name}/><span className="tour-type-pill">{x.kind==="solo"?"Solo Tour":x.kind==="combined"?"Combined":"Group Tour"}</span><button className={wishlist.includes(x.id)?"tour-heart active":"tour-heart"} onClick={()=>toggle(x.id)} aria-label={wishlist.includes(x.id)?"Remove from wishlist":"Add to wishlist"}>♥</button></div>
   <div className="tour-package-body"><div className="tour-price-line">{x.old&&<del>${x.old.toLocaleString()}</del>}{x.group?<><span>{w.groupPrice}: ${x.group.toLocaleString()}</span><span>{w.soloPrice}: ${x.solo.toLocaleString()}</span></>:<strong>${x.price.toLocaleString()}</strong>}</div>
