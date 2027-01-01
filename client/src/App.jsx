@@ -19,7 +19,7 @@ function Header({lang,setLang,t}) {
   <div className="nav-top">
    <Link className="brand" to="/" onClick={close}><span className="brand-flag" role="img" aria-label="Afghanistan flag"><i/><i/><i/><b>✦</b></span><span>AFGHANISTAN<small>TOURS & EXPERIENCES</small></span></Link>
    <div className="nav-actions">
-    <label className="lang"><Globe2 size={16}/><select aria-label="Choose language" value={lang} onChange={e=>setLang(e.target.value)}>{languageOptions.map(([value,label])=><option key={value} value={value}>{label}</option>)}}</select></label>
+    <label className="lang"><Globe2 size={16}/><select aria-label="Choose language" value={lang} onChange={e=>setLang(e.target.value)}>{languageOptions.map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>
     <Link className="nav-book" to="/book" onClick={close}>{t.book}<ArrowRight size={14}/></Link>
     <button className="mobile" aria-label="Toggle navigation" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
    </div>
