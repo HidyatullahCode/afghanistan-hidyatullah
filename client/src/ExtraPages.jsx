@@ -161,7 +161,7 @@ export default function ExtraPage({page,lang}){
  const [bookingForm,setBookingForm]=React.useState({name:"",email:"",phone:"",date:"",guests:"1",message:""});
  function sendBooking(e){
   e.preventDefault();
-  const body="Name: "+bookingForm.name+"\\nEmail: "+bookingForm.email+"\\nPhone: "+(bookingForm.phone||"Not provided")+"\\nPreferred date: "+(bookingForm.date||"Flexible")+"\\nGuests: "+bookingForm.guests+"\\n\\n"+bookingForm.message;
+  const body="Name: "+bookingForm.name+"\nEmail: "+bookingForm.email+"\nPhone: "+(bookingForm.phone||"Not provided")+"\nPreferred date: "+(bookingForm.date||"Flexible")+"\nGuests: "+bookingForm.guests+"\n\n"+bookingForm.message;
   window.location.href="mailto:hidyatullah602@gmail.com?subject="+encodeURIComponent("Book a Tour enquiry")+"&body="+encodeURIComponent(body);
  }
  return <>
