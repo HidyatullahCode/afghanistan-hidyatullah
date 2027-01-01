@@ -163,6 +163,7 @@ const galleryTranslations={
  fa:{eyebrow:"سفر تصویری",title:"گالری عکس‌ها",intro:"زیبایی چشمگیر افغانستان را در مجموعه‌ای از تصاویر مناظر و میراث فرهنگی آن ببینید.",filter:"بر اساس مقصد فیلتر کنید",all:"همه مقصدها",showing:"نمایش",photos:"عکس",seoTitle:"گالری عکس افغانستان – مناظر، میراث و فرهنگ",seo1:"تصاویر مکان‌های تاریخی، مناظر کوهستانی، دریاچه‌ها، معماری و زندگی فرهنگی افغانستان را ببینید. برای مرور هر منطقه از فیلتر مقصد استفاده کنید.",seo2:"تصاویر این صفحه نمونه‌هایی از عکس‌های موجود مقصدهای وب‌سایت هستند. پیش از برنامه‌ریزی سفر، شرایط دسترسی و راهنمایی‌های محلی را بررسی کنید.",categories:"دسته‌بندی گالری",categoryItems:["مناظر طبیعی – کوه‌ها، دره‌ها، دریاچه‌ها و طبیعت","مکان‌های تاریخی – آثار باستانی، مسجدها و معماری","زندگی فرهنگی – صنایع دستی، غذا، بازارها و سنت‌ها","مردم و تجربه‌ها – لحظه‌های سفر و دیدارهای محلی","ماجراجویی – مناظر بیرونی و گشت‌وگذار"],cta:"می‌خواهید درباره یک مقصد بیشتر بدانید؟",ctaText:"راهنمای مقصدها را ببینید یا پرسش‌های سفر خود را با ما شریک کنید.",ctaLink:"دیدن مقصدها"}
 };
 export default function ExtraPage({page,lang}){
+  const [selectedGallery,setSelectedGallery]=React.useState("All Destinations");
  const data=(pages[lang]||pages.en)[page]||legalPages[lang]?.[page]||legalPages.en[page]||{title:"Information",intro:"",items:[]};
  const articleList=articles[lang]||articles.en;
  const isRtl=lang!=="en";
@@ -212,7 +213,6 @@ export default function ExtraPage({page,lang}){
  <section className="section extra-section"><div className="container">
  {page==="gallery"&&(()=>{
    const g=galleryTranslations[lang]||galleryTranslations.en;
-   const [selectedGallery,setSelectedGallery]=React.useState("All Destinations");
    const categories=["Ghazni","Samangan","Nuristan","Badakhshan","Kandahar","General","Kabul","Herat","Mazar-i-Sharif","Bamiyan","Band-e-Amir","Panjshir"];
    const visible=selectedGallery==="All Destinations"?galleryItems:galleryItems.filter(item=>item[1]===selectedGallery);
    const imageFor=(slug,index)=>{
