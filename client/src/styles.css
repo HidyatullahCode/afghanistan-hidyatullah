@@ -502,3 +502,28 @@ footer{background:#082632;color:#EAF3F5}
  .about img,.destination-info img{box-shadow:10px 10px 0 #DCE8EC}
  .rtl .about img,.rtl .destination-info img{box-shadow:-10px 10px 0 #DCE8EC}
 }
+
+
+/* Footer refresh and clearer reading sizes */
+.brand .brand-flag{font-family:inherit;font-size:25px;line-height:1;border:1px solid #F2A36B;border-radius:4px;background:#fff;width:43px;height:43px;display:grid;place-items:center;box-shadow:4px 4px 0 rgba(242,163,107,.25)}
+footer{background:linear-gradient(135deg,#061F2C 0%,#0A4050 55%,#087E83 100%);color:#F3FAFC;padding:64px 0 24px;border-top:4px solid #F2A36B}
+.footer-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,.8fr);gap:70px;padding-bottom:38px}
+.footer-logo{display:inline-flex;align-items:center;gap:13px;color:#fff;font-size:15px;font-weight:800;letter-spacing:1.8px}
+.footer-logo small{display:block;margin-top:5px;color:#B9D3DA;font-size:10px;letter-spacing:2px}
+.afghan-flag{font-size:31px;line-height:1}
+.footer-brand>p{max-width:420px;color:#C5D9DF;font-size:15px;line-height:1.85;margin:19px 0 24px}
+.footerlinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 22px;max-width:680px}
+.footerlinks a{font-size:14px;line-height:1.55;color:#E0EDF0;transition:color .2s}
+.footerlinks a:hover,.footer-contact a:hover{color:#FFC08F}
+.footer-contact{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-top:5px}
+.footer-contact b{font-size:13px;letter-spacing:2px;color:#FFC08F}
+.footer-contact a{font-size:14px;line-height:1.6;color:#E0EDF0;overflow-wrap:anywhere}
+.copy{border-top:1px solid rgba(208,231,236,.22);padding-top:20px;color:#C1D6DC;font-size:12px;line-height:1.7}
+.photo-credits{margin-top:13px;color:#AAC6CE;font-size:11px;line-height:1.9}
+.photo-credits a{color:#DCECEF;text-decoration:underline;text-decoration-color:rgba(242,163,107,.6);text-underline-offset:3px}
+.photo-credits a:hover{color:#FFC08F}
+.faq-category{grid-column:1/-1;margin:35px 0 4px;padding:13px 17px;border-left:4px solid #F2A36B;background:#E8F2F4;color:#123B50;font:600 22px "Playfair Display",serif}
+.faq-list{display:grid;gap:12px}
+.faq-item summary{font-size:16px;line-height:1.55;padding:20px 22px}
+.faq-item p{font-size:14px;line-height:1.9;padding:0 22px 20px}
+@media(max-width:700px){.footer-main{grid-template-columns:1fr;gap:35px}.footerlinks{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}.footer-contact{gap:13px}.footer-brand>p{font-size:14px}.footerlinks a,.footer-contact a{font-size:14px}.faq-category{font-size:20px;margin-top:24px}.faq-item summary{font-size:15px;padding:17px}.faq-item p{font-size:13px;padding:0 17px 17px}}
