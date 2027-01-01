@@ -80,7 +80,7 @@ export default function SEO({lang="en"}){
    title=place?(language==="ps"?place.name+" | د افغانستان ځایونه":language==="fa"?place.name+" | مقصد افغانستان":place.name+" Afghanistan | Destination Guide"):"Afghanistan Destination Guide";
    description=place?(place.description[language]||place.description.en):"Explore destination information for Afghanistan.";
   }
-  const origin=window.location.origin;
+  const origin=(import.meta.env.VITE_SITE_URL||window.location.origin).replace(/\/$/,"");
   const url=origin+path;
   const isAdmin=path==="/admin";
   document.title=title;
