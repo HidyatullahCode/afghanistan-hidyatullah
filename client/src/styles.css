@@ -617,3 +617,9 @@ main{background:transparent}
 .booking-enquiry .form-note{margin:0;font-size:11px}
 @media(max-width:760px){.booking-enquiry{grid-template-columns:1fr;gap:16px}.map-embed iframe{height:250px}}
 @media(max-width:480px){.booking-form-row{grid-template-columns:1fr}}
+
+.payment-footer{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;padding:22px 0;border-top:1px solid rgba(208,231,236,.16);color:#e0edf0;font-size:12px}
+.payment-footer>b{color:#ffc08f;margin-right:6px}
+.payment-footer>span{padding:7px 10px;border:1px solid rgba(220,236,240,.25);border-radius:5px;font-weight:700;letter-spacing:.3px}
+.payment-footer>small{flex-basis:100%;color:#aac6ce;line-height:1.6}
+.payment-footer>a{color:#ffc08f;text-decoration:underline;text-underline-offset:3px;font-size:11px}
