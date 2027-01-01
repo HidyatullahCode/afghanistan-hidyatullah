@@ -132,3 +132,67 @@ header{height:72px}
 .rtl .hero:after{background:linear-gradient(270deg,rgba(5,22,16,.9),rgba(7,27,20,.5))}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+
+/* Full travel-site content and destination detail layouts */
+.nav-book{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;padding:12px 15px;background:var(--green);color:#fff!important;border:1px solid var(--green);font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;transition:background .2s,transform .2s}
+.nav-book:hover{background:#285545;transform:translateY(-2px)}
+.destination-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.destination-card{display:grid;grid-template-columns:44% 1fr;min-height:235px;background:#fff;border:1px solid #e8e5dd;overflow:hidden;box-shadow:0 8px 25px rgba(22,45,35,.045);transition:transform .25s,box-shadow .25s}
+.destination-card:hover{transform:translateY(-5px);box-shadow:0 17px 34px rgba(22,45,35,.1)}
+.destination-card img{width:100%;height:100%;min-height:235px;object-fit:cover;transition:transform .6s}
+.destination-card:hover img{transform:scale(1.04)}
+.destination-card>div{padding:23px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px}
+.destination-card h3{font:600 25px "Playfair Display",serif;color:var(--green)}
+.destination-card p{font-size:12px;line-height:1.8;color:#68756d}
+.destination-card span{display:inline-flex;align-items:center;gap:7px;margin-top:4px;color:#987746;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.destination-hero{min-height:590px;display:flex;align-items:center;background-size:cover;background-position:center;position:relative;color:white}
+.destination-hero .container{padding-top:50px;padding-bottom:50px}
+.destination-hero small{font-size:10px;letter-spacing:2.6px;color:#e4c995}
+.destination-hero h1{font:600 clamp(54px,7vw,88px) "Playfair Display",serif;line-height:1.05;margin:22px 0}
+.destination-hero p{font-size:14px;line-height:2;max-width:630px;color:rgba(255,255,255,.88)}
+.destination-info{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.destination-info h2{font:600 clamp(32px,4vw,48px) "Playfair Display",serif;color:var(--green);line-height:1.15;margin:17px 0}
+.destination-info p{font-size:13px;line-height:2;color:#657168;margin-bottom:25px}
+.destination-info img{width:100%;height:390px;object-fit:cover;box-shadow:18px 18px 0 #eee9de}
+.destination-info .darkbtn{display:inline-flex;align-items:center;gap:9px;background:var(--green);color:white}
+.extra-section{padding-top:65px}
+.extra-lead{display:flex;gap:18px;align-items:center;margin-bottom:30px;color:var(--green)}
+.extra-lead>svg{width:40px;height:40px;padding:9px;background:#eee9de;color:#987746}
+.extra-lead h2{font:600 30px "Playfair Display",serif}
+.extra-lead p{font-size:12px;color:#6d7971;margin-top:6px}
+.article-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.article-card{background:white;border:1px solid #e8e5dd;padding:27px;box-shadow:0 8px 25px rgba(22,45,35,.04)}
+.article-card>span{display:block;font-size:9px;letter-spacing:1.5px;color:#9b7a48;margin-bottom:22px}
+.article-card>svg{color:var(--green);width:27px;height:27px}
+.article-card h2{font:600 24px/1.2 "Playfair Display",serif;color:var(--green);margin:17px 0 12px}
+.article-card p{font-size:12px;line-height:1.9;color:#68756d}
+.article-card .article-summary{min-height:72px}
+.article-card details{margin-top:18px;border-top:1px solid #ece9e1;padding-top:14px}
+.article-card summary,.faq-item summary{cursor:pointer;font-size:11px;font-weight:700;color:#967547;list-style:none}
+.article-card summary:after{content:"+";float:right;font-size:17px;line-height:12px}
+.article-card details[open] summary:after{content:"−"}
+.article-card details p{padding-top:13px}
+.faq-list{max-width:900px;margin:auto;display:grid;gap:11px}
+.faq-item{background:white;border:1px solid #e8e5dd;padding:20px 23px;box-shadow:0 5px 18px rgba(22,45,35,.025)}
+.faq-item summary{font-size:14px;color:var(--green);line-height:1.6}
+.faq-item summary:after{content:"+";float:right;color:#a38453;font-size:20px;margin-left:12px}
+.faq-item[open] summary:after{content:"−"}
+.faq-item p{font-size:12px;line-height:1.9;color:#68756d;padding-top:13px;max-width:780px}
+.extra-cta,.extra-bottom-cta{display:flex;align-items:center;justify-content:space-between;gap:25px;margin-top:48px;padding:28px 30px;background:#f0eee7;border:1px solid #e6e1d5}
+.extra-cta>div,.extra-bottom-cta>div{display:grid;grid-template-columns:30px 1fr;column-gap:13px;align-items:center}
+.extra-cta>div>svg,.extra-bottom-cta>div>svg{grid-row:span 2;color:#987746}
+.extra-cta h2,.extra-bottom-cta h2{font:600 22px "Playfair Display",serif;color:var(--green)}
+.extra-cta p,.extra-bottom-cta p{font-size:11px;color:#68756d;margin-top:5px}
+.extra-cta>.gold{margin:0;white-space:nowrap}
+.extra-bottom-cta>a{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-size:11px;font-weight:700;white-space:nowrap}
+.rtl .destination-card,.rtl .destination-hero,.rtl .destination-info,.rtl .article-card,.rtl .faq-item,.rtl .extra-cta,.rtl .extra-bottom-cta{direction:rtl;text-align:right}
+.rtl .destination-info img{box-shadow:-18px 18px 0 #eee9de}
+.rtl .article-card summary:after,.rtl .faq-item summary:after{float:left}
+.rtl .extra-cta>div,.rtl .extra-bottom-cta>div{grid-template-columns:1fr 30px}
+.rtl .extra-cta>div>svg,.rtl .extra-bottom-cta>div>svg{grid-column:2;grid-row:1 / span 2}
+.rtl .extra-cta h2,.rtl .extra-cta p,.rtl .extra-bottom-cta h2,.rtl .extra-bottom-cta p{grid-column:1}
+.rtl .destination-card span,.rtl .extra-bottom-cta>a{flex-direction:row-reverse}
+@media(max-width:1000px){.nav{gap:13px}.links{gap:12px}.links a,.more-menu summary{font-size:10px}.brand{font-size:11px}.nav-book{padding:10px;font-size:9px}.destination-cards{gap:15px}.destination-card{grid-template-columns:40% 1fr}.destination-card>div{padding:17px}}
+@media(max-width:760px){.nav-book{display:none}.destination-cards,.article-grid{grid-template-columns:1fr}.destination-card{grid-template-columns:42% 1fr}.destination-hero{min-height:510px}.destination-info{grid-template-columns:1fr;gap:28px}.destination-info img{height:300px}.extra-cta,.extra-bottom-cta{align-items:flex-start;flex-direction:column}.extra-cta>.gold{margin-top:0}}
+@media(max-width:620px){.destination-card{grid-template-columns:1fr}.destination-card img{height:205px;min-height:205px}.destination-card>div{padding:20px}.destination-hero{min-height:520px}.destination-hero h1{font-size:52px}.destination-info img{height:250px;box-shadow:10px 10px 0 #eee9de}.rtl .destination-info img{box-shadow:-10px 10px 0 #eee9de}.extra-lead{align-items:flex-start}.extra-cta,.extra-bottom-cta{padding:21px}.extra-bottom-cta>a{white-space:normal}}
