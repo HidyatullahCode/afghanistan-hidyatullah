@@ -90,7 +90,7 @@ function ToursPage({lang,t}){
  const bookingLink=x=>"/book?tour="+encodeURIComponent(x.name);
  const renderCard=x=><article className="tour-package-card" key={x.id}>
   <div className="tour-package-photo"><img src={x.image} alt={x.name}/><span className="tour-type-pill">{x.kind==="solo"?"Solo Tour":x.kind==="combined"?"Combined":"Group Tour"}</span><button className={wishlist.includes(x.id)?"tour-heart active":"tour-heart"} onClick={()=>toggle(x.id)} aria-label={wishlist.includes(x.id)?"Remove from wishlist":"Add to wishlist"}>♥</button></div>
-  <div className="tour-package-body"><div className="tour-price-line">{x.old&&<del>${x.old.toLocaleString()}</del>}<strong>${(x.price||x.group).toLocaleString()}</strong>{x.solo&&<span>{w.soloPrice}: ${x.solo.toLocaleString()}</span>}</div>
+  <div className="tour-package-body"><div className="tour-price-line">{x.old&&<del>${x.old.toLocaleString()}</del>}{x.group?<><span>{w.groupPrice}: ${x.group.toLocaleString()}</span><span>{w.soloPrice}: ${x.solo.toLocaleString()}</span></>:<strong>${x.price.toLocaleString()}</strong>}</div>
    <h3>{x.name}</h3><p>{x.desc}</p><div className="tour-meta"><span>◷ {x.days} {w.days}</span><span>♙ {x.people||"Small group"} {w.people}</span></div><p className="tour-location">⌖ {x.places}</p>
    {x.date&&<p className="tour-date">◷ {x.date}</p>}<ul>{x.highlights.map(h=><li key={h}>{h}</li>)}</ul><Link className="tour-book-button" to={bookingLink(x)}>{w.book} <ArrowRight size={16}/></Link>
   </div></article>;
