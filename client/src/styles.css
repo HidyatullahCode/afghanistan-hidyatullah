@@ -684,3 +684,24 @@ main{background:transparent}
 .payment-footer>a{color:#ffc08f;text-decoration:underline;text-underline-offset:3px;font-size:11px}
 @media(max-width:980px){.tour-package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.tours-heading{align-items:flex-start;flex-direction:column}.tour-package-grid{grid-template-columns:1fr}.tour-filter-bar{align-items:stretch;flex-direction:column}.tour-filter-bar select{width:100%;box-sizing:border-box}.custom-tour-panel,.business-tour-panel{align-items:flex-start;flex-direction:column}.tour-package-photo{height:220px}.tour-package-body h3{font-size:20px}}
+
+
+/* Polished contact form controls and consistent site-wide buttons */
+.lang{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid #d6e3e5;border-radius:7px;background:linear-gradient(135deg,#fff,#f1f7f7);box-shadow:0 4px 12px rgba(9,43,58,.05)}
+.lang select{max-width:190px;min-width:112px;padding:3px 2px;border:0;outline:0;background:transparent;color:#123b50;font-size:13px;font-weight:650;cursor:pointer}
+.lang select option{background:#fff;color:#183746}
+.contact-form{display:grid;gap:16px}
+.contact-form h2{margin:0 0 5px}
+.contact-form label{display:grid;gap:8px;color:#244858;font-size:13px;font-weight:700}
+.contact-form input,.contact-form textarea{width:100%;min-width:0;box-sizing:border-box;padding:13px 15px;border:1px solid #cbdde1;border-radius:7px;background:#fff;color:#183746;font:inherit;font-size:14px;transition:border-color .2s,box-shadow .2s,background .2s}
+.contact-form input:hover,.contact-form textarea:hover{border-color:#9bbec5}
+.contact-form input:focus,.contact-form textarea:focus{outline:0;border-color:#087e83;background:#fcffff;box-shadow:0 0 0 3px rgba(8,126,131,.12)}
+.contact-form textarea{resize:vertical;min-height:150px;line-height:1.7}
+.contact-form button.darkbtn,.darkbtn,.gold,.nav-book,.tour-book-button{border-radius:7px;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.contact-form button.darkbtn{width:100%;min-height:50px;justify-content:center;gap:11px;padding:14px 20px;border:1px solid #0b5962;background:linear-gradient(115deg,#0b3949,#087e83);color:#fff;font-size:14px;font-weight:800;letter-spacing:.2px;box-shadow:0 8px 18px rgba(8,87,99,.17);cursor:pointer}
+.contact-form button.darkbtn:hover{transform:translateY(-2px);background:linear-gradient(115deg,#087e83,#0b5962);box-shadow:0 12px 24px rgba(8,87,99,.24)}
+.contact-form button.darkbtn:focus-visible,.nav-book:focus-visible,.gold:focus-visible,.darkbtn:focus-visible,.tour-book-button:focus-visible{outline:3px solid rgba(242,163,107,.7);outline-offset:3px}
+.contact-form .form-note{margin:0;color:#70858d;font-size:11px;line-height:1.7}
+.contact-form .message-count{color:#789098;font-size:11px;font-weight:500}
+.gold:hover,.darkbtn:hover,.nav-book:hover,.tour-book-button:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(9,43,58,.16)}
+@media(max-width:600px){.lang{padding:7px 8px;gap:5px}.lang select{min-width:92px;max-width:145px;font-size:12px}.contact-form{padding:20px 16px}}
