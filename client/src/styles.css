@@ -1051,3 +1051,119 @@ input,select,textarea{max-width:100%;min-width:0}
   .floating-whatsapp::before{ animation:none; }
 }
 
+
+
+/* Homepage refresh inspired by the supplied reference */
+.home-page{background:#fbfaf6}
+.home-hero{position:relative;display:flex;align-items:center;min-height:clamp(590px,76vw,760px);background-size:cover;background-position:center 48%;color:#fff;isolation:isolate}
+.home-hero-content{padding-top:70px;padding-bottom:72px}
+.home-hero-content>small,.home-section-heading small,.home-guide small,.home-visa small,.home-final-cta>div>small{display:inline-block;color:#d9bb86;font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}
+.home-hero h1{max-width:850px;margin:23px 0 18px;color:#fff;font:600 clamp(55px,8vw,100px)/1.02 "Playfair Display",Georgia,serif;letter-spacing:-2px;text-wrap:balance}
+.home-hero p{max-width:610px;margin:0;color:rgba(255,255,255,.88);font-size:16px;line-height:1.9}
+.home-hero-actions,.home-visa-actions{display:flex;flex-wrap:wrap;align-items:center;gap:13px;margin-top:30px}
+.home-primary-btn,.home-outline-btn{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:50px;padding:14px 21px;border:1px solid #c9a56d;background:#c9a56d;color:#142c22;font-size:11px;font-weight:850;letter-spacing:.65px;text-transform:uppercase;text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
+.home-primary-btn:hover{transform:translateY(-3px);background:#e1c38e;border-color:#e1c38e}
+.home-outline-btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.65);color:#fff;backdrop-filter:blur(6px)}
+.home-outline-btn:hover{transform:translateY(-3px);background:rgba(255,255,255,.18)}
+.home-hero-note{display:flex;align-items:center;gap:10px;margin-top:43px;color:rgba(255,255,255,.74);font-size:10px;letter-spacing:.4px}
+.home-hero-note>span:first-child{color:#d9bb86;font-size:17px}
+.home-note-divider{width:25px;height:1px;background:#c9a56d}
+.home-highlights{position:relative;z-index:2;background:#102b22;color:#fff}
+.home-highlight-grid{display:grid;grid-template-columns:repeat(3,1fr);padding-top:25px;padding-bottom:25px}
+.home-highlight-grid>div{display:flex;align-items:center;gap:16px;padding:10px 25px;border-right:1px solid rgba(255,255,255,.14)}
+.home-highlight-grid>div:first-child{padding-left:0}
+.home-highlight-grid>div:last-child{border:0}
+.home-highlight-grid b{color:#d5b47c;font:600 27px "Playfair Display",Georgia,serif}
+.home-highlight-grid span{font-size:12px;font-weight:650;color:#e8ece7}
+.home-destinations{background:#fbfaf6}
+.home-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:25px;margin-bottom:34px}
+.home-section-heading>div{max-width:720px}
+.home-section-heading h2{margin:13px 0 10px;color:#173d32;font:600 clamp(34px,4.5vw,53px)/1.12 "Playfair Display",Georgia,serif}
+.home-section-heading p{max-width:620px;margin:0;color:#6c7970;font-size:13px;line-height:1.85}
+.home-text-link{display:inline-flex;align-items:center;gap:8px;flex:none;color:#8f7045;font-size:11px;font-weight:800;text-decoration:none;text-transform:uppercase;letter-spacing:.4px}
+.home-text-link:hover{color:#173d32}
+.home-destination-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.home-destination-card{position:relative;display:flex;min-height:330px;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#173d32;color:#fff;text-decoration:none}
+.home-destination-card:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(3,17,12,.82));z-index:1}
+.home-destination-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .65s}
+.home-destination-card:hover img{transform:scale(1.06)}
+.home-destination-card>span,.home-destination-card>b{position:relative;z-index:2;margin-left:20px;margin-right:20px}
+.home-destination-card>span{font:600 24px "Playfair Display",Georgia,serif}
+.home-destination-card>b{display:flex;align-items:center;gap:8px;margin-top:9px;margin-bottom:19px;color:#e1c18a;font-size:10px;text-transform:uppercase;letter-spacing:.7px}
+.home-experiences{padding:clamp(65px,8vw,100px) 0;background:#f0eee7}
+.home-experience-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
+.home-experience-card{position:relative;min-height:390px;overflow:hidden;background:#102b22;color:#fff}
+.home-experience-card:after{content:"";position:absolute;inset:20% 0 0;background:linear-gradient(transparent,rgba(3,17,12,.9))}
+.home-experience-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.home-experience-card:hover img{transform:scale(1.05)}
+.home-experience-card>div{position:absolute;z-index:2;left:23px;right:23px;bottom:22px}
+.home-experience-card>div>span{color:#e1c18a;font-size:10px;font-weight:800;letter-spacing:1.6px}
+.home-experience-card h3{margin:8px 0;color:#fff;font:600 26px "Playfair Display",Georgia,serif}
+.home-experience-card p{margin:0;color:rgba(255,255,255,.83);font-size:12px;line-height:1.8}
+.home-tours{background:#fbfaf6}
+.home-tours .cards{margin-top:0}
+.home-guide{padding:clamp(55px,7vw,88px) 0;background:#102b22;color:#fff}
+.home-guide-inner{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(35px,7vw,90px)}
+.home-guide-inner>div{max-width:600px}
+.home-guide h2,.home-visa h2,.home-final-cta h2{margin:13px 0 14px;color:#fff;font:600 clamp(32px,4.2vw,49px)/1.15 "Playfair Display",Georgia,serif}
+.home-guide p,.home-visa p,.home-final-cta p{color:rgba(255,255,255,.78);font-size:13px;line-height:1.95}
+.home-guide .home-primary-btn{margin-top:14px}
+.home-guide-inner>img{width:100%;height:360px;object-fit:cover;box-shadow:18px 18px 0 rgba(201,165,109,.22)}
+.home-visa{padding:clamp(55px,7vw,85px) 0;background:#eae6db}
+.home-visa-inner{display:flex;align-items:center;justify-content:space-between;gap:35px}
+.home-visa-inner>div:first-child{max-width:760px}
+.home-visa h2{color:#173d32}
+.home-visa p{color:#647168}
+.home-visa .home-text-link{padding:12px}
+.home-visa-mark{display:flex;flex:none;width:155px;height:155px;flex-direction:column;align-items:center;justify-content:center;border:1px solid #c9a56d;border-radius:50%;color:#173d32;box-shadow:0 0 0 12px rgba(201,165,109,.1)}
+.home-visa-mark span{font:600 47px "Playfair Display",Georgia,serif}
+.home-visa-mark small{margin-top:4px;color:#8f7045;font-size:7px;letter-spacing:1.3px}
+.home-final-cta{padding:clamp(65px,8vw,100px) 0;background:linear-gradient(125deg,#173d32,#0b211b);color:#fff;text-align:center}
+.home-final-cta>div{display:flex;align-items:center;flex-direction:column}
+.home-final-cta h2{max-width:720px}
+.home-final-cta p{max-width:610px}
+.home-final-cta .home-primary-btn{margin-top:15px}
+.rtl .home-hero-content,.rtl .home-section-heading,.rtl .home-guide-inner,.rtl .home-visa-inner,.rtl .home-final-cta{text-align:right}
+.rtl .home-highlight-grid>div{border-right:0;border-left:1px solid rgba(255,255,255,.14)}
+.rtl .home-highlight-grid>div:last-child{border-left:0}
+.rtl .home-guide-inner>img{box-shadow:-18px 18px 0 rgba(201,165,109,.22)}
+@media(max-width:900px){
+ .home-destination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-destination-card{min-height:300px}
+ .home-guide-inner{grid-template-columns:1fr 1fr;gap:30px}
+ .home-guide-inner>img{height:310px}
+}
+@media(max-width:680px){
+ .home-hero{min-height:600px;background-position:58% center}
+ .home-hero-content{padding-top:60px;padding-bottom:55px}
+ .home-hero h1{font-size:clamp(43px,11vw,66px);letter-spacing:-1px}
+ .home-hero p{font-size:14px;line-height:1.8}
+ .home-hero-note{align-items:flex-start;flex-wrap:wrap;margin-top:30px;line-height:1.6}
+ .home-highlight-grid{grid-template-columns:1fr;padding-top:10px;padding-bottom:10px}
+ .home-highlight-grid>div,.home-highlight-grid>div:first-child{padding:13px 0;border-right:0;border-bottom:1px solid rgba(255,255,255,.13)}
+ .home-highlight-grid>div:last-child{border-bottom:0}
+ .home-highlight-grid b{font-size:23px}
+ .home-section-heading{align-items:flex-start;flex-direction:column;gap:14px}
+ .home-destination-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .home-destination-card{min-height:235px}
+ .home-destination-card>span{font-size:20px;margin-left:13px;margin-right:13px}
+ .home-destination-card>b{margin-left:13px;margin-right:13px;font-size:9px}
+ .home-experience-grid{grid-template-columns:1fr;gap:13px}
+ .home-experience-card{min-height:290px}
+ .home-guide-inner{grid-template-columns:1fr}
+ .home-guide-inner>img{height:250px;box-shadow:10px 10px 0 rgba(201,165,109,.22)}
+ .home-visa-inner{align-items:flex-start}
+ .home-visa-mark{width:100px;height:100px}
+ .home-visa-mark span{font-size:31px}
+ .home-visa-mark small{font-size:5px}
+ .home-visa-actions{align-items:flex-start;flex-direction:column}
+ .home-final-cta{text-align:center}
+}
+@media(max-width:420px){
+ .home-destination-grid{grid-template-columns:1fr}
+ .home-destination-card{min-height:280px}
+ .home-visa-inner{flex-direction:column}
+ .home-visa-mark{align-self:center}
+ .home-hero-actions{align-items:stretch;flex-direction:column}
+ .home-hero-actions a{width:100%}
+}
