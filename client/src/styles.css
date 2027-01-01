@@ -358,3 +358,48 @@ footer{background:#0b252e}
 .team-grid .extra-card h3{color:#123b46;margin:5px 0}
 .team-grid .extra-card p{margin:0}
 @media(max-width:760px){.pricing-grid{grid-template-columns:1fr}.price-card{padding:21px}}
+
+
+/* Contact page */
+.contact-page{padding-top:76px}
+.contact-heading{max-width:720px;margin-bottom:34px}
+.contact-heading>small{color:#a17e4d;font-weight:700;letter-spacing:2px}
+.contact-heading h2{font:600 clamp(32px,4vw,46px) "Playfair Display",serif;color:var(--green);margin:12px 0}
+.contact-heading p,.contact-story p{color:var(--muted);font-size:14px;line-height:1.9}
+.contact-layout{display:grid;grid-template-columns:minmax(250px,.8fr) minmax(0,1.2fr);gap:30px;align-items:start}
+.contact-info{display:grid;gap:13px}
+.contact-info article,.map-link{display:flex;flex-direction:column;gap:9px;padding:21px 22px;background:#fff;border:1px solid var(--line);border-radius:3px}
+.contact-info article>span{font-size:10px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#9b7a48}
+.contact-info article>a{width:max-content;max-width:100%;overflow-wrap:anywhere;color:var(--green);font-size:14px;font-weight:650}
+.contact-info article p{margin:0;color:#657168;font-size:13px;line-height:1.7}
+.map-link{gap:7px;text-decoration:none;transition:border-color .2s,transform .2s}
+.map-link:hover{border-color:var(--gold);transform:translateY(-2px)}
+.map-link strong{font:600 20px "Playfair Display",serif;color:var(--green)}
+.map-link span{font-size:12px;color:#9b7a48}
+.contact-form{display:grid;gap:17px;background:#fff}
+.contact-form h2{font:600 clamp(27px,3vw,36px) "Playfair Display",serif;color:var(--green);margin:0 0 4px}
+.contact-form label{display:grid;gap:8px}
+.contact-form input,.contact-form textarea{width:100%;box-sizing:border-box;font:inherit;font-size:13px;line-height:1.6;color:var(--ink)}
+.contact-form textarea{min-height:155px;resize:vertical}
+.contact-form .darkbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;cursor:pointer}
+.message-count{font-size:10px;color:#7b877e;text-align:end}
+.form-note{font-size:11px;line-height:1.7;color:#758078;margin:0}
+.contact-story{max-width:850px;margin:72px 0 0}
+.contact-story h2{font:600 clamp(28px,3.5vw,40px) "Playfair Display",serif;color:var(--green)}
+.contact-story h3{font:600 24px "Playfair Display",serif;color:var(--green);margin:30px 0 12px}
+.contact-story ul{padding-left:20px;color:#657168;font-size:13px;line-height:2}
+.rtl .contact-story ul{padding-left:0;padding-right:20px}
+.contact-cta{margin-top:55px;padding:clamp(24px,4vw,42px);display:flex;align-items:center;justify-content:space-between;gap:25px;background:linear-gradient(130deg,#0b211b,#1b493a);color:#fff}
+.contact-cta h2{font:600 clamp(25px,3vw,36px) "Playfair Display",serif;margin:0 0 10px}
+.contact-cta p{max-width:570px;margin:0;color:#d2dcd5;font-size:13px;line-height:1.8}
+.contact-cta>div:last-child{display:flex;flex-wrap:wrap;gap:10px}
+.contact-cta .darkbtn{background:#fff;color:var(--green);text-decoration:none}
+.contact-cta .gold{margin:0;text-decoration:none}
+.newsletter-note{margin-top:38px;padding:28px;background:#f0eee7;border:1px solid var(--line)}
+.newsletter-note h2{font:600 25px "Playfair Display",serif;color:var(--green);margin:0 0 8px}
+.newsletter-note p{font-size:13px;line-height:1.8;color:var(--muted)}
+.newsletter-note a{font-size:12px;font-weight:700;color:var(--green);border-bottom:1px solid var(--gold);padding-bottom:4px}
+.rtl .contact-heading,.rtl .contact-info,.rtl .contact-form,.rtl .contact-story,.rtl .newsletter-note{text-align:right}
+.rtl .contact-cta{direction:rtl}
+@media(max-width:760px){.contact-layout{grid-template-columns:1fr}.contact-info{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-info article{min-width:0}.map-link{grid-column:1/-1}.contact-cta{align-items:flex-start;flex-direction:column}.contact-story{margin-top:48px}}
+@media(max-width:520px){.contact-info{grid-template-columns:1fr}.contact-page{padding-top:54px}.contact-form{padding:21px}.contact-cta>div:last-child{width:100%}.contact-cta>div:last-child a{flex:1;text-align:center}.newsletter-note{padding:22px}}
