@@ -341,3 +341,20 @@ footer{background:#0b252e}
  .rtl .hero:after{background:linear-gradient(270deg,rgba(8,29,37,.92),rgba(11,42,49,.55))}
  .card,.destination-card,.extra-card{border-radius:7px}
 }
+
+/* Guide pricing and expanded company profile */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:28px 0 34px}
+.price-card{background:#fff;border:1px solid #e1e9e7;border-radius:9px;padding:26px;box-shadow:0 10px 28px rgba(16,43,53,.06)}
+.price-card small{display:block;color:#64777a;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.price-card h3{font-size:clamp(1.7rem,3vw,2.2rem);color:#17636a;margin:14px 0}
+.price-card p{color:#52696d;line-height:1.75}
+.guide-details>h2{margin-top:28px}
+.guide-details>p{max-width:850px;line-height:1.85}
+.guide-details ul{padding-inline-start:24px;line-height:1.9;color:#52696d}
+.about-content>.guide-details{margin-bottom:36px}
+.about-content>.extra-heading{margin-top:42px}
+.team-grid .extra-card{text-align:center}
+.team-grid .extra-card>span{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#e8f2f1;color:#123b46;font-weight:800;font-size:1.05rem;margin-bottom:12px}
+.team-grid .extra-card h3{color:#123b46;margin:5px 0}
+.team-grid .extra-card p{margin:0}
+@media(max-width:760px){.pricing-grid{grid-template-columns:1fr}.price-card{padding:21px}}
