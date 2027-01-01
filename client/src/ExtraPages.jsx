@@ -158,8 +158,11 @@ export default function ExtraPage({page,lang}){
  const data=(pages[lang]||pages.en)[page]||legalPages[lang]?.[page]||legalPages.en[page]||{title:"Information",intro:"",items:[]};
  const articleList=articles[lang]||articles.en;
  const isRtl=lang!=="en";
- const selectedTour=new URLSearchParams(window.location.search).get("tour")||"";
- const [bookingForm,setBookingForm]=React.useState({name:"",email:"",phone:"",nationality:"",tourType:"",destination:"",groupSize:"",duration:"",startDate:"",message:selectedTour?"I am interested in: "+selectedTour:""});
+ const bookingParams=new URLSearchParams(window.location.search);
+ const selectedTour=bookingParams.get("tour")||"";
+ let selectedTourData=null;
+ try{selectedTourData=JSON.parse(bookingParams.get("tourData")||"null");}catch{selectedTourData=null;}
+ const [bookingForm,setBookingForm]=React.useState({name:"",email:"",phone:"",nationality:"",tourType:selectedTourData?.kind==="group"?"Group Tour":selectedTourData?.kind==="solo"?"Solo Tour":selectedTourData?"Combined Tour":"",destination:selectedTourData?.places||"",groupSize:"",duration:selectedTourData?.days?selectedTourData.days+" days":"",startDate:"",message:selectedTour?"I am interested in: "+selectedTour:""});
  const [bookingErrors,setBookingErrors]=React.useState([]);
  const [newsletterEmail,setNewsletterEmail]=React.useState("");
  function sendBooking(e){
@@ -169,15 +172,26 @@ export default function ExtraPage({page,lang}){
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(bookingForm.email.trim()))errors.push("Please enter a valid email address");
   if(bookingForm.phone.trim().length<8)errors.push("Phone number must be at least 8 characters");
   if(bookingForm.nationality.trim().length<2)errors.push("Nationality must be at least 2 characters");
-  if(!bookingForm.tourType)errors.push("Please select a tour type");
-  if(!bookingForm.destination)errors.push("Please select a destination");
+  if(!selectedTourData&&!bookingForm.tourType)errors.push("Please select a tour type");
+  if(!selectedTourData&&!bookingForm.destination)errors.push("Please select a destination");
   if(!bookingForm.groupSize)errors.push("Please select a group size");
-  if(!bookingForm.duration)errors.push("Please select a duration");
+  if(!selectedTourData&&!bookingForm.duration)errors.push("Please select a duration");
   if(!bookingForm.startDate)errors.push("Please select a start date");
   setBookingErrors(errors);
   if(errors.length)return;
-  const body="Full Name: "+bookingForm.name+"\nEmail: "+bookingForm.email+"\nPhone: "+bookingForm.phone+"\nNationality: "+bookingForm.nationality+"\nTour Type: "+bookingForm.tourType+"\nDestination: "+bookingForm.destination+"\nGroup Size: "+bookingForm.groupSize+"\nDuration: "+bookingForm.duration+"\nPreferred Start Date: "+bookingForm.startDate+"\n\nSpecial Requests or Questions:\n"+bookingForm.message;
-  window.location.href="mailto:info@afghanistantours.af?subject="+encodeURIComponent("Tour Booking Request")+"&body="+encodeURIComponent(body);
+  const tourDetails=selectedTourData?[
+   "Selected Tour: "+selectedTourData.name,
+   "Tour Type: "+(selectedTourData.kind||""),
+   "Price: "+(selectedTourData.group?"Group: $"+selectedTourData.group+" | Private: $"+selectedTourData.solo:selectedTourData.price?"$"+selectedTourData.price:"Price on request"),
+   "Duration: "+(selectedTourData.days||"To be confirmed")+" days",
+   "Group Size / Availability: "+(selectedTourData.people||"To be confirmed"),
+   "Destinations: "+(selectedTourData.places||"To be confirmed"),
+   "Departure: "+(selectedTourData.date||"To be confirmed"),
+   "Highlights: "+(selectedTourData.highlights||[]).join("; "),
+   "Description: "+(selectedTourData.desc||"")
+  ].join("\n"):"Tour: "+(selectedTour||bookingForm.tourType);
+  const body=tourDetails+"\n\nFull Name: "+bookingForm.name+"\nEmail: "+bookingForm.email+"\nPhone: "+bookingForm.phone+"\nNationality: "+bookingForm.nationality+"\nNumber of Guests: "+bookingForm.groupSize+"\nPreferred Start Date: "+bookingForm.startDate+"\n\nSpecial Requests or Questions:\n"+bookingForm.message;
+  window.location.href="mailto:info@afghanistantours.af?subject="+encodeURIComponent("Tour Booking Request - "+(selectedTour||"Custom Tour"))+"&body="+encodeURIComponent(body);
  }
  function subscribeNewsletter(e){
   e.preventDefault();
@@ -204,6 +218,27 @@ export default function ExtraPage({page,lang}){
  </div>}
  {page==="book"&&<><div className="booking-page-heading"><small>START YOUR ADVENTURE</small><h2>Book Your Afghan Tour</h2><p>Fill out the form below and our team will create a personalized itinerary tailored to your interests and schedule.</p></div><div className="booking-layout">
  <section className="booking-enquiry">
+  {selectedTourData&&<section className="selected-tour-summary" aria-labelledby="selected-tour-heading">
+   <div className="selected-tour-summary-image"><img src={selectedTourData.image} alt={selectedTourData.name}/></div>
+   <div className="selected-tour-summary-content">
+    <small>YOUR SELECTED TOUR</small><h2 id="selected-tour-heading">{selectedTourData.name}</h2>
+    <p>{selectedTourData.desc}</p>
+    <div className="selected-tour-facts">
+     <span><b>Duration</b>{selectedTourData.days} days</span>
+     <span><b>Tour type</b>{selectedTourData.kind==="group"?"Group":selectedTourData.kind==="solo"?"Private / Solo":"Combined"}</span>
+     <span><b>Group size</b>{selectedTourData.people||"To be confirmed"}</span>
+     <span><b>Departure</b>{selectedTourData.date||"To be confirmed"}</span>
+    </div>
+    <p className="selected-tour-destinations"><b>Destinations:</b> {selectedTourData.places}</p>
+    <div className="selected-tour-price">
+     {selectedTourData.old&&<del>${selectedTourData.old.toLocaleString()}</del>}
+     {selectedTourData.group?<><span>Group: <b>${selectedTourData.group.toLocaleString()}</b></span><span>Private: <b>${selectedTourData.solo.toLocaleString()}</b></span></>:<strong>${selectedTourData.price?.toLocaleString()||"Price on request"}</strong>}
+    </div>
+    {selectedTourData.highlights?.length>0&&<ul>{selectedTourData.highlights.map((item,i)=><li key={i}>{item}</li>)}</ul>}
+    <small className="selected-tour-note">Displayed prices are indicative. Final price, availability and inclusions must be confirmed by our team.</small>
+   </div>
+  </section>}
+
   <div className="booking-form-heading"><small>TOUR BOOKING FORM</small><h2>Personal Information</h2><p>Share your details and travel preferences. Our team will contact you to discuss the itinerary, availability and final arrangements.</p>
    {bookingErrors.length>0&&<div className="booking-error-summary" role="alert"><b>Please correct these details:</b><ul>{bookingErrors.map(error=><li key={error}>{error}</li>)}</ul></div>}
   </div>
@@ -215,10 +250,10 @@ export default function ExtraPage({page,lang}){
     <label>Nationality *<input required minLength="2" autoComplete="country-name" placeholder="Your country" value={bookingForm.nationality} onChange={e=>setBookingForm({...bookingForm,nationality:e.target.value})}/></label>
    </div>
    <div className="booking-form-section"><h3>Tour Details</h3>
-    <label>Tour Type *<select required value={bookingForm.tourType} onChange={e=>setBookingForm({...bookingForm,tourType:e.target.value})}><option value="">Select tour type</option>{["Group Tour","Private Tour","Solo Tour","Historical Tour","Adventure Tour","Cultural Tour"].map(x=><option key={x}>{x}</option>)}</select></label>
-    <label>Destination *<select required value={bookingForm.destination} onChange={e=>setBookingForm({...bookingForm,destination:e.target.value})}><option value="">Select destination</option>{["Kabul","Bamiyan","Band-e-Amir","Herat","Mazar-i-Sharif","Panjshir","Other / Multiple destinations"].map(x=><option key={x}>{x}</option>)}</select></label>
-    <label>Group Size *<select required value={bookingForm.groupSize} onChange={e=>setBookingForm({...bookingForm,groupSize:e.target.value})}><option value="">Select group size</option>{["1 Person","2–4 People","5–8 People","9–15 People","16+ People"].map(x=><option key={x}>{x}</option>)}</select></label>
-    <label>Duration *<select required value={bookingForm.duration} onChange={e=>setBookingForm({...bookingForm,duration:e.target.value})}><option value="">Select duration</option>{["1–2 Days","3–5 Days","6–8 Days","9–14 Days","15+ Days"].map(x=><option key={x}>{x}</option>)}</select></label>
+    {!selectedTourData&&<><label>Tour Type *<select required value={bookingForm.tourType} onChange={e=>setBookingForm({...bookingForm,tourType:e.target.value})}><option value="">Select tour type</option>{["Group Tour","Private Tour","Solo Tour","Historical Tour","Adventure Tour","Cultural Tour"].map(x=><option key={x}>{x}</option>)}</select></label>
+    <label>Destination *<select required value={bookingForm.destination} onChange={e=>setBookingForm({...bookingForm,destination:e.target.value})}><option value="">Select destination</option>{["Kabul","Bamiyan","Band-e-Amir","Herat","Mazar-i-Sharif","Panjshir","Other / Multiple destinations"].map(x=><option key={x}>{x}</option>)}</select></label></>}
+    <label>Number of Guests *<select required value={bookingForm.groupSize} onChange={e=>setBookingForm({...bookingForm,groupSize:e.target.value})}><option value="">Select number of guests</option>{["1 Person","2–4 People","5–8 People","9–15 People","16+ People"].map(x=><option key={x}>{x}</option>)}</select></label>
+    {!selectedTourData&&<label>Duration *<select required value={bookingForm.duration} onChange={e=>setBookingForm({...bookingForm,duration:e.target.value})}><option value="">Select duration</option>{["1–2 Days","3–5 Days","6–8 Days","9–14 Days","15+ Days"].map(x=><option key={x}>{x}</option>)}</select></label>}
     <label>Preferred Start Date *<input required type="date" min={new Date().toISOString().slice(0,10)} value={bookingForm.startDate} onChange={e=>setBookingForm({...bookingForm,startDate:e.target.value})}/></label>
    </div>
    <div className="booking-form-section"><h3>Additional Information</h3><label>Special Requests or Questions<textarea rows="5" maxLength="3000" placeholder="Tell us about any specific interests, dietary requirements, accessibility needs, or questions you have..." value={bookingForm.message} onChange={e=>setBookingForm({...bookingForm,message:e.target.value})}/></label></div>
