@@ -542,3 +542,36 @@ footer{padding:58px 0 25px;background:linear-gradient(135deg,#061F2C 0%,#0A4050 
 .sitemap-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sitemap-links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border:1px solid #DCE8EC;border-radius:12px;background:#fff;color:#123B50;font-weight:650}.sitemap-links a:hover{border-color:#087E83;color:#087E83}
 @media(max-width:900px){.footer-top{grid-template-columns:1fr;gap:38px}.footer-brand>p{max-width:550px}.footer-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px}}
 @media(max-width:600px){footer{padding:42px 0 22px}.footer-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.footer-column{gap:10px}.footer-column a,.footer-contact a{font-size:13px}.floating-whatsapp{right:14px;bottom:14px;width:54px;height:54px}.sitemap-links{grid-template-columns:repeat(2,minmax(0,1fr))}.legal-item{grid-template-columns:30px 1fr;padding:16px}.legal-item p{font-size:14px}}
+
+
+/* Readable navigation and Afghanistan tricolour identity */
+.nav-shell{padding-top:12px;padding-bottom:12px}
+.nav-top{gap:22px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px clamp(10px,1.15vw,17px);padding-top:9px}
+.links a,.links a.active{font-size:14px;font-weight:700;line-height:1.45;letter-spacing:0}
+.brand{font-size:15px}
+.brand small{font-size:10px;letter-spacing:1.7px}
+.brand .brand-flag{position:relative;display:flex;overflow:hidden;width:48px;height:48px;flex:none;border:1px solid rgba(9,43,58,.2);border-radius:5px;background:#fff;box-shadow:3px 3px 0 rgba(242,163,107,.22);padding:0}
+.brand-flag i,.afghan-flag i{display:block;width:33.333%;height:100%}
+.brand-flag i:nth-child(1),.afghan-flag i:nth-child(1){background:#111}
+.brand-flag i:nth-child(2),.afghan-flag i:nth-child(2){background:#D3202F}
+.brand-flag i:nth-child(3),.afghan-flag i:nth-child(3){background:#087A45}
+.brand-flag b,.afghan-flag b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:15px;height:19px;border:1px solid #fff;border-radius:45% 45% 35% 35%;background:rgba(255,255,255,.12);color:#fff;font-size:10px;line-height:1;box-shadow:none}
+.afghan-flag{position:relative;display:inline-flex;overflow:hidden;width:48px;height:34px;flex:none;border:1px solid rgba(255,255,255,.35);border-radius:4px;vertical-align:middle}
+.afghan-flag b{width:12px;height:15px;font-size:8px}
+@media(max-width:1050px){
+ .links{gap:8px 12px}
+ .links a,.links a.active{font-size:13px}
+}
+@media(max-width:760px){
+ .nav-shell{padding-top:10px;padding-bottom:8px}
+ .links{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;gap:0 16px;padding-top:10px}
+ .links a,.links a.active{font-size:15px;padding:13px 5px;line-height:1.5}
+ .brand{font-size:14px}
+ .brand .brand-flag{width:44px;height:44px}
+}
+@media(max-width:430px){
+ .links a,.links a.active{font-size:14px}
+ .brand{font-size:12px}
+ .brand small{font-size:9px}
+}
