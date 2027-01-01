@@ -158,6 +158,12 @@ export default function ExtraPage({page,lang}){
  const data=(pages[lang]||pages.en)[page]||legalPages[lang]?.[page]||legalPages.en[page]||{title:"Information",intro:"",items:[]};
  const articleList=articles[lang]||articles.en;
  const isRtl=lang!=="en";
+ const [bookingForm,setBookingForm]=React.useState({name:"",email:"",phone:"",date:"",guests:"1",message:""});
+ function sendBooking(e){
+  e.preventDefault();
+  const body="Name: "+bookingForm.name+"\\nEmail: "+bookingForm.email+"\\nPhone: "+(bookingForm.phone||"Not provided")+"\\nPreferred date: "+(bookingForm.date||"Flexible")+"\\nGuests: "+bookingForm.guests+"\\n\\n"+bookingForm.message;
+  window.location.href="mailto:hidyatullah602@gmail.com?subject="+encodeURIComponent("Book a Tour enquiry")+"&body="+encodeURIComponent(body);
+ }
  return <>
  <section className="intro"><div className="container"><small>AFGHANISTAN / TRAVEL EXPERIENCES</small><h1>{data.title}</h1><p>{data.intro}</p></div></section>
  <section className="section extra-section"><div className="container">
@@ -170,7 +176,18 @@ export default function ExtraPage({page,lang}){
  {["terms","privacy"].includes(page)&&<div className="legal-list">{data.items.map((item,i)=><article className="legal-item" key={i}><span>{String(i+1).padStart(2,"0")}</span><p>{item}</p></article>)}</div>}
  {page==="sitemap"&&<div className="sitemap-links">{[["/","Home"],["/tours","Tours"],["/destinations","Destinations"],["/guides","Tour Guide"],["/tourism","Afghanistan Tourism"],["/historical-places","Historical Places"],["/gallery","Gallery"],["/blog","Blog"],["/about","About Us"],["/team","Our Team"],["/faq","FAQ"],["/contact","Contact"],["/book","Book a Tour"],["/terms","Terms & Conditions"],["/privacy","Privacy Policy"]].map(([path,label])=><Link key={path} to={path}>{label}<ArrowRight size={15}/></Link>)}</div>}
  {page==="faq"&&<div className="faq-list">{data.items.map((item,i)=>{if(!item.includes("?"))return <h2 className="faq-category" key={i}>{item}</h2>;const[q,a]=faqSplit(item);return <details className="faq-item" key={i}><summary>{q}</summary><p>{a}</p></details>})}</div>}
- {page==="book"&&<><div className="extra-grid">{data.items.map((item,i)=><article className="extra-card" key={i}><span>{String(i+1).padStart(2,"0")}</span><p>{item}</p></article>)}</div><h2 className="extra-heading">{lang==="ps"?"شته سفرونه":lang==="fa"?"تورهای نمونه":"Browse sample tours"}</h2><div className="cards">{tours.map(t=><article className="card" key={t.id}><Link to={"/tours/"+t.id}><img src={t.image} alt={t.title[lang]}/></Link><div><small>{t.days} {lang==="ps"?"ورځې":lang==="fa"?"روز":"days"}</small><h3><Link to={"/tours/"+t.id}>{t.title[lang]}</Link></h3><p>{t.description[lang]}</p><Link className="gold" to={"/tours/"+t.id}>{lang==="ps"?"د سفر جزییات":lang==="fa"?"جزئیات تور":"View itinerary"} <ArrowRight/></Link></div></article>)}</div></>}
+ {page==="book"&&<><div className="booking-enquiry">
+ <div><small>{lang==="ps"?"د سفر غوښتنه":lang==="fa"?"درخواست تور":"TOUR ENQUIRY"}</small><h2>{lang==="ps"?"خپله غوښتنه واستوئ":lang==="fa"?"درخواست خود را بفرستید":"Request a Tour"}</h2><p>{lang==="ps"?"خپل معلومات ولیکئ؛ ستاسو د برېښنالیک اپلېکېشن به د پیغام له چمتو کېدو سره پرانیستل شي.":lang==="fa"?"معلومات خود را بنویسید؛ برنامه ایمیل شما با پیام آماده باز می‌شود.":"Complete this short form. Your email app will open with your enquiry ready to send. No online booking is confirmed until we reply."}</p></div>
+ <form onSubmit={sendBooking}>
+  <label>{lang==="ps"?"نوم":"Name"} *<input required maxLength="120" autoComplete="name" value={bookingForm.name} onChange={e=>setBookingForm({...bookingForm,name:e.target.value})}/></label>
+  <label>{lang==="ps"?"برېښنالیک":"Email"} *<input required type="email" maxLength="180" autoComplete="email" value={bookingForm.email} onChange={e=>setBookingForm({...bookingForm,email:e.target.value})}/></label>
+  <label>{lang==="ps"?"ټیلیفون / واټساپ":"Phone / WhatsApp"}<input type="tel" maxLength="40" value={bookingForm.phone} onChange={e=>setBookingForm({...bookingForm,phone:e.target.value})}/></label>
+  <div className="booking-form-row"><label>{lang==="ps"?"د سفر نېټه":"Preferred date"}<input type="date" value={bookingForm.date} onChange={e=>setBookingForm({...bookingForm,date:e.target.value})}/></label><label>{lang==="ps"?"مسافر":"Guests"}<input type="number" min="1" max="30" required value={bookingForm.guests} onChange={e=>setBookingForm({...bookingForm,guests:e.target.value})}/></label></div>
+  <label>{lang==="ps"?"پیغام":"Message"}<textarea rows="4" maxLength="3000" value={bookingForm.message} onChange={e=>setBookingForm({...bookingForm,message:e.target.value})}/></label>
+  <button className="darkbtn" type="submit">{lang==="ps"?"د سفر غوښتنه واستوئ":lang==="fa"?"ارسال درخواست تور":"Send Tour Enquiry"} <ArrowRight size={16}/></button>
+  <p className="form-note">{lang==="ps"?"دا فورمه ستاسو ایمیل پرانیزي؛ د لېږلو لپاره باید Send کېکاږئ.":lang==="fa"?"این فورم ایمیل شما را باز می‌کند؛ برای ارسال باید روی Send بزنید.":"This opens your email app; you still need to press Send."}</p>
+ </form>
+ </div><div className="extra-grid">{data.items.map((item,i)=><article className="extra-card" key={i}><span>{String(i+1).padStart(2,"0")}</span><p>{item}</p></article>)}</div><h2 className="extra-heading">{lang==="ps"?"شته سفرونه":lang==="fa"?"تورهای نمونه":"Browse sample tours"}</h2><div className="cards">{tours.map(t=><article className="card" key={t.id}><Link to={"/tours/"+t.id}><img src={t.image} alt={t.title[lang]}/></Link><div><small>{t.days} {lang==="ps"?"ورځې":lang==="fa"?"روز":"days"}</small><h3><Link to={"/tours/"+t.id}>{t.title[lang]}</Link></h3><p>{t.description[lang]}</p><Link className="gold" to={"/tours/"+t.id}>{lang==="ps"?"د سفر جزییات":lang==="fa"?"جزئیات تور":"View itinerary"} <ArrowRight/></Link></div></article>)}</div></>}
  <div className="extra-bottom-cta"><div><MessageCircle/><h2>{lang==="ps"?"پوښتنه لرئ؟":lang==="fa"?"پرسشی دارید؟":"Have a question?"}</h2><p>{lang==="ps"?"موږ ته خپل پیغام واستوئ.":lang==="fa"?"پیام خود را برای ما بفرستید.":"Send us your questions before making plans."}</p></div><Link to="/contact">{lang==="ps"?"موږ سره اړیکه":lang==="fa"?"با ما تماس بگیرید":"Contact the team"} <ArrowRight size={16}/></Link></div>
  </div></section></>;
 }
