@@ -1742,3 +1742,6 @@ footer{padding:34px 0 14px;border-top-width:3px}
 .admin-customer-message{margin:14px 0;padding:14px;border-radius:7px;background:#f2f6f7}.admin-customer-message p{margin:7px 0 0;color:#435f6a;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.admin-status-control{max-width:240px;margin:14px 0}.admin-email-link{display:inline-flex;margin-top:8px;padding:10px 14px;border-radius:5px;background:#087e83;color:white;text-decoration:none;font-size:12px;font-weight:700}
 @media(max-width:700px){.admin-filters{align-items:stretch;flex-direction:column}.admin-filters label,.admin-filters .admin-search{width:100%;box-sizing:border-box}.admin-filters>span{margin:0}.admin-detail-card{padding:16px}.admin-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.admin-detail-grid{grid-template-columns:1fr}.admin-detail-heading h2{font-size:18px}}
+
+.tour-mail-fallback{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 12px;border:1px solid #a28355;border-radius:6px;color:#765b31;text-decoration:none;font-size:12px;font-weight:700}
+.tour-detail-booking form .darkbtn:disabled{opacity:.65;cursor:wait}
