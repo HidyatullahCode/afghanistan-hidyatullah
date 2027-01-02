@@ -99,6 +99,8 @@ export default function SEO({lang="en"}){
   setMeta("og:title",title,true);setMeta("og:description",description,true);setMeta("og:url",url,true);
   const shareImage=tour?.image||place?.image||"https://upload.wikimedia.org/wikipedia/commons/e/ee/Band_Amir.jpg";
   setMeta("og:image",shareImage,true);
+  setMeta("og:image:width","1280",true);setMeta("og:image:height","720",true);
+  setMeta("twitter:image:alt",tour?(tour.title[language]||tour.title.en):place?place.name+" Afghanistan destination":"Afghanistan landscapes, heritage and travel destinations");
   setMeta("og:image:alt",tour?(tour.title[language]||tour.title.en):place?place.name+" Afghanistan destination":"Afghanistan landscapes and travel destinations",true);
   setMeta("og:locale",({en:"en_US",ps:"ps_AF",fa:"fa_AF",ru:"ru_RU",de:"de_DE",nl:"nl_NL",ar:"ar",fr:"fr_FR",zh:"zh_CN",ur:"ur_PK"})[language]||"en_US",true);
   setMeta("twitter:card","summary_large_image");setMeta("twitter:title",title);
@@ -107,16 +109,21 @@ export default function SEO({lang="en"}){
   const graph={"@context":"https://schema.org","@graph":[
    {"@type":"TravelAgency","@id":origin+"/#organization","name":"Afghanistan Tours","url":origin,"description":"Travel information, destination guides, sample itineraries and tour enquiry information for Afghanistan.","image":shareImage,"email":"hidyatullah602@gmail.com","telephone":"+93770808269","address":{"@type":"PostalAddress","streetAddress":"Shahr-e-Naw, Ansari Square","addressLocality":"Kabul","addressCountry":"AF"}},
    {"@type":"WebSite","@id":origin+"/#website","url":origin,"name":"Afghanistan Tours","inLanguage":["en","ps","fa","ru","de","nl","ar","fr","zh-CN","ur"],"publisher":{"@id":origin+"/#organization"}},
-   {"@type":"WebPage","@id":url+"#webpage","url":url,"name":title,"description":description,"isPartOf":{"@id":origin+"/#website"},"inLanguage":language}
+   {"@type":"WebPage","@id":url+"#webpage","url":url,"name":title,"description":description,"isPartOf":{"@id":origin+"/#website"},"inLanguage":language,"primaryImageOfPage":{"@type":"ImageObject","url":shareImage},"mainEntityOfPage":url}
   ]};
   if(path==="/afghanistan-travel-guide"){
    graph["@graph"].push({"@type":"Article","headline":title,"description":description,"mainEntityOfPage":url,"author":{"@id":origin+"/#organization"},"publisher":{"@id":origin+"/#organization"}});
   }
   if(place){
-   graph["@graph"].push({"@type":"TouristDestination","name":place.name,"description":place.description[language]||place.description.en,"url":url});
+   graph["@graph"].push({"@type":"TouristDestination","name":place.name,"description":place.description[language]||place.description.en,"url":url,"image":place.image,"touristType":["Cultural tourism","Heritage tourism","Nature tourism"],"containedInPlace":{"@type":"Country","name":"Afghanistan"}});
   }
   if(tour){
-   graph["@graph"].push({"@type":"TouristTrip","name":tour.title[language]||tour.title.en,"description":tour.description[language]||tour.description.en,"url":url});
+   graph["@graph"].push({"@type":"TouristTrip","name":tour.title[language]||tour.title.en,"description":tour.description[language]||tour.description.en,"url":url,"image":tour.image,"touristType":["Cultural tourism","Heritage tourism","Nature tourism"],"itinerary":{"@type":"ItemList","name":"Sample itinerary information","itemListElement":[{"@type":"ListItem","position":1,"name":"Review the proposed itinerary"},{"@type":"ListItem","position":2,"name":"Confirm dates, access and arrangements"},{"@type":"ListItem","position":3,"name":"Request written pricing and inclusions"}]}});
+  }
+  if(path==="/destinations"||path==="/tours"){
+   const collection=path==="/destinations"?destinations:tours;
+   const collectionName=path==="/destinations"?"Afghanistan travel destinations":"Afghanistan tour ideas";
+   graph["@graph"].push({"@type":"ItemList","name":collectionName,"itemListOrder":"https://schema.org/ItemListOrderAscending","numberOfItems":collection.length,"itemListElement":collection.map((item,index)=>({"@type":"ListItem","position":index+1,"name":path==="/destinations"?item.name:(item.title[language]||item.title.en),"url":origin+(path==="/destinations"?"/destinations/"+item.slug:"/tours/"+item.id)}))});
   }
   if(segments.length>0){
    const section=segments[0];
