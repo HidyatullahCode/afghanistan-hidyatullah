@@ -1886,3 +1886,7 @@ footer{padding:34px 0 14px;border-top-width:3px}
 @media(max-width:850px){.travel-guide-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.travel-guide-final .container{align-items:flex-start;flex-direction:column}}
 @media(max-width:600px){.travel-guide-hero{padding:48px 0}.travel-guide-hero h1{font-size:34px}.travel-guide-actions{align-items:stretch;flex-direction:column}.travel-guide-actions>*{justify-content:center}.travel-guide-place-grid,.travel-guide-topic-grid{grid-template-columns:1fr}.travel-guide-place-grid article{padding:18px}.travel-guide-intro,.travel-guide-places,.travel-guide-topics,.travel-guide-tour-types,.travel-guide-faq{padding:38px 0}.travel-guide-final .container>div:last-child{width:100%;flex-direction:column}.travel-guide-final .container>div:last-child>*{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.travel-guide-place-grid article{transition:none}}
+
+
+/* Accessible fallback while a route chunk loads */
+.route-loading{min-height:45vh;display:grid;place-items:center;padding:40px 20px;color:#355344;font-size:15px;font-weight:700}
