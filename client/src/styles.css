@@ -2032,3 +2032,21 @@ footer .footer-column a,footer .footer-brand p,footer .footer-address,footer .fo
 footer .copy{border-color:rgba(220,224,238,.12)}
 @media(max-width:760px){.newsletter-bar{padding:30px 0 42px}.newsletter-inner{flex-direction:column;gap:20px}.newsletter-copy h2{font-size:30px}.newsletter-copy p{font-size:14px}.newsletter-form{width:100%;margin-top:0;gap:10px}.newsletter-form input,.newsletter-form button{height:54px}.newsletter-form button{padding:0 16px;gap:9px}.footer-top{padding-top:55px}.newsletter-break{display:none}}
 @media(max-width:390px){.newsletter-form{flex-direction:column;align-items:stretch}.newsletter-form button{width:100%}}
+
+
+/* Final footer payment band and closing bar */
+.payment-footer{position:relative;display:grid;grid-template-columns:minmax(280px,1fr) auto;align-items:center;column-gap:42px;row-gap:9px;margin-top:26px;padding:26px 28px;border:1px solid rgba(220,224,238,.18);border-radius:22px;background:rgba(255,255,255,.055);color:#e9eaf0}
+.payment-footer>b{grid-column:1;grid-row:1;margin:0;color:#f4f0e9;font:600 20px/1.2 "Playfair Display",Georgia,serif}
+.payment-intro{grid-column:1;grid-row:2;max-width:560px;color:#b9bdc9;font-size:14px;line-height:1.65}
+.payment-provider-list{grid-column:2;grid-row:1 / span 2;justify-content:flex-end;gap:10px}
+.payment-footer .payment-provider{width:96px;height:66px;min-height:66px;padding:10px;border:0;border-radius:14px;background:#fff;color:#243247;font-size:10px;box-shadow:0 5px 16px rgba(0,0,0,.08)}
+.payment-provider img{height:34px;max-width:75px}
+.payment-footer>small{grid-column:1 / -1;margin-top:4px;color:#969cac;font-size:10px}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:22px;padding-bottom:20px;border-top:1px solid rgba(220,224,238,.13);margin-top:25px}
+.footer-bottom .copy{display:flex;align-items:center;gap:10px;padding:0;border:0;color:#b9bdc9;font-size:13px;line-height:1.5}
+.footer-credit-dot{color:#d4d6dd;font-size:18px}
+.footer-whatsapp{display:grid;place-items:center;width:62px;height:62px;flex:0 0 62px;border-radius:50%;background:#20c875;color:#fff;box-shadow:0 0 0 10px rgba(32,200,117,.13);transition:transform .2s,box-shadow .2s}
+.footer-whatsapp:hover{transform:translateY(-3px);box-shadow:0 0 0 13px rgba(32,200,117,.13)}
+.footer-whatsapp:focus-visible{outline:3px solid #fff;outline-offset:5px}
+@media(max-width:900px){.payment-footer{grid-template-columns:1fr;gap:15px}.payment-footer>b,.payment-intro,.payment-provider-list,.payment-footer>small{grid-column:1;grid-row:auto}.payment-provider-list{justify-content:flex-start}}
+@media(max-width:600px){.payment-footer{margin-top:18px;padding:20px 16px;border-radius:16px}.payment-footer>b{font-size:18px}.payment-intro{font-size:12px}.payment-provider-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:8px}.payment-footer .payment-provider{width:100%;height:56px;min-height:56px;padding:8px}.payment-provider img{max-width:68px;height:29px}.payment-footer>small{font-size:9px}.footer-bottom{align-items:center;padding-top:18px;margin-top:18px}.footer-bottom .copy{flex-wrap:wrap;font-size:10px;gap:6px}.footer-whatsapp{width:52px;height:52px;flex-basis:52px}}
