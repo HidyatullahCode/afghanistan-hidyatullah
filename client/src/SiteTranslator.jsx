@@ -4,7 +4,7 @@ const translationCache=new Map();
 const textRecords=new WeakMap();
 const attributeRecords=new WeakMap();
 const TARGETS=["placeholder","aria-label","title","alt"];
-const SKIP="script,style,noscript,svg,.brand,.language-switcher,.notranslate,[translate='no'],[contenteditable='true']";
+const SKIP="script,style,noscript,svg,.brand,.language-option-label,.language-current,.admin,.dashboard,.notranslate,[translate='no'],[contenteditable='true']";
 
 function shouldSkip(node){
   return !node.parentElement || Boolean(node.parentElement.closest(SKIP));
