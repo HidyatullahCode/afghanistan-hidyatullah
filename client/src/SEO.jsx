@@ -5,7 +5,8 @@ import {destinations,tours} from "./data";
 const copy={
 en:{
  "/":["Afghanistan Tours | Discover Afghanistan with Local Travel Guides","Explore Afghanistan tours, destination guides and cultural heritage. Discover Bamiyan, Band-e-Amir, Kabul and Herat, then send a travel enquiry."],
- "/tours":["Afghanistan Tour Packages | Private & Group Tours","Compare sample Afghanistan tour itineraries, destinations and starting prices. Ask about current availability, inclusions and travel arrangements."],
+ "/tours":["Afghanistan Tour Packages | Private & Group Tours","Compare Afghanistan tour packages, private tours, group tour ideas, destinations and sample itineraries. Ask about current availability, inclusions and travel arrangements."],
+ "/afghanistan-travel-guide":["Afghanistan Travel Guide | Places to Visit, Culture, Tours & Travel Information","Explore places to visit in Afghanistan, Kabul and Bamiyan travel guides, Band-e-Amir, Afghan culture and food, historic sites, local tour guides, visa research and tour planning information."],
  "/destinations":["Places to Visit in Afghanistan | Travel Destination Guides","Explore Afghanistan destination guides for Bamiyan, Band-e-Amir, Kabul, Herat, Mazar-i-Sharif and more. Learn about heritage, landscapes and local travel planning."],
  "/guides":["Tour Guides in Afghanistan | Guide & Trip Planning","Learn what to confirm when enquiring about a local guide in Afghanistan, including language, experience, itinerary, costs and arrangements."],
  "/tourism":["Afghanistan Tourism | Culture, Landscapes & Heritage","Discover Afghanistan's historic cities, cultural heritage, mountain valleys and natural landscapes. Find destination information and travel planning ideas."],
@@ -23,6 +24,7 @@ en:{
 ps:{
  "/":["د افغانستان سفرونه | د افغانستان سفر او ځایونه وپېژنئ","د افغانستان سفرونه، تاریخي ځایونه او کلتوري میراث وپېژنئ. بامیان، بند امیر، کابل او هرات وګورئ او د سفر غوښتنه واستوئ."],
  "/tours":["د افغانستان سیاحتي سفرونه | شخصي او ډله‌ییز سفرونه","د افغانستان د سفرونو نمونې، ځایونه او پیل بیې پرتله کړئ. د موجودیت، خدماتو او ترتیباتو په اړه پوښتنه وکړئ."],
+ "/afghanistan-travel-guide":["د افغانستان د سفر لارښود | د لیدو ځایونه، کلتور او سفرونه","د افغانستان د لیدو ځایونه، تاریخي میراث، افغاني خواړه، ځايي لارښودان او د سفر د پلان معلومات وپېژنئ."],
  "/destinations":["په افغانستان کې د لیدو ځایونه | د سیمو لارښود","د بامیان، بند امیر، کابل، هرات او نورو سیمو په اړه معلومات، کلتوري میراث او د سفر لارښوونې ولولئ."],
  "/guides":["په افغانستان کې د سفر لارښودان | د سفر پلان","د ځايي لارښود د ژبې، تجربې، مهالوېش، لګښتونو او ترتیباتو په اړه د پوښتنې مهم ټکي زده کړئ."],
  "/tourism":["د افغانستان سیاحت | کلتور، منظرې او میراث","د افغانستان تاریخي ښارونه، کلتوري میراث، غرونه او طبیعي منظرې وپېژنئ."],
@@ -37,6 +39,7 @@ ps:{
 fa:{
  "/":["تورهای افغانستان | کشف افغانستان و مقصدهای دیدنی","تورهای افغانستان، راهنمای مقصدها و میراث فرهنگی را کشف کنید. بامیان، بند امیر، کابل و هرات را بشناسید و درخواست سفر بفرستید."],
  "/tours":["پکیج‌های تور افغانستان | سفرهای خصوصی و گروهی","برنامه‌های نمونه سفر افغانستان، مقصدها و قیمت آغازین را مقایسه کنید و درباره موجودیت و جزئیات سفر بپرسید."],
+ "/afghanistan-travel-guide":["راهنمای سفر افغانستان | مکان‌های دیدنی، فرهنگ و تورها","با مکان‌های دیدنی افغانستان، میراث تاریخی، غذاهای افغانی، راهنمایان محلی و اطلاعات برنامه‌ریزی سفر آشنا شوید."],
  "/destinations":["جاهای دیدنی افغانستان | راهنمای مقصدهای سفر","با راهنمای مقصدهای بامیان، بند امیر، کابل، هرات و دیگر مناطق افغانستان آشنا شوید."],
  "/guides":["راهنمایان تور در افغانستان | برنامه‌ریزی سفر","درباره زبان، تجربه، برنامه سفر، هزینه و ترتیبات راهنمای محلی پرسش‌های لازم را بدانید."],
  "/tourism":["گردشگری افغانستان | فرهنگ، طبیعت و میراث","شهرهای تاریخی، میراث فرهنگی، دره‌های کوهستانی و مناظر طبیعی افغانستان را کشف کنید."],
@@ -80,7 +83,7 @@ export default function SEO({lang="en"}){
    title=place?(language==="ps"?place.name+" | د افغانستان ځایونه":language==="fa"?place.name+" | مقصد افغانستان":place.name+" Afghanistan | Destination Guide"):"Afghanistan Destination Guide";
    description=place?(place.description[language]||place.description.en):"Explore destination information for Afghanistan.";
   }
-  const origin=(import.meta.env.VITE_SITE_URL||window.location.origin).replace(/\/$/,"");
+  const origin=(import.meta.env.VITE_SITE_URL||"https://afghanistan-hidyatullah.vercel.app").replace(/\/$/,"");
   const url=origin+path;
   const isAdmin=path==="/admin";
   document.title=title;
@@ -102,10 +105,19 @@ export default function SEO({lang="en"}){
   setMeta("twitter:description",description);setMeta("twitter:image",shareImage);
   setCanonical(url);
   const graph={"@context":"https://schema.org","@graph":[
-   {"@type":"Organization","@id":origin+"/#organization","name":"Afghanistan Tours","url":origin,"description":"Travel information, destination guides, sample itineraries and tour enquiry information for Afghanistan.","image":shareImage,"email":"hidyatullah602@gmail.com","telephone":"+93770808269","address":{"@type":"PostalAddress","streetAddress":"Shahr-e-Naw, Ansari Square","addressLocality":"Kabul","addressCountry":"AF"}},
+   {"@type":"TravelAgency","@id":origin+"/#organization","name":"Afghanistan Tours","url":origin,"description":"Travel information, destination guides, sample itineraries and tour enquiry information for Afghanistan.","image":shareImage,"email":"hidyatullah602@gmail.com","telephone":"+93770808269","address":{"@type":"PostalAddress","streetAddress":"Shahr-e-Naw, Ansari Square","addressLocality":"Kabul","addressCountry":"AF"}},
    {"@type":"WebSite","@id":origin+"/#website","url":origin,"name":"Afghanistan Tours","inLanguage":["en","ps","fa","ru","de","nl","ar","fr","zh-CN","ur"],"publisher":{"@id":origin+"/#organization"}},
    {"@type":"WebPage","@id":url+"#webpage","url":url,"name":title,"description":description,"isPartOf":{"@id":origin+"/#website"},"inLanguage":language}
   ]};
+  if(path==="/afghanistan-travel-guide"){
+   graph["@graph"].push({"@type":"Article","headline":title,"description":description,"mainEntityOfPage":url,"author":{"@id":origin+"/#organization"},"publisher":{"@id":origin+"/#organization"}});
+  }
+  if(place){
+   graph["@graph"].push({"@type":"TouristDestination","name":place.name,"description":place.description[language]||place.description.en,"url":url});
+  }
+  if(tour){
+   graph["@graph"].push({"@type":"TouristTrip","name":tour.title[language]||tour.title.en,"description":tour.description[language]||tour.description.en,"url":url});
+  }
   if(segments.length>0){
    const section=segments[0];
    const sectionName=section==="tours"?(language==="ps"?"سفرونه":language==="fa"?"تورها":"Tours"):section==="destinations"?(language==="ps"?"ځایونه":language==="fa"?"مقصدها":"Destinations"):title;
