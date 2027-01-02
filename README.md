@@ -47,6 +47,20 @@ Create a PostgreSQL project in Neon and use its pooled or direct connection stri
 ### Free-tier limitations
 The free Render web service can sleep when idle and may take time to wake. Free hosting and database tiers have usage, availability and backup limitations, so treat them as preview/testing infrastructure rather than a guaranteed production service for a live travel business. Check the providers' current limits before launch.
 
+## Backend API
+
+The Express API is in `server/`. It provides:
+- `GET /api/health` — checks API and PostgreSQL connectivity.
+- `POST /api/bookings` — validates and stores tour enquiries.
+- `POST /api/messages` — validates and stores contact messages (available for a future API-connected contact form).
+- `POST /api/admin/login` — issues an eight-hour administrator token.
+- Protected `GET /api/admin/bookings` and `GET /api/admin/messages` routes.
+- Protected booking-status and message-read updates.
+
+The current public contact form intentionally opens the visitor's email app; it does not submit to `/api/messages`. Tour booking enquiries use the API. This preserves the existing frontend email workflow.
+
+Backend protections include exact-origin CORS, Helmet security headers, JSON size limits, input validation, endpoint rate limits, bcrypt password verification, signed and expiring administrator tokens, and database-aware health checks. Keep the admin password hash, JWT secret, database URL and email credentials in Render environment settings only.
+
 ## Security and launch checklist
 - Use a unique strong admin password and a long random `JWT_SECRET`.
 - Keep all secrets in provider environment settings, never in GitHub or frontend `VITE_*` variables.
