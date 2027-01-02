@@ -1,6 +1,6 @@
 # Afghanistan Tours
 
-A multilingual tourism website starter with original styling and content placeholders.
+A multilingual tourism website with a React/Vite frontend and an Express/PostgreSQL API.
 
 ## Included
 - Responsive React + Vite frontend
@@ -12,7 +12,7 @@ A multilingual tourism website starter with original styling and content placeho
 - Optional email notification configuration
 
 ## Local setup
-1. Install a current Node.js LTS release and have a PostgreSQL database ready.
+1. Install Node.js 20.11 or newer and have a PostgreSQL database ready.
 2. Run `npm install` in the repository root, then in `client/` and `server/`.
 3. Copy `server/.env.example` to `server/.env` and fill in the database URL, a long random JWT secret and admin password hash.
 4. From `server/`, run `npx prisma generate`. The server start script applies the schema with `prisma db push`.
@@ -24,43 +24,34 @@ node --input-type=module -e "import bcrypt from 'bcryptjs'; console.log(await bc
 ```
 Put the resulting hash in `ADMIN_PASSWORD_HASH`. Never put a plain password or secret in GitHub.
 
-## Free-tier deployment for preview/testing
-
-This stack can be used to create a $0 preview, but it is **not a reliable production setup for a live travel business**. Free services have usage limits, may sleep or pause, and may not provide backups or uptime guarantees. Keep a separate backup of booking data and do not promise customers uninterrupted availability.
+## Deployment
 
 ### Frontend: Vercel
-1. Import this GitHub repository into Vercel.
-2. Set the project root to `client`.
-3. Build command: `npm run build` and output directory: `dist`.
-4. Add `VITE_API_URL` with the public Render API URL, without a trailing slash (for example, `https://your-api.onrender.com`).
-5. Deploy. Ensure the Vercel production domain is included in the API's `CLIENT_ORIGIN` setting.
+1. Import this repository into Vercel and set the project root to `client`.
+2. Set build command to `npm run build` and output directory to `dist`.
+3. Add `VITE_API_URL` with the public Render API URL, without a trailing slash (for example, `https://your-api.onrender.com`). This is a public API base URL, not a secret.
+4. Deploy or redeploy the frontend after setting the variable.
 
-Cloudflare Pages can also host the frontend if preferred; use `client` as the project root and the same build/output settings.
+### API: Render
+1. Create a Render Blueprint from this repository and allow it to use the root `render.yaml`, or create a Web Service manually with root directory `server`.
+2. For a manual service, use build command `npm install && npx prisma generate` and start command `npm start`. The start command applies the Prisma schema to the connected database before starting the API.
+3. Set `CLIENT_ORIGIN` to the exact production Vercel origin, for example `https://afghanistan-hidyatullah.vercel.app`. Do not add a trailing slash. If you use a different final custom domain, use that exact origin instead.
+4. Set `DATABASE_URL` to the Neon PostgreSQL connection string. Keep the connection string private.
+5. Set `JWT_SECRET` to a long, random secret and `ADMIN_PASSWORD_HASH` to a bcrypt hash of a unique admin password. Never use the plain password as the hash.
+6. Optional email alerts: set `RESEND_API_KEY` and `MAIL_FROM` using a sender address on a domain verified with Resend. SMTP variables are an alternative. The API still saves enquiries when email alerts are not configured.
+7. After Render deploys, open `https://YOUR-RENDER-SERVICE.onrender.com/api/health`. A healthy response is JSON containing `{"status":"ok"}`.
 
-### API: Render free web service (preview/testing)
-1. Create a Web Service from this repository, using the `server` root directory.
-2. Build command: `npm install && npx prisma generate`.
-3. Start command: `npm start`.
-4. Set `CLIENT_ORIGIN` to the exact Cloudflare Pages site URL.
-5. Set `DATABASE_URL` to the Neon PostgreSQL connection string.
-6. Set `JWT_SECRET` to a long random secret and `ADMIN_PASSWORD_HASH` to the bcrypt hash described above.
-7. Add `RESEND_API_KEY` if using Resend for email alerts. Set `MAIL_FROM` to a sender address on a domain verified in Resend. Keep `CONTACT_EMAIL` set to the inbox that should receive enquiries. SMTP variables are an optional alternative.
+### Database: Neon PostgreSQL
+Create a PostgreSQL project in Neon and use its pooled or direct connection string as appropriate for Prisma. Add the connection string only to Render's `DATABASE_URL` environment variable. Keep separate backups of booking and message data.
 
-Render free web services sleep after 15 minutes without traffic and may take about a minute to wake. Render's free Postgres database expires after 30 days, so do not use it for this project.
+### Free-tier limitations
+The free Render web service can sleep when idle and may take time to wake. Free hosting and database tiers have usage, availability and backup limitations, so treat them as preview/testing infrastructure rather than a guaranteed production service for a live travel business. Check the providers' current limits before launch.
 
-### Database: Neon free PostgreSQL
-Create a PostgreSQL project on Neon and copy its connection string into Render as `DATABASE_URL`. Neon Free currently has a 1 GB storage limit per project and 100 compute-hours per month. It scales to zero when idle and has limited restore history. Check the current plan limits before launch.
-
-### Email notifications
-The API supports Resend over HTTPS (recommended for Render) and SMTP as a fallback. To enable Resend, create and verify a sending domain in Resend, create an API key, then set `RESEND_API_KEY` and `MAIL_FROM` in Render. Set `MAIL_FROM` to an address on the verified domain. `CONTACT_EMAIL` is the destination inbox. Do not commit API keys. If email is not configured or a provider is unavailable, booking and contact records remain stored in PostgreSQL; email alerts are not guaranteed.
-
-## Payments
-The payment endpoint is intentionally disabled. Do not collect or store card details in this application. Any merchant or financial account and payment-provider setup must be handled by the authorized business owner in line with provider requirements and local law.
-
-## Before public business launch
-- Move to hosting and database plans suitable for production, with backups and uptime support.
-- Replace example tour names, prices, descriptions and images with verified business content and properly licensed images.
-- Confirm business contact details, travel arrangements, cancellation/refund terms, privacy policy and terms.
-- Test all three languages, booking submissions, dashboard access, mobile layout, security and database backups.
-- Keep admin credentials private and use a unique strong password.
-- The reference website's contact details and business claims have not been copied.
+## Security and launch checklist
+- Use a unique strong admin password and a long random `JWT_SECRET`.
+- Keep all secrets in provider environment settings, never in GitHub or frontend `VITE_*` variables.
+- Restrict `CLIENT_ORIGIN` to the exact production frontend origin.
+- Test booking submission, contact messages, admin login, status updates and message read/unread actions.
+- Confirm business contact details, tour descriptions, prices, images, privacy policy and cancellation terms.
+- Set up database backups and test restoring them.
+- Online payments are intentionally disabled; do not collect or store card details in this application.
