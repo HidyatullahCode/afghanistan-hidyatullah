@@ -2165,3 +2165,24 @@ main{padding-top:0!important}
  .home-operator-badge strong{font-size:13px}
  .home-operator-badge>span{font-size:17px}
 }
+
+
+/* Hero-bottom statistics: integrated over the same scenic background */
+.home-hero{position:relative;overflow:hidden}
+.home-hero-content{position:relative;z-index:2}
+.home-operator-badge{margin-top:68px}
+.home-scroll-label{margin-top:38px;color:rgba(255,255,255,.76);font-size:13px;font-weight:600;letter-spacing:3px}
+.home-highlights{position:relative;z-index:2;width:min(1000px,100%);margin:0 auto;background:transparent;color:#fff}
+.home-highlight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0;margin:0 auto}
+.home-highlight-grid>div,.home-highlight-grid>div:first-child{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 12px;border:0;text-align:center}
+.home-highlight-grid b{color:#fff;font:700 clamp(34px,4vw,52px)/1.08 "Playfair Display",Georgia,serif}
+.home-highlight-grid span{color:rgba(255,255,255,.78);font-size:clamp(13px,1.2vw,19px);font-weight:500}
+@media(max-width:760px){
+ .home-operator-badge{margin-top:36px}
+ .home-scroll-label{margin-top:25px;font-size:11px}
+ .home-highlights{width:100%}
+ .home-highlight-grid{gap:4px}
+ .home-highlight-grid>div,.home-highlight-grid>div:first-child{padding:0 4px}
+ .home-highlight-grid b{font-size:clamp(25px,7vw,36px)}
+ .home-highlight-grid span{font-size:11px;line-height:1.35}
+}
