@@ -30,6 +30,7 @@ function Header({lang,setLang,t}) {
  const [languageMenuOpen,setLanguageMenuOpen]=useState(false);
  const headerRef=useRef(null);
  const languageRef=useRef(null);
+ const languageOptionRefs=useRef([]);
  const close=()=>setOpen(false);
  useEffect(()=>{
   const handleOutsideClick=(event)=>{
@@ -59,7 +60,7 @@ function Header({lang,setLang,t}) {
    <Link className="brand" to="/" onClick={close}><span className="brand-flag" role="img" aria-label="Afghanistan flag"><i/><i/><i/><b>✦</b></span><span>AFGHANISTAN<small>TOURS & EXPERIENCES</small></span></Link>
    <div className="nav-actions">
     <details ref={languageRef} className="language-switcher" open={languageMenuOpen} onToggle={e=>setLanguageMenuOpen(e.currentTarget.open)}>
-     <summary aria-label="Choose website language">
+     <summary aria-label="Choose website language" aria-haspopup="true" aria-controls="website-language-options">
       <span className="language-globe"><Globe2 size={17}/></span>
       <span className="language-current"><small>WEBSITE LANGUAGE</small><strong className="language-current-value">{languageOptions.find(([value])=>value===lang)?.[1]||"English"}</strong></span>
       <ChevronDown className="language-chevron" size={15}/>
