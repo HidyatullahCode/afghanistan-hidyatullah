@@ -1650,3 +1650,17 @@ footer{padding:34px 0 14px;border-top-width:3px}
  .payment-footer>small{font-size:8px}
  .copy{padding:10px 0;font-size:8px}
 }
+
+
+/* Branded, helpful not-found page */
+.not-found{min-height:58vh;display:grid;place-items:center;padding:76px 0;background:radial-gradient(ellipse at 50% 0%,rgba(191,151,76,.13),transparent 58%),var(--surface,#fff)}
+.not-found-inner{max-width:850px;text-align:center}
+.not-found-code{display:block;font-size:clamp(5rem,16vw,10rem);font-weight:850;line-height:.9;letter-spacing:-.09em;color:rgba(171,132,59,.2)}
+.not-found-inner>small{display:inline-block;margin:22px 0 10px;font-size:.76rem;font-weight:800;letter-spacing:.18em;color:#a17a36}
+.not-found-inner h1{margin:0 auto 14px;max-width:720px;font-size:clamp(2rem,5vw,3.4rem);line-height:1.12}
+.not-found-inner p{max-width:600px;margin:0 auto;color:var(--muted,#667085);line-height:1.75}
+.not-found-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin-top:28px}
+.not-found-actions .primary-btn,.not-found-actions .secondary-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:11px 19px;border-radius:999px;text-decoration:none;font-weight:700}
+.not-found-actions .secondary-btn{border:1px solid rgba(120,120,120,.25);color:inherit;background:transparent}
+.not-found-actions a:focus-visible{outline:3px solid #b58a42;outline-offset:4px}
+@media(max-width:600px){.not-found{min-height:52vh;padding:54px 0}.not-found-actions{flex-direction:column;align-items:stretch}.not-found-actions a{width:100%}}
