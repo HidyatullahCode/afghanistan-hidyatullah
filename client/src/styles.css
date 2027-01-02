@@ -1533,3 +1533,22 @@ html{width:100%;overflow-x:clip;scroll-padding-top:90px}body,#root,.app,main{wid
     border-top:1px solid var(--line);
   }
 }
+
+
+/* Clear, balanced spacing between desktop and tablet navigation links */
+@media (min-width:761px){
+  .links{
+    column-gap:clamp(16px,2vw,30px);
+    row-gap:10px;
+  }
+  .links a,.links a.active{
+    padding-left:5px;
+    padding-right:5px;
+  }
+}
+@media (min-width:1100px){
+  .links{
+    justify-content:center;
+    column-gap:clamp(22px,2.2vw,34px);
+  }
+}
