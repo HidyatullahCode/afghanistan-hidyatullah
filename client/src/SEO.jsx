@@ -1,7 +1,3 @@
-import {useEffect} from "react";
-import {useLocation} from "react-router-dom";
-import {destinations,tours} from "./data";
-
 const copy={
 en:{
  "/":["Afghanistan Tours | Discover Afghanistan with Local Travel Guides","Explore Afghanistan tours, destination guides and cultural heritage. Discover Bamiyan, Band-e-Amir, Kabul and Herat, then send a travel enquiry."],
@@ -52,90 +48,128 @@ fa:{
  "/book":["درخواست تور | برنامه‌ریزی سفر افغانستان","برای تور افغانستان درخواست بفرستید و تاریخ، تعداد مسافران و علاقه‌مندی‌های خود را شریک سازید."]
 }};
 const defaults={
-en:["Afghanistan Tours | Discover Afghanistan","Explore Afghanistan destinations, cultural heritage, sample tours and travel information."],
-ps:["د افغانستان سفرونه | افغانستان وپېژنئ","د افغانستان د ځایونو، کلتوري میراث او سفرونو په اړه معلومات ترلاسه کړئ."],
-fa:["تورهای افغانستان | کشف افغانستان","درباره مقصدها، میراث فرهنگی و سفرهای افغانستان اطلاعات دریافت کنید."]
+ en:["Afghanistan Tours | Explore Afghanistan","Discover Afghanistan's destinations, cultural heritage, landscapes and carefully planned travel experiences. Explore places and send a travel enquiry."],
+ ps:["د افغانستان سفرونه | افغانستان وپېژنئ","د افغانستان د لیدو ځایونو، کلتوري میراث، طبیعي منظرو او سفرونو په اړه معلومات ترلاسه کړئ."],
+ fa:["تورهای افغانستان | راهنمای سفر و مقصدها","مقصدهای گردشگری، میراث فرهنگی و مناظر افغانستان را بشناسید و برای برنامه‌ریزی سفر درخواست بفرستید."]
 };
+const LOCALES={en:"en",ps:"ps-AF",fa:"fa-AF",ru:"ru",de:"de",nl:"nl",ar:"ar",fr:"fr",zh:"zh-CN",ur:"ur-PK"};
+const SUPPORTED=Object.keys(LOCALES);
+const ORIGIN=(import.meta.env.VITE_SITE_URL||"https://afghanistan-hidyatullah.vercel.app").replace(/\/+$/,"");
+const ORGANIZATION_ID=ORIGIN+"/#organization";
+const WEBSITE_ID=ORIGIN+"/#website";
+const FALLBACK_IMAGE="https://upload.wikimedia.org/wikipedia/commons/e/ee/Band_Amir.jpg";
+const KNOWN_STATIC_ROUTES=new Set(["/","/tours","/destinations","/guides","/tourism","/afghanistan-travel-guide","/historical-places","/gallery","/blog","/team","/faq","/about","/contact","/book","/terms","/privacy","/sitemap"]);
+function normalizedPath(pathname){
+ let decoded=pathname;
+ try{decoded=decodeURIComponent(pathname)}catch{}
+ const clean=decoded.replace(/\/{2,}/g,"/").replace(/\/+$/,"");
+ return clean||"/";
+}
+function cleanDescription(value){
+ const text=String(value||"").replace(/\s+/g," ").trim();
+ if(text.length<=160)return text;
+ const shortened=text.slice(0,157);
+ const boundary=shortened.lastIndexOf(" ");
+ return (boundary>115?shortened.slice(0,boundary):shortened).replace(/[.,;:!?-]+$/,"")+"…";
+}
 function setMeta(key,value,property=false){
  const selector=property?'meta[property="'+key+'"]':'meta[name="'+key+'"]';
  let node=document.head.querySelector(selector);
  if(!node){node=document.createElement("meta");node.setAttribute(property?"property":"name",key);document.head.appendChild(node);}
- node.setAttribute("content",value);
+ node.setAttribute("content",String(value??""));
 }
-function setCanonical(url){
- let node=document.head.querySelector('link[rel="canonical"]');
- if(!node){node=document.createElement("link");node.rel="canonical";document.head.appendChild(node);}
- node.href=url;
+function setLink(rel,href){
+ let node=document.head.querySelector('link[rel="'+rel+'"]');
+ if(!node){node=document.createElement("link");node.rel=rel;document.head.appendChild(node);}
+ node.href=href;
+}
+function setStructuredData(data){
+ let script=document.getElementById("site-structured-data");
+ if(!script){script=document.createElement("script");script.id="site-structured-data";script.type="application/ld+json";document.head.appendChild(script);}
+ script.textContent=JSON.stringify(data).replace(/</g,"\\u003c");
 }
 export default function SEO({lang="en"}){
  const {pathname}=useLocation();
  useEffect(()=>{
-  const language=copy[lang]?lang:"en";
-  const path=decodeURI(pathname).replace(/\/+$/,"")||"/";
+  const language=SUPPORTED.includes(lang)?lang:"en";
+  const locale=LOCALES[language];
+  const path=normalizedPath(pathname);
   const segments=path.split("/").filter(Boolean);
   const tour=segments[0]==="tours"&&segments[1]?tours.find(item=>item.id===segments[1]):null;
   const place=segments[0]==="destinations"&&segments[1]?destinations.find(item=>item.slug===segments[1]):null;
-  let [title,description]=copy[language][path]||defaults[language];
-  if(segments[0]==="tours"&&segments[1]){
-   title=tour?(tour.title[language]||tour.title.en)+" | "+(language==="ps"?"د افغانستان سفر":language==="fa"?"تور افغانستان":"Afghanistan Tour Package"):(language==="ps"?"د سفر جزییات":language==="fa"?"جزئیات تور":"Afghanistan Tour Details");
-   description=tour?(tour.description[language]||tour.description.en)+" "+(language==="ps"?"د سفر د نېټو او ترتیباتو په اړه پوښتنه وکړئ.":language==="fa"?"درباره تاریخ و ترتیبات سفر پرسش کنید.":"Enquire about dates and travel arrangements."):"Explore Afghanistan tour information and send an enquiry.";
-  }else if(segments[0]==="destinations"&&segments[1]){
-   title=place?(language==="ps"?place.name+" | د افغانستان ځایونه":language==="fa"?place.name+" | مقصد افغانستان":place.name+" Afghanistan | Destination Guide"):"Afghanistan Destination Guide";
-   description=place?(place.description[language]||place.description.en):"Explore destination information for Afghanistan.";
-  }
-  const origin=(import.meta.env.VITE_SITE_URL||"https://afghanistan-hidyatullah.vercel.app").replace(/\/$/,"");
-  const url=origin+path;
   const isAdmin=path==="/admin";
+  const isDetail=(segments[0]==="tours"&&segments.length===2&&Boolean(tour))||(segments[0]==="destinations"&&segments.length===2&&Boolean(place));
+  const isKnown=KNOWN_STATIC_ROUTES.has(path)||isDetail;
+  let [title,description]=(copy[language]||copy.en)[path]||(defaults[language]||defaults.en);
+  if(segments[0]==="tours"&&segments.length===2){
+   title=tour?(tour.title?.[language]||tour.title?.en)+" | "+(language==="ps"?"د افغانستان سفر":language==="fa"?"تور افغانستان":"Afghanistan Tour"):"Afghanistan Tour Not Found";
+   description=tour?(tour.description?.[language]||tour.description?.en)+" "+(language==="ps"?"د نېټو او ترتیباتو په اړه پوښتنه وکړئ.":language==="fa"?"د تاریخ و ترتیبات سفر پرسش کنید.":"Enquire about dates, inclusions and travel arrangements."):"This tour could not be found. Browse our Afghanistan tour ideas and destination guides.";
+  }else if(segments[0]==="destinations"&&segments.length===2){
+   title=place?(language==="ps"?place.name+" | د افغانستان ځایونه":language==="fa"?place.name+" | مقصد افغانستان":place.name+" in Afghanistan | Destination Guide"):"Afghanistan Destination Not Found";
+   description=place?(place.description?.[language]||place.description?.en):"This destination could not be found. Explore our Afghanistan destination guides.";
+  }
+  description=cleanDescription(description);
+  const canonical=ORIGIN+path;
+  const shareImage=tour?.image||place?.image||FALLBACK_IMAGE;
+  const imageAlt=tour?(tour.title?.[language]||tour.title?.en):place?place.name+" in Afghanistan":"Afghanistan landscapes, cultural heritage and travel destinations";
   document.title=title;
-  document.documentElement.lang=language==="zh"?"zh-CN":language;
+  document.documentElement.lang=locale;
   document.documentElement.dir=["ps","fa","ar","ur"].includes(language)?"rtl":"ltr";
   setMeta("description",description);
-  setMeta("robots",isAdmin?"noindex,nofollow":"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1");
-  setMeta("googlebot",isAdmin?"noindex,nofollow":"index,follow,max-image-preview:large");
+  setMeta("robots",isAdmin||!isKnown?"noindex,nofollow":"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1");
+  setMeta("googlebot",isAdmin||!isKnown?"noindex,nofollow":"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1");
   setMeta("author","Afghanistan Tours");
+  setMeta("application-name","Afghanistan Tours");
+  setMeta("theme-color","#0b211b");
   const verification=import.meta.env.VITE_GOOGLE_SITE_VERIFICATION;
   if(verification)setMeta("google-site-verification",verification);
-  setMeta("og:type","website",true);setMeta("og:site_name","Afghanistan Tours",true);
-  setMeta("og:title",title,true);setMeta("og:description",description,true);setMeta("og:url",url,true);
-  const shareImage=tour?.image||place?.image||"https://upload.wikimedia.org/wikipedia/commons/e/ee/Band_Amir.jpg";
+  setMeta("og:type",tour||place?"article":"website",true);
+  setMeta("og:site_name","Afghanistan Tours",true);
+  setMeta("og:title",title,true);
+  setMeta("og:description",description,true);
+  setMeta("og:url",canonical,true);
   setMeta("og:image",shareImage,true);
-  setMeta("og:image:width","1280",true);setMeta("og:image:height","720",true);
-  setMeta("twitter:image:alt",tour?(tour.title[language]||tour.title.en):place?place.name+" Afghanistan destination":"Afghanistan landscapes, heritage and travel destinations");
-  setMeta("og:image:alt",tour?(tour.title[language]||tour.title.en):place?place.name+" Afghanistan destination":"Afghanistan landscapes and travel destinations",true);
+  setMeta("og:image:secure_url",shareImage,true);
+  setMeta("og:image:alt",imageAlt,true);
+  setMeta("og:image:type","image/jpeg",true);
   setMeta("og:locale",({en:"en_US",ps:"ps_AF",fa:"fa_AF",ru:"ru_RU",de:"de_DE",nl:"nl_NL",ar:"ar",fr:"fr_FR",zh:"zh_CN",ur:"ur_PK"})[language]||"en_US",true);
-  setMeta("twitter:card","summary_large_image");setMeta("twitter:title",title);
-  setMeta("twitter:description",description);setMeta("twitter:image",shareImage);
-  setCanonical(url);
+  setMeta("twitter:card","summary_large_image");
+  setMeta("twitter:title",title);
+  setMeta("twitter:description",description);
+  setMeta("twitter:image",shareImage);
+  setMeta("twitter:image:alt",imageAlt);
+  setLink("canonical",canonical);
+
   const graph={"@context":"https://schema.org","@graph":[
-   {"@type":"TravelAgency","@id":origin+"/#organization","name":"Afghanistan Tours","url":origin,"description":"Travel information, destination guides, sample itineraries and tour enquiry information for Afghanistan.","image":shareImage,"email":"hidyatullah602@gmail.com","telephone":"+93770808269","address":{"@type":"PostalAddress","streetAddress":"Shahr-e-Naw, Ansari Square","addressLocality":"Kabul","addressCountry":"AF"}},
-   {"@type":"WebSite","@id":origin+"/#website","url":origin,"name":"Afghanistan Tours","inLanguage":["en","ps","fa","ru","de","nl","ar","fr","zh-CN","ur"],"publisher":{"@id":origin+"/#organization"}},
-   {"@type":"WebPage","@id":url+"#webpage","url":url,"name":title,"description":description,"isPartOf":{"@id":origin+"/#website"},"inLanguage":language,"primaryImageOfPage":{"@type":"ImageObject","url":shareImage},"mainEntityOfPage":url}
+   {"@type":"Organization","@id":ORGANIZATION_ID,"name":"Afghanistan Tours","url":ORIGIN,"description":"Afghanistan destination information, travel guides and tour enquiry support.","logo":FALLBACK_IMAGE,"image":shareImage,"email":"hidyatullah602@gmail.com","telephone":"+93770808269","address":{"@type":"PostalAddress","streetAddress":"Shahr-e-Naw, Ansari Square","addressLocality":"Kabul","addressCountry":"AF"},"contactPoint":{"@type":"ContactPoint","contactType":"customer enquiries","email":"hidyatullah602@gmail.com","telephone":"+93770808269","availableLanguage":["English","Pashto","Dari","Russian","German","Dutch","Arabic","French","Chinese","Urdu"]}},
+   {"@type":"WebSite","@id":WEBSITE_ID,"url":ORIGIN,"name":"Afghanistan Tours","inLanguage":SUPPORTED.map(code=>LOCALES[code]),"publisher":{"@id":ORGANIZATION_ID}},
+   {"@type":"WebPage","@id":canonical+"#webpage","url":canonical,"name":title,"description":description,"isPartOf":{"@id":WEBSITE_ID},"inLanguage":locale,"primaryImageOfPage":{"@type":"ImageObject","url":shareImage,"caption":imageAlt}}
   ]};
   if(path==="/afghanistan-travel-guide"){
-   graph["@graph"].push({"@type":"Article","headline":title,"description":description,"mainEntityOfPage":url,"author":{"@id":origin+"/#organization"},"publisher":{"@id":origin+"/#organization"}});
+   graph["@graph"].push({"@type":"Article","@id":canonical+"#article","headline":title,"description":description,"mainEntityOfPage":{"@id":canonical+"#webpage"},"image":shareImage,"author":{"@id":ORGANIZATION_ID},"publisher":{"@id":ORGANIZATION_ID},"inLanguage":locale});
   }
   if(place){
-   graph["@graph"].push({"@type":"TouristDestination","name":place.name,"description":place.description[language]||place.description.en,"url":url,"image":place.image,"touristType":["Cultural tourism","Heritage tourism","Nature tourism"],"containedInPlace":{"@type":"Country","name":"Afghanistan"}});
+   graph["@graph"].push({"@type":"TouristDestination","@id":canonical+"#destination","name":place.name,"description":place.description?.[language]||place.description?.en,"url":canonical,"image":place.image,"touristType":["Cultural tourism","Heritage tourism","Nature tourism"],"containedInPlace":{"@type":"Country","name":"Afghanistan"}});
   }
   if(tour){
-   graph["@graph"].push({"@type":"TouristTrip","name":tour.title[language]||tour.title.en,"description":tour.description[language]||tour.description.en,"url":url,"image":tour.image,"touristType":["Cultural tourism","Heritage tourism","Nature tourism"],"itinerary":{"@type":"ItemList","name":"Sample itinerary information","itemListElement":[{"@type":"ListItem","position":1,"name":"Review the proposed itinerary"},{"@type":"ListItem","position":2,"name":"Confirm dates, access and arrangements"},{"@type":"ListItem","position":3,"name":"Request written pricing and inclusions"}]}});
+   graph["@graph"].push({"@type":"TouristTrip","@id":canonical+"#trip","name":tour.title?.[language]||tour.title?.en,"description":tour.description?.[language]||tour.description?.en,"url":canonical,"image":tour.image,"touristType":["Cultural tourism","Heritage tourism"],"provider":{"@id":ORGANIZATION_ID}});
   }
   if(path==="/destinations"||path==="/tours"){
    const collection=path==="/destinations"?destinations:tours;
-   const collectionName=path==="/destinations"?"Afghanistan travel destinations":"Afghanistan tour ideas";
-   graph["@graph"].push({"@type":"ItemList","name":collectionName,"itemListOrder":"https://schema.org/ItemListOrderAscending","numberOfItems":collection.length,"itemListElement":collection.map((item,index)=>({"@type":"ListItem","position":index+1,"name":path==="/destinations"?item.name:(item.title[language]||item.title.en),"url":origin+(path==="/destinations"?"/destinations/"+item.slug:"/tours/"+item.id)}))});
+   graph["@graph"].push({"@type":"ItemList","@id":canonical+"#list","name":path==="/destinations"?"Afghanistan travel destinations":"Afghanistan tour ideas","numberOfItems":collection.length,"itemListOrder":"https://schema.org/ItemListOrderAscending","itemListElement":collection.map((item,index)=>({"@type":"ListItem","position":index+1,"name":path==="/destinations"?item.name:(item.title?.[language]||item.title?.en),"url":ORIGIN+(path==="/destinations"?"/destinations/"+item.slug:"/tours/"+item.id)}))});
   }
-  if(segments.length>0){
-   const section=segments[0];
-   const sectionName=section==="tours"?(language==="ps"?"سفرونه":language==="fa"?"تورها":"Tours"):section==="destinations"?(language==="ps"?"ځایونه":language==="fa"?"مقصدها":"Destinations"):title;
-   const items=[{"@type":"ListItem","position":1,"name":language==="ps"?"کور":language==="fa"?"خانه":"Home","item":origin+"/"}];
-   if(segments.length>1)items.push({"@type":"ListItem","position":2,"name":sectionName,"item":origin+"/"+section});
-   items.push({"@type":"ListItem","position":items.length+1,"name":tour?(tour.title[language]||tour.title.en):place?place.name:title,"item":url});
-   graph["@graph"].push({"@type":"BreadcrumbList","itemListElement":items});
+  if(path!=="/"){
+   const crumbs=[{"@type":"ListItem","position":1,"name":"Home","item":ORIGIN+"/"}];
+   if(segments.length===2){
+    const parent=segments[0]==="tours"?"Tours":"Destinations";
+    crumbs.push({"@type":"ListItem","position":2,"name":parent,"item":ORIGIN+"/"+segments[0]});
+    crumbs.push({"@type":"ListItem","position":3,"name":tour?(tour.title?.[language]||tour.title?.en):place?.name||title,"item":canonical});
+   }else{
+    crumbs.push({"@type":"ListItem","position":2,"name":title,"item":canonical});
+   }
+   graph["@graph"].push({"@type":"BreadcrumbList","itemListElement":crumbs});
   }
-  let script=document.getElementById("site-structured-data");
-  if(!script){script=document.createElement("script");script.id="site-structured-data";script.type="application/ld+json";document.head.appendChild(script);}
-  script.textContent=JSON.stringify(graph);
+  setStructuredData(graph);
  },[pathname,lang]);
  return null;
 }
