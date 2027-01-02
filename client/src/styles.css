@@ -1676,3 +1676,14 @@ footer{padding:34px 0 14px;border-top-width:3px}
 .destination-directory-content .destination-image-credit{color:#68756d}
 .destination-directory-content .destination-image-credit a{text-decoration-color:rgba(104,117,109,.45)}
 .destination-directory-content .destination-image-credit a:hover{color:#987746}
+
+
+/* Advanced tour discovery controls */
+.tour-filter-bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.tour-search-control{display:flex;flex:1 1 230px;min-width:190px;max-width:360px}
+.tour-search-control input{width:100%;min-height:44px;padding:11px 14px;border:1px solid #d9dfd9;border-radius:7px;background:#fff;color:#263b31;font:inherit;font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s}
+.tour-search-control input:focus{border-color:#9a7845;box-shadow:0 0 0 3px rgba(154,120,69,.14)}
+.tour-search-control input::placeholder{color:#849087}
+.tour-results-count{margin:13px 0 22px;color:#657168;font-size:12px;font-weight:650}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media(max-width:680px){.tour-filter-bar{align-items:stretch}.tour-search-control{flex:1 1 100%;max-width:none}.tour-filter-bar select{flex:1 1 100%;min-width:0;min-height:43px}.tour-results-count{margin:10px 0 18px}}
