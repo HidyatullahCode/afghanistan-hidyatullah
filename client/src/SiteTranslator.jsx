@@ -46,8 +46,8 @@ async function requestTranslation(value,language,signal){
 
 export default function SiteTranslator({lang}){
   useEffect(()=>{
-    // English is the source language: avoid walking the entire DOM or starting observers.
-    if(lang==="en")return undefined;
+    // SEO.jsx supplies reviewed, language-specific metadata; only translate visible page content here.
+    if(lang==="en"){document.documentElement.dataset.translationStatus="complete";return undefined;}
     const root=document.body;
     if(!root)return undefined;
     let active=true;
@@ -56,6 +56,14 @@ export default function SiteTranslator({lang}){
     const pendingAttributes=new WeakMap();
     const controllers=new Set();
     let running=0;
+    let pendingCount=0;
+    let initialScanComplete=false;
+    let failedCount=0;
+    const updateTranslationStatus=()=>{
+      if(!active)return;
+      document.documentElement.dataset.translationStatus=!initialScanComplete||pendingCount>0?"translating":failedCount>0?"partial":"complete";
+    };
+    document.documentElement.dataset.translationStatus="translating";
 
     const pump=()=>{
       while(active&&running<4&&queue.length){
@@ -73,7 +81,9 @@ export default function SiteTranslator({lang}){
       }
     };
     const enqueue=value=>new Promise((resolve,reject)=>{
-      queue.push({value,resolve,reject});
+      pendingCount++;
+      updateTranslationStatus();
+      queue.push({value,resolve:result=>{pendingCount=Math.max(0,pendingCount-1);resolve(result);updateTranslationStatus();},reject:error=>{pendingCount=Math.max(0,pendingCount-1);failedCount++;reject(error);updateTranslationStatus();}});
       pump();
     });
 
@@ -174,45 +184,9 @@ export default function SiteTranslator({lang}){
       });
     };
 
-    const metadataRecords=new Map();
-    const translateMetadata=(selector,attribute="content")=>{
-      const element=document.head.querySelector(selector);
-      if(!element)return;
-      const current=attribute==="textContent"?element.textContent:element.getAttribute(attribute);
-      if(!current?.trim())return;
-      let record=metadataRecords.get(selector);
-      if(record&&current===record.translated){
-        if(record.lang===lang)return;
-        if(attribute==="textContent")element.textContent=record.original;
-        else element.setAttribute(attribute,record.original);
-      }else if(record&&current!==record.translated){
-        record.original=current;record.translated=null;record.lang=null;
-      }else if(!record){record={original:current,translated:null,lang:null};metadataRecords.set(selector,record);}
-      if(lang==="en"){
-        if(attribute==="textContent")element.textContent=record.original;
-        else element.setAttribute(attribute,record.original);
-        record.translated=null;record.lang="en";return;
-      }
-      if(record.lang===lang||record.pending)return;
-      record.pending=true;
-      enqueue(record.original).then(translated=>{
-        if(!active)return;
-        const latest=attribute==="textContent"?element.textContent:element.getAttribute(attribute);
-        if(latest!==record.original)return;
-        record.translated=translated;record.lang=lang;
-        if(attribute==="textContent")element.textContent=translated;
-        else element.setAttribute(attribute,translated);
-      }).catch(()=>{}).finally(()=>{record.pending=false;});
-    };
-
     scanInitial();
-    queueMicrotask(()=>{
-      if(!active)return;
-      translateMetadata("title","textContent");
-      ["description","og:title","og:description","twitter:title","twitter:description"].forEach(name=>
-        translateMetadata('meta[name="'+name+'"],meta[property="'+name+'"]')
-      );
-    });
+    initialScanComplete=true;
+    updateTranslationStatus();
 
     const observer=new MutationObserver(records=>{
       if(!active)return;
