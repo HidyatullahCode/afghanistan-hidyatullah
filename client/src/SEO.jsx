@@ -59,6 +59,18 @@ const ORIGIN=(import.meta.env.VITE_SITE_URL||"https://afghanistan-hidyatullah.ve
 const ORGANIZATION_ID=ORIGIN+"/#organization";
 const WEBSITE_ID=ORIGIN+"/#website";
 const FALLBACK_IMAGE="https://upload.wikimedia.org/wikipedia/commons/e/ee/Band_Amir.jpg";
+const DETAIL_TERMS={
+ en:{tour:"Afghanistan Tour",destination:"in Afghanistan | Destination Guide",tourDescription:"Review this Afghanistan tour idea, itinerary details and current arrangements before making an enquiry.",destinationDescription:"Explore this Afghanistan destination guide and review local heritage and travel information."},
+ ps:{tour:"د افغانستان سفر",destination:"په افغانستان کې | د سیمې لارښود",tourDescription:"د افغانستان د دې سفر د نمونې، مهالوېش او اوسنیو ترتیباتو په اړه معلومات وګورئ.",destinationDescription:"د افغانستان د دې سیمې د میراث او سفر معلومات ولولئ."},
+ fa:{tour:"تور افغانستان",destination:"در افغانستان | راهنمای مقصد",tourDescription:"اطلاعات این برنامه نمونه، جزئیات مسیر و شرایط فعلی سفر را بررسی کنید.",destinationDescription:"راهنمای مقصد و اطلاعات میراث و سفر این منطقه را بخوانید."},
+ ru:{tour:"Тур по Афганистану",destination:"в Афганистане | Путеводитель",tourDescription:"Изучите пример маршрута, детали программы и актуальные условия поездки.",destinationDescription:"Читайте путеводитель по этому региону, его наследию и туристической информации."},
+ de:{tour:"Afghanistan-Rundreise",destination:"in Afghanistan | Reiseführer",tourDescription:"Informieren Sie sich über diese Beispielreise, den Reiseverlauf und aktuelle Bedingungen.",destinationDescription:"Lesen Sie den Reiseführer zu dieser Region, ihrem Kulturerbe und Reiseinformationen."},
+ nl:{tour:"Rondreis Afghanistan",destination:"in Afghanistan | Bestemmingsgids",tourDescription:"Bekijk deze voorbeeldreis, de routegegevens en de actuele reisvoorwaarden.",destinationDescription:"Lees de gids over deze bestemming, het erfgoed en de reisinformatie."},
+ ar:{tour:"جولة في أفغانستان",destination:"في أفغانستان | دليل الوجهة",tourDescription:"اطّلع على فكرة الجولة ومسارها والتفاصيل والترتيبات الحالية قبل إرسال الاستفسار.",destinationDescription:"اقرأ دليل هذه الوجهة ومعلومات التراث والسفر المحلية."},
+ fr:{tour:"Circuit en Afghanistan",destination:"en Afghanistan | Guide de destination",tourDescription:"Consultez cet exemple de circuit, son itinéraire et les conditions actuelles avant toute demande.",destinationDescription:"Lisez le guide de cette destination, son patrimoine et les informations de voyage."},
+ zh:{tour:"阿富汗旅游线路",destination:"阿富汗目的地指南",tourDescription:"查看这条参考线路、行程详情和当前安排，再提交咨询。",destinationDescription:"阅读该目的地的介绍、文化遗产和旅行信息。"},
+ ur:{tour:"افغانستان کا ٹور",destination:"افغانستان میں | منزل کی رہنمائی",tourDescription:"اس نمونہ ٹور، سفر کے منصوبے اور موجودہ انتظامات کی معلومات دیکھیں۔",destinationDescription:"اس منزل، مقامی ورثے اور سفری معلومات کے بارے میں پڑھیں。"}
+};
 const KNOWN_STATIC_ROUTES=new Set(["/","/tours","/destinations","/guides","/tourism","/afghanistan-travel-guide","/historical-places","/gallery","/blog","/team","/faq","/about","/contact","/book","/terms","/privacy","/sitemap"]);
 function normalizedPath(pathname){
  let decoded=pathname;
@@ -106,11 +118,11 @@ export default function SEO({lang="en"}){
   const isKnown=KNOWN_STATIC_ROUTES.has(path)||isDetail;
   let [title,description]=SEO_COPY[language]?.[path]||SEO_COPY.en[path]||(copy[language]||copy.en)[path]||(defaults[language]||defaults.en);
   if(segments[0]==="tours"&&segments.length===2){
-   title=tour?(tour.title?.[language]||tour.title?.en)+" | "+(language==="ps"?"د افغانستان سفر":language==="fa"?"تور افغانستان":"Afghanistan Tour"):"Afghanistan Tour Not Found";
-   description=tour?(tour.description?.[language]||tour.description?.en)+" "+(language==="ps"?"د نېټو او ترتیباتو په اړه پوښتنه وکړئ.":language==="fa"?"د تاریخ و ترتیبات سفر پرسش کنید.":"Enquire about dates, inclusions and travel arrangements."):"This tour could not be found. Browse our Afghanistan tour ideas and destination guides.";
+   title=tour?(tour.title?.[language]||tour.title?.en)+" | "+DETAIL_TERMS[language].tour:"Afghanistan Tour Not Found";
+   description=tour?DETAIL_TERMS[language].tourDescription:SEO_COPY[language]["/tours"][1];
   }else if(segments[0]==="destinations"&&segments.length===2){
-   title=place?(language==="ps"?place.name+" | د افغانستان ځایونه":language==="fa"?place.name+" | مقصد افغانستان":place.name+" in Afghanistan | Destination Guide"):"Afghanistan Destination Not Found";
-   description=place?(place.description?.[language]||place.description?.en):"This destination could not be found. Explore our Afghanistan destination guides.";
+   title=place?place.name+" | "+DETAIL_TERMS[language].destination:"Afghanistan Destination Not Found";
+   description=place?(place.description?.[language]||DETAIL_TERMS[language].destinationDescription):SEO_COPY[language]["/destinations"][1];
   }
   description=cleanDescription(description);
   const canonical=localizedUrl(language,path);
