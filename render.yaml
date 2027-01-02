@@ -2,9 +2,11 @@ services:
   - type: web
     name: afghanistan-tours-api
     runtime: node
+    plan: free
     rootDir: server
     buildCommand: npm install && npx prisma generate
     startCommand: npm start
+    healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
