@@ -8,11 +8,11 @@ const configuredUrl=process.env.SITE_URL||process.env.VITE_SITE_URL;
 const vercelProductionUrl=process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const vercelDeploymentUrl=process.env.VERCEL_URL;
 const renderUrl=process.env.RENDER_EXTERNAL_HOSTNAME;
-const raw=configuredUrl||(vercelProductionUrl?"https://"+vercelProductionUrl:vercelDeploymentUrl?"https://"+vercelDeploymentUrl:renderUrl?"https://"+renderUrl:"");
+const raw=configuredUrl||(vercelProductionUrl?"https://"+vercelProductionUrl:vercelDeploymentUrl?"https://"+vercelDeploymentUrl:renderUrl?"https://"+renderUrl:"https://afghanistan-hidyatullah.vercel.app");
 const siteUrl=raw.replace(/\/$/,"").replace(/\/$/,"");
 const nl=String.fromCharCode(10);
 
-const fixed=["/","/tours","/destinations","/guides","/tourism","/historical-places","/gallery","/blog","/team","/faq","/about","/contact","/book","/terms","/privacy"];
+const fixed=["/","/tours","/destinations","/guides","/tourism","/afghanistan-travel-guide","/historical-places","/gallery","/blog","/team","/faq","/about","/contact","/book","/terms","/privacy"];
 const extract=(name,field)=>{
  const start=source.indexOf("export const "+name);
  if(start<0)return[];
