@@ -107,12 +107,12 @@ export default function SEO({lang="en"}){
    {"@type":"WebPage","@id":url+"#webpage","url":url,"name":title,"description":description,"isPartOf":{"@id":origin+"/#website"},"inLanguage":language}
   ]};
   if(segments.length>0){
-   const label=tour?(tour.title[language]||tour.title.en):place?(place.name):segments[1];
-   graph["@graph"].push({"@type":"BreadcrumbList","itemListElement":[
-    {"@type":"ListItem","position":1,"name":language==="ps"?"کور":language==="fa"?"خانه":"Home","item":origin+"/"},
-    {"@type":"ListItem","position":2,"name":segments[0]==="tours"?(language==="ps"?"سفرونه":language==="fa"?"تورها":"Tours"):(language==="ps"?"ځایونه":language==="fa"?"مقصدها":"Destinations"),"item":origin+"/"+segments[0]},
-    {"@type":"ListItem","position":3,"name":label,"item":url}
-   ]});
+   const section=segments[0];
+   const sectionName=section==="tours"?(language==="ps"?"سفرونه":language==="fa"?"تورها":"Tours"):section==="destinations"?(language==="ps"?"ځایونه":language==="fa"?"مقصدها":"Destinations"):title;
+   const items=[{"@type":"ListItem","position":1,"name":language==="ps"?"کور":language==="fa"?"خانه":"Home","item":origin+"/"}];
+   if(segments.length>1)items.push({"@type":"ListItem","position":2,"name":sectionName,"item":origin+"/"+section});
+   items.push({"@type":"ListItem","position":items.length+1,"name":tour?(tour.title[language]||tour.title.en):place?place.name:title,"item":url});
+   graph["@graph"].push({"@type":"BreadcrumbList","itemListElement":items});
   }
   let script=document.getElementById("site-structured-data");
   if(!script){script=document.createElement("script");script.id="site-structured-data";script.type="application/ld+json";document.head.appendChild(script);}
