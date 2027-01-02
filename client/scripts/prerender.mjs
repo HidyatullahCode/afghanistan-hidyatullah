@@ -6,6 +6,19 @@ import { destinations, tours } from "../src/data.js";
 
 const origin = "http://127.0.0.1:4173";
 const outputRoot = resolve(process.cwd(), "dist");
+const languages = ["en", "ps", "fa", "ru", "de", "nl", "ar", "fr", "zh", "ur"];
+const localeCodes = {
+  en: "en",
+  ps: "ps-AF",
+  fa: "fa-AF",
+  ru: "ru",
+  de: "de",
+  nl: "nl",
+  ar: "ar",
+  fr: "fr",
+  zh: "zh-CN",
+  ur: "ur-PK",
+};
 const fixedRoutes = [
   "/",
   "/tours",
@@ -25,13 +38,20 @@ const fixedRoutes = [
   "/privacy",
   "/sitemap",
 ];
-const routes = [
+const baseRoutes = [
   ...new Set([
     ...fixedRoutes,
     ...tours.map((tour) => "/tours/" + tour.id),
     ...destinations.map((destination) => "/destinations/" + destination.slug),
   ]),
 ];
+const routes = languages.flatMap((language) =>
+  baseRoutes.map((route) =>
+    language === "en"
+      ? route
+      : "/" + language + (route === "/" ? "/" : route),
+  ),
+);
 
 let server;
 let browser;
@@ -61,6 +81,11 @@ try {
   let completed = 0;
 
   for (const route of routes) {
+    const language = route.split("/").filter(Boolean)[0];
+    const selectedLanguage = languages.includes(language) ? language : "en";
+    const expectedLocale = localeCodes[selectedLanguage];
+    const expectedCanonical = "https://afghanistan-hidyatullah.vercel.app" + route;
+
     const response = await page.goto(origin + route, {
       waitUntil: "domcontentloaded",
     });
@@ -70,17 +95,21 @@ try {
     }
 
     await page.waitForFunction(
-      () => {
+      (locale, canonical) => {
         const main = document.querySelector("main");
-        const canonical = document.querySelector('link[rel="canonical"]');
+        const canonicalLink = document.querySelector('link[rel="canonical"]');
         return Boolean(
           main &&
           main.innerText.trim().length > 80 &&
-          canonical &&
-          document.title.includes("Afghanistan")
+          document.documentElement.lang === locale &&
+          canonicalLink &&
+          canonicalLink.href === canonical &&
+          document.title.trim().length > 8
         );
       },
-      { timeout: 20000 },
+      { timeout: 30000 },
+      expectedLocale,
+      expectedCanonical,
     );
 
     await page.evaluate(
@@ -100,7 +129,7 @@ try {
     console.log("Prerendered " + route + " (" + completed + "/" + routes.length + ")");
   }
 
-  console.log("Successfully prerendered " + completed + " public routes.");
+  console.log("Successfully prerendered " + completed + " localized public routes.");
 } catch (error) {
   console.error("Prerendering failed:", error);
   process.exitCode = 1;
