@@ -18,7 +18,7 @@ const extract=(name,field)=>{
  if(start<0)return[];
  const end=source.indexOf("];",start);
  const block=source.slice(start,end<0?undefined:end);
- const pattern=String.raw`${field}\\s*:\\s*["']([^"']+)["']`;
+ const pattern=field + "\\s*:\\s*[\"']([^\"']+)[\"']";
  return [...block.matchAll(new RegExp(pattern,"g"))].map(match=>match[1]);
 };
 const tourIds=extract("tours","id");
