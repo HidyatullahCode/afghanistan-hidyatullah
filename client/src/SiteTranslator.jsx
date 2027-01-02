@@ -50,6 +50,24 @@ export default function SiteTranslator({lang}){
         });
       }
     };
+    const pendingText=new WeakSet();
+    const pendingAttributes=new WeakMap();
+    const requestQueue=[];
+    let runningRequests=0;
+    const queueTranslation=(value)=>new Promise((resolve,reject)=>{
+      requestQueue.push({value,resolve,reject});
+      pumpQueue();
+    });
+    const pumpQueue=()=>{
+      while(active && runningRequests<5 && requestQueue.length){
+        const task=requestQueue.shift();
+        runningRequests++;
+        translateValue(task.value,lang).then(task.resolve,task.reject).finally(()=>{
+          runningRequests--;
+          pumpQueue();
+        });
+      }
+    };
 
     const translateTextNode=(node)=>{
       if(!node.isConnected || shouldSkip(node)) return;
