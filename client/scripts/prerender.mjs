@@ -79,6 +79,7 @@ try {
   page.setDefaultNavigationTimeout(30000);
 
   let completed = 0;
+  await page.goto(origin + "/", { waitUntil: "domcontentloaded" });
 
   for (const route of routes) {
     const language = route.split("/").filter(Boolean)[0];
@@ -86,12 +87,12 @@ try {
     const expectedLocale = localeCodes[selectedLanguage];
     const expectedCanonical = "https://afghanistan-hidyatullah.vercel.app" + route;
 
-    const response = await page.goto(origin + route, {
-      waitUntil: "domcontentloaded",
-    });
-
-    if (response && response.status() >= 400) {
-      throw new Error("Could not prerender " + route + " (HTTP " + response.status() + ")");
+    if (route !== "/") {
+      await page.evaluate((nextRoute, isEnglish) => {
+        document.documentElement.dataset.translationStatus = isEnglish ? "complete" : "navigating";
+        history.pushState({}, "", nextRoute);
+        window.dispatchEvent(new PopStateEvent("popstate"));
+      }, route, selectedLanguage === "en");
     }
 
     await page.waitForFunction(
@@ -104,10 +105,11 @@ try {
           document.documentElement.lang === locale &&
           canonicalLink &&
           canonicalLink.href === canonical &&
-          document.title.trim().length > 8
+          document.title.trim().length > 8 &&
+          ["complete", "partial"].includes(document.documentElement.dataset.translationStatus)
         );
       },
-      { timeout: 30000 },
+      { timeout: 120000 },
       expectedLocale,
       expectedCanonical,
     );
@@ -126,6 +128,8 @@ try {
     await writeFile(outputPath, html, "utf8");
 
     completed += 1;
+    const translationStatus = await page.evaluate(() => document.documentElement.dataset.translationStatus || "unknown");
+    if (translationStatus === "partial") console.warn("Some text could not be translated for " + route + "; check the translation service.");
     console.log("Prerendered " + route + " (" + completed + "/" + routes.length + ")");
   }
 
