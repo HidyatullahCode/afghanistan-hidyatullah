@@ -107,7 +107,7 @@ try {
             document.documentElement.lang === locale &&
             canonicalLink &&
             canonicalLink.href === canonical &&
-            document.title.trim().length > 8
+            document.title.trim().length > 0
           );
         },
         { timeout: 30000 },
