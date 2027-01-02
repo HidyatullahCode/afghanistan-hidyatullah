@@ -67,10 +67,11 @@ function Header({lang,setLang,t}) {
      </summary>
      <div className="language-panel" role="group" aria-label="Available languages">
       <div className="language-panel-heading"><span>Choose your language</span><small>10 LANGUAGES</small></div>
-      <div className="language-options">{languageOptions.map(([value,nativeName,englishName,locale])=><button type="button" key={value} lang={locale} dir={["ps","fa","ar","ur"].includes(value)?"rtl":"ltr"} className={lang===value?"language-option active":"language-option"} aria-pressed={lang===value} onClick={()=>{setLang(value);setLanguageMenuOpen(false);if(languageRef.current)languageRef.current.open=false;}}>
-       <span className="language-option-label"><strong>{nativeName}</strong><small>{englishName}</small></span>{lang===value&&<Check size={16} aria-hidden="true"/>}
+      <p className="language-panel-help">Select your preferred language. Your choice is saved for your next visit.</p>
+      <div className="language-options" id="website-language-options">{languageOptions.map(([value,nativeName,englishName,locale],index)=><button type="button" key={value} ref={node=>languageOptionRefs.current[index]=node} lang={locale} dir={["ps","fa","ar","ur"].includes(value)?"rtl":"ltr"} className={lang===value?"language-option active":"language-option"} aria-pressed={lang===value} onKeyDown={event=>{const keys=["ArrowRight","ArrowDown","ArrowLeft","ArrowUp","Home","End"];if(!keys.includes(event.key))return;event.preventDefault();const next=event.key==="Home"?0:event.key==="End"?languageOptions.length-1:(index+(["ArrowRight","ArrowDown"].includes(event.key)?1:-1)+languageOptions.length)%languageOptions.length;languageOptionRefs.current[next]?.focus();}} onClick={()=>{setLang(value);setLanguageMenuOpen(false);if(languageRef.current)languageRef.current.open=false;}}>
+       <span className="language-option-label"><strong>{nativeName}</strong><small>{englishName}</small></span>{lang===value&&<><span className="language-selected-label">Selected</span><Check size={16} aria-hidden="true"/></>}
       </button>)}</div>
-     </div>
+     </div>/div>
     </details>
     <Link className="nav-book" to="/book" onClick={close}>{t.book}<ArrowRight size={14}/></Link>
     <button className="mobile" aria-label="Toggle navigation" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
