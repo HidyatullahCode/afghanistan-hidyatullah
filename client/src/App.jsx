@@ -321,7 +321,7 @@ function Admin({t}){
   }catch(e){setError(e.message||"Could not load dashboard data.");}
   finally{setBusy(false);}
  }
- useEffect(()=>{if(token)load(token);},[]);
+ useEffect(()=>{localStorage.removeItem("adminToken");if(token)load(token);},[]);
  async function login(e){
   e.preventDefault();setError("");setBusy(true);
   try{
@@ -352,7 +352,7 @@ function Admin({t}){
  function exportBookings(){
   const columns=["Reference","Customer","Email","Phone","Tour","Preferred date","Guests","Status","Received","Message"];
   const rows=filtered.map(b=>[b.id,b.name,b.email,b.phone||"",b.tourName,b.date||"",b.guests,b.status,b.createdAt,b.message||""]);
-  const quote=value=>'"'+String(value??"").replace(/"/g,'""').replace(/[\r\n]+/g," ")+'"';
+  const quote=value=>{const safe=String(value??"").replace(/[\\r\\n]+/g," ");const protectedValue=/^[=+\\-@\\t]/.test(safe)?"\'"+safe:safe;return \'"\'+protectedValue.replace(/"/g,\'""\')+\'"\';};
   const csv="\uFEFF"+[columns,...rows].map(row=>row.map(quote).join(",")).join("\r\n");
   const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
   const link=document.createElement("a");link.href=url;link.download="afghanistan-tours-bookings.csv";document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
