@@ -103,8 +103,18 @@ function Home({lang,t}){
  const heroImage=destinations.find(d=>d.slug==="band-e-amir")?.image;
  return <div className="home-page">
   <section className="home-hero">
-   <img className="home-hero-image" src={heroImage} alt="" aria-hidden="true" fetchPriority="high" loading="eager" decoding="async" />
-   <div className="container home-hero-content"><small>{c.kicker}</small><h1>{c.title}</h1><p>{c.lead}</p><div className="home-hero-actions"><Link className="home-primary-btn" to="/tours">{c.explore}<ArrowRight size={17}/></Link><a className="home-outline-btn" href="https://eafghans.com/e-visa/" target="_blank" rel="noopener noreferrer">{c.visa}<ArrowRight size={17}/></a></div><div className="home-hero-note"><span>✦</span> Afghanistan Tours <span className="home-note-divider"/> Travel information should be confirmed before departure.</div></div>
+   <img className="home-hero-image" src={heroImage} alt="Band-e-Amir lakes and mountains in Afghanistan" fetchPriority="high" loading="eager" decoding="async" />
+   <div className="container home-hero-content">
+    <h1><span>Explore</span><strong>Afghanistan</strong></h1>
+    <p>Journey through ancient cities, majestic mountains, and timeless traditions. Experience the untold beauty of a land where history breathes.</p>
+    <div className="home-hero-actions">
+     <Link className="home-primary-btn" to="/tours">Start Your Adventure <ArrowRight size={19}/></Link>
+     <a className="home-outline-btn" href="https://www.youtube.com/results?search_query=Afghanistan+travel+and+tourism" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▷</span> Watch Video</a>
+     <a className="home-outline-btn" href="https://eafghans.com/e-visa/" target="_blank" rel="noopener noreferrer">♧ Apply for e-Visa</a>
+    </div>
+    <div className="home-visa-inline">Apply for your Afghanistan visa online — <a href="https://eafghans.com/e-visa/" target="_blank" rel="noopener noreferrer">eafghans.com/e-visa</a></div>
+    <div className="home-operator-badge"><span>✦</span><strong>Licensed Tour Operator — <b>ATO-KBL-478</b></strong><span>✦</span></div>
+   </div>
   </section>
   <section className="home-highlights"><div className="container home-highlight-grid"><div><b>01</b><span>{c.highlight1}</span></div><div><b>02</b><span>{c.highlight2}</span></div><div><b>03</b><span>{c.highlight3}</span></div></div></section>
   <section className="section home-destinations"><div className="container"><div className="home-section-heading"><div><small>AFGHANISTAN / DESTINATIONS</small><h2>{c.destinations}</h2><p>{c.destLead}</p></div><Link className="home-text-link" to="/destinations">{c.allTours} <ArrowRight size={16}/></Link></div><div className="home-destination-grid">{featured.map((d,i)=><Link className={"home-destination-card home-destination-"+i} to={"/destinations/"+d.slug} key={d.slug}><img src={d.image} alt={d.name} loading="lazy" decoding="async"/><span>{d.name}</span><b>{c.discover} <ArrowRight size={15}/></b></Link>)}</div></div></section>
