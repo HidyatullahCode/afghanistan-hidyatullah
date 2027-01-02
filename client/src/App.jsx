@@ -283,7 +283,7 @@ function TourDetail({lang,t}) {
 }
 
 function Admin({t}){
- const [token,setToken]=useState(()=>sessionStorage.getItem("adminToken")||"");
+ const [token,setToken]=useState(()=>typeof window!=="undefined"?(window.sessionStorage.getItem("adminToken")||""):"");
  const [password,setPassword]=useState("");
  const [bookings,setBookings]=useState([]);
  const [messages,setMessages]=useState([]);
