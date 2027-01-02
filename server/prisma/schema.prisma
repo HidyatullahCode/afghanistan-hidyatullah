@@ -20,6 +20,9 @@ model Booking {
   status        String   @default("New")
   paymentStatus String   @default("Not paid")
   createdAt     DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([status, createdAt])
 }
 
 model Message {
@@ -30,4 +33,7 @@ model Message {
   message   String
   isRead    Boolean  @default(false)
   createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([isRead, createdAt])
 }
