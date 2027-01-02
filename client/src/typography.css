@@ -1,0 +1,164 @@
+/* Site-wide readability upgrade: larger, clearer text on every page */
+:root {
+  font-size: 16px;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-size: 16px;
+  line-height: 1.65;
+}
+p {
+  font-size: 15px;
+  line-height: 1.85;
+}
+.section p,
+.about p,
+.intro p,
+.destination-card p,
+.home-seo-inner p,
+.home-visa-heading > p,
+.aatg-destination-grid span,
+.safety-note {
+  font-size: 15px;
+  line-height: 1.85;
+}
+.card p,
+.extra-card p,
+.home-visa-steps p,
+.home-seo-services span,
+.aatg-price-note span {
+  font-size: 14px;
+  line-height: 1.8;
+}
+.card small,
+.card b,
+.destination-card span,
+.footer-column a,
+.footer-contact a,
+.footer-address,
+.footer-contact {
+  font-size: 13px;
+}
+.hero p,
+.intro p {
+  font-size: 16px;
+}
+.hero small,
+.intro small,
+.section small,
+.dark small,
+.about small {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+button,
+input,
+textarea,
+select {
+  font-size: 15px;
+}
+.contact label,
+.admin label {
+  font-size: 14px;
+}
+.contact input,
+.contact textarea,
+.contact select,
+.admin input {
+  font-size: 15px;
+}
+.footer-brand > p,
+.footer-app p,
+.payment-intro,
+.payment-footer > small {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.footer-column h3 {
+  font-size: 14px;
+}
+.copy {
+  font-size: 12px;
+  line-height: 1.7;
+}
+.dashboard table,
+.dashboard td,
+.dashboard th {
+  font-size: 13px;
+}
+.dashboard td select,
+.dashactions button,
+.dash-tabs button,
+.message button {
+  font-size: 13px;
+}
+.empty,
+.error,
+.message p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.home-seo-inner > small,
+.home-visa-heading > small {
+  font-size: 12px;
+}
+.home-seo-services strong,
+.home-visa-steps h3,
+.aatg-destination-grid strong {
+  font-size: 15px;
+}
+.home-visa-step-number {
+  font-size: 15px;
+}
+/* Keep navigation compact while making it comfortably readable. */
+.links a,
+.more-menu summary {
+  font-size: 13px;
+}
+.nav-book {
+  font-size: 12px;
+}
+.lang select {
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  p,
+  .hero p,
+  .intro p,
+  .about p,
+  .section p,
+  .destination-card p,
+  .home-seo-inner p,
+  .home-visa-heading > p,
+  .safety-note {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .card p,
+  .extra-card p,
+  .home-visa-steps p,
+  .home-seo-services span,
+  .aatg-destination-grid span {
+    font-size: 14px;
+  }
+  .links a { font-size: 15px; }
+  .footer-column h3 { font-size: 14px; }
+  .footer-column a,
+  .footer-contact a,
+  .footer-address,
+  .footer-contact {
+    font-size: 12px;
+  }
+  .footer-brand > p,
+  .footer-app p,
+  .payment-intro {
+    font-size: 13px;
+  }
+  .copy { font-size: 11px; }
+  .contact label { font-size: 14px; }
+  .contact input,
+  .contact textarea,
+  .contact select { font-size: 16px; }
+}
