@@ -39,6 +39,12 @@ app.use(cors({
   maxAge: 86400,
 }));
 app.use(express.json({ limit: "25kb", strict: true }));
+app.use("/api/admin", (_req, res, next) => {
+  res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
+  res.set("Pragma", "no-cache");
+  res.set("Expires", "0");
+  next();
+});
 app.use("/api", rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 120,
@@ -291,7 +297,7 @@ app.post("/api/messages", messageLimiter, async (req, res) => {
 
 app.post("/api/admin/login", loginLimiter, async (req, res) => {
   try {
-    const password = clean(req.body?.password);
+    const password = typeof req.body?.password === "string" ? req.body.password : "";
     if (!process.env.ADMIN_PASSWORD_HASH || !process.env.JWT_SECRET) {
       return res.status(503).json({ error: "Admin login is not configured." });
     }
