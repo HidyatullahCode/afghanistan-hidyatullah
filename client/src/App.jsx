@@ -1,6 +1,6 @@
 import {lazy,Suspense,useEffect,useState} from "react";
 import {Link,NavLink,Route,Routes,useLocation} from "react-router-dom";
-import {ArrowRight,Globe2,Menu,X} from "lucide-react";
+import {ArrowRight,Check,ChevronDown,Globe2,Menu,X} from "lucide-react";
 import {tours,destinations} from "./data";
 import SEO from "./SEO.jsx";
 const ExtraPage=lazy(()=>import("./ExtraPages.jsx"));
@@ -20,7 +20,19 @@ function Header({lang,setLang,t}) {
   <div className="nav-top">
    <Link className="brand" to="/" onClick={close}><span className="brand-flag" role="img" aria-label="Afghanistan flag"><i/><i/><i/><b>✦</b></span><span>AFGHANISTAN<small>TOURS & EXPERIENCES</small></span></Link>
    <div className="nav-actions">
-    <label className="lang"><Globe2 size={16}/><select aria-label="Choose language" value={lang} onChange={e=>setLang(e.target.value)}>{languageOptions.map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>
+    <details className="language-switcher">
+     <summary aria-label="Choose website language">
+      <span className="language-globe"><Globe2 size={17}/></span>
+      <span className="language-current"><small>LANGUAGE</small><strong>{languageOptions.find(([value])=>value===lang)?.[1]||"🇬🇧 English"}</strong></span>
+      <ChevronDown className="language-chevron" size={15}/>
+     </summary>
+     <div className="language-panel" role="group" aria-label="Available languages">
+      <div className="language-panel-heading"><span>Choose your language</span><small>10 LANGUAGES</small></div>
+      <div className="language-options">{languageOptions.map(([value,label])=><button type="button" key={value} className={lang===value?"language-option active":"language-option"} aria-pressed={lang===value} onClick={e=>{setLang(value);e.currentTarget.closest("details").open=false;}}>
+       <span className="language-option-label">{label}</span>{lang===value&&<Check size={16}/>}
+      </button>)}</div>
+     </div>
+    </details>
     <Link className="nav-book" to="/book" onClick={close}>{t.book}<ArrowRight size={14}/></Link>
     <button className="mobile" aria-label="Toggle navigation" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
    </div>
