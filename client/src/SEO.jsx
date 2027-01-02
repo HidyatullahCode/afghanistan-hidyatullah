@@ -90,6 +90,8 @@ export default function SEO({lang="en"}){
   setMeta("robots",isAdmin?"noindex,nofollow":"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1");
   setMeta("googlebot",isAdmin?"noindex,nofollow":"index,follow,max-image-preview:large");
   setMeta("author","Afghanistan Tours");
+  const verification=import.meta.env.VITE_GOOGLE_SITE_VERIFICATION;
+  if(verification)setMeta("google-site-verification",verification);
   setMeta("og:type","website",true);setMeta("og:site_name","Afghanistan Tours",true);
   setMeta("og:title",title,true);setMeta("og:description",description,true);setMeta("og:url",url,true);
   const shareImage=tour?.image||place?.image||"https://upload.wikimedia.org/wikipedia/commons/e/ee/Band_Amir.jpg";
@@ -104,7 +106,7 @@ export default function SEO({lang="en"}){
    {"@type":"WebSite","@id":origin+"/#website","url":origin,"name":"Afghanistan Tours","inLanguage":["en","ps","fa","ru","de","nl","ar","fr","zh-CN","ur"],"publisher":{"@id":origin+"/#organization"}},
    {"@type":"WebPage","@id":url+"#webpage","url":url,"name":title,"description":description,"isPartOf":{"@id":origin+"/#website"},"inLanguage":language}
   ]};
-  if(segments.length>1&&["tours","destinations"].includes(segments[0])){
+  if(segments.length>0){
    const label=tour?(tour.title[language]||tour.title.en):place?(place.name):segments[1];
    graph["@graph"].push({"@type":"BreadcrumbList","itemListElement":[
     {"@type":"ListItem","position":1,"name":language==="ps"?"کور":language==="fa"?"خانه":"Home","item":origin+"/"},
