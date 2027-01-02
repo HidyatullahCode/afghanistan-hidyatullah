@@ -1,4 +1,4 @@
-import {lazy,Suspense,useEffect,useState} from "react";
+import {lazy,Suspense,useEffect,useRef,useState} from "react";
 import {Link,NavLink,Route,Routes,useLocation} from "react-router-dom";
 import {ArrowRight,Check,ChevronDown,Globe2,Menu,MessageCircle,X} from "lucide-react";
 import {tours,destinations} from "./data";
@@ -14,13 +14,35 @@ fa:{nav:["خانه","تورها","مقصدها","درباره ما","تماس"],
 }
 function Header({lang,setLang,t}) {
  const [open,setOpen]=useState(false);
+ const headerRef=useRef(null);
+ const languageRef=useRef(null);
  const close=()=>setOpen(false);
+ useEffect(()=>{
+  const handleOutsideClick=(event)=>{
+   if(!languageRef.current?.contains(event.target)&&languageRef.current){
+    languageRef.current.open=false;
+   }
+   if(!headerRef.current?.contains(event.target)) close();
+  };
+  const handleEscape=(event)=>{
+   if(event.key==="Escape"){
+    close();
+    if(languageRef.current) languageRef.current.open=false;
+   }
+  };
+  document.addEventListener("pointerdown",handleOutsideClick);
+  document.addEventListener("keydown",handleEscape);
+  return ()=>{
+   document.removeEventListener("pointerdown",handleOutsideClick);
+   document.removeEventListener("keydown",handleEscape);
+  };
+ },[]);
  const links=[["/",t.nav[0]],["/tours",t.nav[1]],["/destinations",t.nav[2]],["/guides",t.guides],["/gallery",t.gallery],["/blog",t.blog],["/about",t.nav[3]],["/faq",t.faq],["/contact",t.nav[4]]];
- return <header><div className="container nav-shell">
+ return <header ref={headerRef}><div className="container nav-shell">
   <div className="nav-top">
    <Link className="brand" to="/" onClick={close}><span className="brand-flag" role="img" aria-label="Afghanistan flag"><i/><i/><i/><b>✦</b></span><span>AFGHANISTAN<small>TOURS & EXPERIENCES</small></span></Link>
    <div className="nav-actions">
-    <details className="language-switcher">
+    <details ref={languageRef} className="language-switcher">
      <summary aria-label="Choose website language">
       <span className="language-globe"><Globe2 size={17}/></span>
       <span className="language-current"><small>LANGUAGE</small><strong>{languageOptions.find(([value])=>value===lang)?.[1]||"🇬🇧 English"}</strong></span>
