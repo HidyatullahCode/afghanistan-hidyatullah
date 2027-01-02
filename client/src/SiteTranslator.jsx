@@ -32,6 +32,24 @@ export default function SiteTranslator({lang}){
     if(!root) return undefined;
     let active=true;
     let scheduled=false;
+    const pendingText=new WeakSet();
+    const pendingAttributes=new WeakMap();
+    const requestQueue=[];
+    let runningRequests=0;
+    const queueTranslation=(value)=>new Promise((resolve,reject)=>{
+      requestQueue.push({value,resolve,reject});
+      pumpQueue();
+    });
+    const pumpQueue=()=>{
+      while(active && runningRequests<5 && requestQueue.length){
+        const task=requestQueue.shift();
+        runningRequests++;
+        translateValue(task.value,lang).then(task.resolve,task.reject).finally(()=>{
+          runningRequests--;
+          pumpQueue();
+        });
+      }
+    };
 
     const translateTextNode=(node)=>{
       if(!node.isConnected || shouldSkip(node)) return;
@@ -59,17 +77,14 @@ export default function SiteTranslator({lang}){
       if(record.lang===lang || record.failedLang===lang || pendingText.has(node)) return;
       const original=record.original;
       pendingText.add(node);
-      translateValue(original,lang).then(translated=>{
+      queueTranslation(original).then(translated=>{
         if(!active || !node.isConnected || node.nodeValue!==original) return;
         record.translated=translated;
         record.lang=lang;
         node.nodeValue=translated;
       }).catch(()=>{
         record.failedLang=lang;
-      }).finally(()=>{});
-      // WeakSet entries are released by the scheduled microtask below.
-      Promise.resolve().then(()=>{});
-      setTimeout(()=>pendingText.delete(node),0);
+      }).finally(()=>pendingText.delete(node));
     };
 
     const translateAttribute=(element,name)=>{
@@ -98,7 +113,7 @@ export default function SiteTranslator({lang}){
       if(record.lang===lang || record.failedLang===lang || pending.has(name)) return;
       pending.add(name);
       const original=record.original;
-      translateValue(original,lang).then(translated=>{
+      queueTranslation(original).then(translated=>{
         if(!active || !element.isConnected || element.getAttribute(name)!==original) return;
         record.translated=translated;record.lang=lang;element.setAttribute(name,translated);
       }).catch(()=>{record.failedLang=lang;}).finally(()=>pending.delete(name));
