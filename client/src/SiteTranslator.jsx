@@ -46,6 +46,8 @@ async function requestTranslation(value,language,signal){
 
 export default function SiteTranslator({lang}){
   useEffect(()=>{
+    // English is the source language: avoid walking the entire DOM or starting observers.
+    if(lang==="en")return undefined;
     const root=document.body;
     if(!root)return undefined;
     let active=true;
