@@ -2082,3 +2082,14 @@ footer .copy{border-color:rgba(220,224,238,.12)}
   .newsletter-inner{align-items:stretch}
   .newsletter-form{margin-left:0;align-self:stretch}
 }
+
+/* Explicit desktop placement: newsletter form on the RIGHT, copy on the LEFT */
+@media (min-width:761px){
+ footer .newsletter-bar .newsletter-inner{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(480px,590px)!important;align-items:start!important;column-gap:48px!important}
+ footer .newsletter-bar .newsletter-copy{grid-column:1!important;grid-row:1!important;justify-self:start!important}
+ footer .newsletter-bar .newsletter-form{grid-column:2!important;grid-row:1!important;justify-self:end!important;align-self:start!important;width:100%!important;max-width:590px!important;margin:0!important}
+}
+@media (max-width:760px){
+ footer .newsletter-bar .newsletter-inner{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+ footer .newsletter-bar .newsletter-form{order:2!important;width:100%!important;margin:0!important}
+}
