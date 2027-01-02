@@ -30,7 +30,7 @@ function Header({lang,setLang,t}) {
  </div></header>
 }
 function Footer({t}){const groups=[
-{title:"Destinations",links:[["/destinations/kabul","Kabul"],["/destinations/bamiyan","Bamiyan"],["/destinations/band-e-amir","Band-e-Amir"],["/destinations/herat","Herat"],["/destinations/mazar-i-sharif","Mazar-i-Sharif"],["/destinations","Panjshir"]]},
+{title:"Destinations",links:[["/destinations/kabul","Kabul"],["/destinations/bamiyan","Bamiyan"],["/destinations/band-e-amir","Band-e-Amir"],["/destinations/herat","Herat"],["/destinations/mazar-i-sharif","Mazar-i-Sharif"],["/destinations/panjshir","Panjshir"]]},
 {title:"Tours & Experiences",links:[["/tours","All Tours"],["/guides","Tour Guide in Afghanistan"],["/tourism","Afghanistan Tourism"],["/tours","Private Tours"],["/tours","Group Tours"],]},
 {title:"Company",links:[["/about","About Us"],["/gallery","Gallery"],["/blog","Blog"],["/contact","Contact"]]},
 {title:"Resources",links:[["/faq","FAQ"],["/book","Book a Tour"],["/terms","Terms & Conditions"],["/privacy","Privacy Policy"],["/sitemap","Sitemap"]]}
