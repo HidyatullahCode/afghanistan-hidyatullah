@@ -1,22 +1,20 @@
 import {useEffect} from "react";
 
-const translationCache = new Map();
-const textRecords = new WeakMap();
-const attributeRecords = new WeakMap();
-const pendingText = new WeakSet();
-const pendingAttributes = new WeakMap();
-const TARGETS = ["placeholder","aria-label","title","alt"];
-const SKIP = "script,style,noscript,svg,.brand,.language-switcher,.notranslate,[translate='no'],[contenteditable='true']";
+const translationCache=new Map();
+const textRecords=new WeakMap();
+const attributeRecords=new WeakMap();
+const TARGETS=["placeholder","aria-label","title","alt"];
+const SKIP="script,style,noscript,svg,.brand,.language-switcher,.notranslate,[translate='no'],[contenteditable='true']";
 
 function shouldSkip(node){
-  const parent=node.parentElement;
-  return !parent || Boolean(parent.closest(SKIP));
+  return !node.parentElement || Boolean(node.parentElement.closest(SKIP));
 }
 
-async function translateValue(value, language){
+async function translateValue(value,language){
   const key=language+"\u0000"+value;
   if(translationCache.has(key)) return translationCache.get(key);
-  const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl="+encodeURIComponent(language==="zh"?"zh-CN":language)+"&dt=t&q="+encodeURIComponent(value);
+  const target=language==="zh"?"zh-CN":language;
+  const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl="+encodeURIComponent(target)+"&dt=t&q="+encodeURIComponent(value);
   const response=await fetch(url,{headers:{"Accept":"application/json"}});
   if(!response.ok) throw new Error("Translation request failed");
   const result=await response.json();
@@ -36,40 +34,23 @@ export default function SiteTranslator({lang}){
     const pendingAttributes=new WeakMap();
     const requestQueue=[];
     let runningRequests=0;
-    const queueTranslation=(value)=>new Promise((resolve,reject)=>{
-      requestQueue.push({value,resolve,reject});
-      pumpQueue();
-    });
-    const pumpQueue=()=>{
-      while(active && runningRequests<5 && requestQueue.length){
-        const task=requestQueue.shift();
-        runningRequests++;
-        translateValue(task.value,lang).then(task.resolve,task.reject).finally(()=>{
-          runningRequests--;
-          pumpQueue();
-        });
-      }
-    };
-    const pendingText=new WeakSet();
-    const pendingAttributes=new WeakMap();
-    const requestQueue=[];
-    let runningRequests=0;
-    const queueTranslation=(value)=>new Promise((resolve,reject)=>{
-      requestQueue.push({value,resolve,reject});
-      pumpQueue();
-    });
-    const pumpQueue=()=>{
-      while(active && runningRequests<5 && requestQueue.length){
-        const task=requestQueue.shift();
-        runningRequests++;
-        translateValue(task.value,lang).then(task.resolve,task.reject).finally(()=>{
-          runningRequests--;
-          pumpQueue();
-        });
-      }
-    };
 
-    const translateTextNode=(node)=>{
+    const pumpQueue=()=>{
+      while(active && runningRequests<5 && requestQueue.length){
+        const task=requestQueue.shift();
+        runningRequests++;
+        translateValue(task.value,lang).then(task.resolve,task.reject).finally(()=>{
+          runningRequests--;
+          pumpQueue();
+        });
+      }
+    };
+    const queueTranslation=value=>new Promise((resolve,reject)=>{
+      requestQueue.push({value,resolve,reject});
+      pumpQueue();
+    });
+
+    const translateTextNode=node=>{
       if(!node.isConnected || shouldSkip(node)) return;
       const current=node.nodeValue;
       if(!current || !current.trim() || current.length>1800) return;
@@ -116,14 +97,18 @@ export default function SiteTranslator({lang}){
         if(record.lang===lang) return;
         element.setAttribute(name,record.original);
       }else if(record && current!==record.translated){
-        record.original=current;record.translated=null;record.failedLang=null;
+        record.original=current;
+        record.translated=null;
+        record.failedLang=null;
       }else if(!record){
         record={original:current,translated:null,lang:null,failedLang:null};
         records.set(name,record);
       }
       if(lang==="en"){
         if(record.translated) element.setAttribute(name,record.original);
-        record.translated=null;record.lang="en";record.failedLang=null;
+        record.translated=null;
+        record.lang="en";
+        record.failedLang=null;
         return;
       }
       let pending=pendingAttributes.get(element);
@@ -133,8 +118,12 @@ export default function SiteTranslator({lang}){
       const original=record.original;
       queueTranslation(original).then(translated=>{
         if(!active || !element.isConnected || element.getAttribute(name)!==original) return;
-        record.translated=translated;record.lang=lang;element.setAttribute(name,translated);
-      }).catch(()=>{record.failedLang=lang;}).finally(()=>pending.delete(name));
+        record.translated=translated;
+        record.lang=lang;
+        element.setAttribute(name,translated);
+      }).catch(()=>{
+        record.failedLang=lang;
+      }).finally(()=>pending.delete(name));
     };
 
     const scan=()=>{
@@ -152,6 +141,7 @@ export default function SiteTranslator({lang}){
       scheduled=true;
       queueMicrotask(scan);
     };
+
     scan();
     const observer=new MutationObserver(scheduleScan);
     observer.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:TARGETS});
