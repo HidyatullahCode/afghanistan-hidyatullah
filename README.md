@@ -28,13 +28,14 @@ Put the resulting hash in `ADMIN_PASSWORD_HASH`. Never put a plain password or s
 
 This stack can be used to create a $0 preview, but it is **not a reliable production setup for a live travel business**. Free services have usage limits, may sleep or pause, and may not provide backups or uptime guarantees. Keep a separate backup of booking data and do not promise customers uninterrupted availability.
 
-### Frontend: Cloudflare Pages
-1. Import this GitHub repository into Cloudflare Pages.
-2. Set the project root/build directory to `client`.
-3. Build command: `npm run build`.
-4. Build output directory: `dist`.
-5. Add `VITE_API_URL` with the public Render API URL, without a trailing slash.
-6. Deploy. The `client/public/_redirects` file provides the SPA fallback for React Router.
+### Frontend: Vercel
+1. Import this GitHub repository into Vercel.
+2. Set the project root to `client`.
+3. Build command: `npm run build` and output directory: `dist`.
+4. Add `VITE_API_URL` with the public Render API URL, without a trailing slash (for example, `https://your-api.onrender.com`).
+5. Deploy. Ensure the Vercel production domain is included in the API's `CLIENT_ORIGIN` setting.
+
+Cloudflare Pages can also host the frontend if preferred; use `client` as the project root and the same build/output settings.
 
 ### API: Render free web service (preview/testing)
 1. Create a Web Service from this repository, using the `server` root directory.
@@ -43,15 +44,15 @@ This stack can be used to create a $0 preview, but it is **not a reliable produc
 4. Set `CLIENT_ORIGIN` to the exact Cloudflare Pages site URL.
 5. Set `DATABASE_URL` to the Neon PostgreSQL connection string.
 6. Set `JWT_SECRET` to a long random secret and `ADMIN_PASSWORD_HASH` to the bcrypt hash described above.
-7. Add other variables from `server/.env.example` only when configured.
+7. Add `RESEND_API_KEY` if using Resend for email alerts. Set `MAIL_FROM` to a sender address on a domain verified in Resend. Keep `CONTACT_EMAIL` set to the inbox that should receive enquiries. SMTP variables are an optional alternative.
 
 Render free web services sleep after 15 minutes without traffic and may take about a minute to wake. Render's free Postgres database expires after 30 days, so do not use it for this project.
 
 ### Database: Neon free PostgreSQL
 Create a PostgreSQL project on Neon and copy its connection string into Render as `DATABASE_URL`. Neon Free currently has a 1 GB storage limit per project and 100 compute-hours per month. It scales to zero when idle and has limited restore history. Check the current plan limits before launch.
 
-### Email
-Email notification variables are optional. Render free services block outbound SMTP ports 25, 465 and 587, so SMTP notifications will not work from a Render free service. Booking and contact messages should still be stored in the database; use an email provider with a supported HTTPS API if email alerts are required.
+### Email notifications
+The API supports Resend over HTTPS (recommended for Render) and SMTP as a fallback. To enable Resend, create and verify a sending domain in Resend, create an API key, then set `RESEND_API_KEY` and `MAIL_FROM` in Render. Set `MAIL_FROM` to an address on the verified domain. `CONTACT_EMAIL` is the destination inbox. Do not commit API keys. If email is not configured or a provider is unavailable, booking and contact records remain stored in PostgreSQL; email alerts are not guaranteed.
 
 ## Payments
 The payment endpoint is intentionally disabled. Do not collect or store card details in this application. Any merchant or financial account and payment-provider setup must be handled by the authorized business owner in line with provider requirements and local law.
