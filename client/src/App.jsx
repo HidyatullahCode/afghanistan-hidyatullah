@@ -91,7 +91,8 @@ function Home({lang,t}){
  ];
  const heroImage=destinations.find(d=>d.slug==="band-e-amir")?.image;
  return <div className="home-page">
-  <section className="home-hero" style={{backgroundImage:"linear-gradient(90deg,rgba(5,20,16,.88),rgba(5,20,16,.48) 58%,rgba(5,20,16,.14)),url("+heroImage+")"}}>
+  <section className="home-hero">
+   <img className="home-hero-image" src={heroImage} alt="" aria-hidden="true" fetchPriority="high" loading="eager" decoding="async" />
    <div className="container home-hero-content"><small>{c.kicker}</small><h1>{c.title}</h1><p>{c.lead}</p><div className="home-hero-actions"><Link className="home-primary-btn" to="/tours">{c.explore}<ArrowRight size={17}/></Link><a className="home-outline-btn" href="https://eafghans.com/e-visa/" target="_blank" rel="noopener noreferrer">{c.visa}<ArrowRight size={17}/></a></div><div className="home-hero-note"><span>✦</span> Afghanistan Tours <span className="home-note-divider"/> Travel information should be confirmed before departure.</div></div>
   </section>
   <section className="home-highlights"><div className="container home-highlight-grid"><div><b>01</b><span>{c.highlight1}</span></div><div><b>02</b><span>{c.highlight2}</span></div><div><b>03</b><span>{c.highlight3}</span></div></div></section>
