@@ -6,7 +6,7 @@ const copy={
 en:{
  "/":["Afghanistan Tours | Discover Afghanistan with Local Travel Guides","Explore Afghanistan tours, destination guides and cultural heritage. Discover Bamiyan, Band-e-Amir, Kabul and Herat, then send a travel enquiry."],
  "/tours":["Afghanistan Tour Packages | Private & Group Tours","Compare Afghanistan tour packages, private tours, group tour ideas, destinations and sample itineraries. Ask about current availability, inclusions and travel arrangements."],
- "/afghanistan-travel-guide":["Afghanistan Travel Guide | Places to Visit, Culture, Tours & Travel Information","Explore places to visit in Afghanistan, Kabul and Bamiyan travel guides, Band-e-Amir, Afghan culture and food, historic sites, local tour guides, visa research and tour planning information."],
+ "/afghanistan-travel-guide":["Afghanistan Travel Guide | Places to Visit, Things to Do & Tours","Explore Afghanistan tourist attractions, things to do, Kabul and Bamiyan travel guides, Band-e-Amir, Afghan culture and food, historic sites, local guides and practical travel information."],
  "/destinations":["Places to Visit in Afghanistan | Travel Destination Guides","Explore Afghanistan destination guides for Bamiyan, Band-e-Amir, Kabul, Herat, Mazar-i-Sharif and more. Learn about heritage, landscapes and local travel planning."],
  "/guides":["Tour Guides in Afghanistan | Guide & Trip Planning","Learn what to confirm when enquiring about a local guide in Afghanistan, including language, experience, itinerary, costs and arrangements."],
  "/tourism":["Afghanistan Tourism | Culture, Landscapes & Heritage","Discover Afghanistan's historic cities, cultural heritage, mountain valleys and natural landscapes. Find destination information and travel planning ideas."],
