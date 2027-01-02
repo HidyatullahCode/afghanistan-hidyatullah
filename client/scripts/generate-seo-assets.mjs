@@ -15,7 +15,7 @@ const extract=(name,field)=>{
  if(start<0)return[];
  const end=source.indexOf("];",start);
  const block=source.slice(start,end<0?undefined:end);
- const pattern=field+"\\s*:\\s*[\"']([^\"']+)[\"']";
+ const pattern=field+"\\s*:\\s*(?:\\x22|\\x27)([^\\x22\\x27]+)(?:\\x22|\\x27)";
  return [...block.matchAll(new RegExp(pattern,"g"))].map(match=>match[1]);
 };
 const routes=[...new Set([...fixed,...extract("tours","id").map(id=>"/tours/"+id),...extract("destinations","slug").map(slug=>"/destinations/"+slug)])];
