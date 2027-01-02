@@ -177,7 +177,7 @@ export default function ExtraPage({page,lang}){
   const [selectedGallery,setSelectedGallery]=React.useState("All Destinations");
  const data=(pages[lang]||pages.en)[page]||legalPages[lang]?.[page]||legalPages.en[page]||{title:"Information",intro:"",items:[]};
  const articleList=articles[lang]||articles.en;
- const isRtl=lang!=="en";
+ const isRtl=["ps","fa","ar","ur"].includes(lang);
  const bookingParams=new URLSearchParams(window.location.search);
  const selectedTour=bookingParams.get("tour")||"";
   const selectedDestination=bookingParams.get("destination")||"";
