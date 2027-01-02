@@ -1584,3 +1584,21 @@ html{width:100%;overflow-x:clip;scroll-padding-top:90px}body,#root,.app,main{wid
 .home-visa-detailed-actions{justify-content:center;gap:24px;margin-top:28px}
 .home-visa-detailed-actions .home-text-link{display:inline-flex;align-items:center;gap:8px;font-weight:700}
 @media(max-width:760px){.home-visa-detailed{padding:54px 0}.home-visa-steps{grid-template-columns:1fr;gap:11px}.home-visa-steps article{min-height:0;padding:18px}.home-visa-heading{text-align:left}.home-visa-detailed-actions{justify-content:flex-start;align-items:flex-start;flex-direction:column;gap:16px}}
+
+
+/* AATG destination, tour-type and enquiry sections on the home page */
+.home-aatg-content{background:#f5f4ee}
+.aatg-destination-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 30px}
+.aatg-destination-grid a{display:flex;flex-direction:column;gap:7px;min-height:112px;padding:18px;border:1px solid #e4e1d7;border-radius:6px;background:#fffefa;text-decoration:none;transition:transform .2s ease,border-color .2s ease}
+.aatg-destination-grid a:hover{transform:translateY(-2px);border-color:#a17d48}
+.aatg-destination-grid strong{color:var(--green);font-size:14px}
+.aatg-destination-grid span{color:#6c786f;font-size:12px;line-height:1.7}
+.aatg-reasons{margin-bottom:22px}
+.aatg-price-note{display:flex;flex-direction:column;gap:6px;margin:22px 0;padding:18px 20px;border-left:3px solid #a17d48;background:#fffefa}
+.aatg-price-note strong{color:var(--green);font-size:14px}
+.aatg-price-note span{color:#69756c;font-size:13px;line-height:1.7}
+.aatg-final-cta{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:30px;padding:24px;border-radius:7px;background:#e9eee8}
+.aatg-final-cta h3{margin:0 0 8px;font-size:22px}
+.aatg-final-cta p{margin:0}
+@media(max-width:760px){.aatg-destination-grid{grid-template-columns:1fr 1fr;gap:9px}.aatg-destination-grid a{min-height:120px;padding:14px}.aatg-final-cta{align-items:flex-start;flex-direction:column;padding:19px}}
+@media(max-width:420px){.aatg-destination-grid{grid-template-columns:1fr}.aatg-destination-grid a{min-height:0}}
