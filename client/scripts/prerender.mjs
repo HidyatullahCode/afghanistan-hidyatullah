@@ -77,6 +77,7 @@ try {
   const page = await browser.newPage();
   await page.setViewport({ width: 1440, height: 1000 });
   page.setDefaultNavigationTimeout(30000);
+  page.setDefaultTimeout(30000);
 
   let completed = 0;
   await page.goto(origin + "/", { waitUntil: "domcontentloaded" });
@@ -95,25 +96,38 @@ try {
       }, route, selectedLanguage === "en");
     }
 
-    await page.waitForFunction(
-      (locale, canonical) => {
-        const main = document.querySelector("main");
-        const canonicalLink = document.querySelector('link[rel="canonical"]');
-        return Boolean(
-          main &&
-          main.innerText.trim().length > 80 &&
-          document.documentElement.lang === locale &&
-          canonicalLink &&
-          canonicalLink.href === canonical &&
-          document.title.trim().length > 8 &&
-          ["complete", "partial"].includes(document.documentElement.dataset.translationStatus)
-        );
-      },
-      { timeout: 120000 },
-      expectedLocale,
-      expectedCanonical,
-    );
+    try {
+      await page.waitForFunction(
+        (locale, canonical) => {
+          const main = document.querySelector("main");
+          const canonicalLink = document.querySelector('link[rel="canonical"]');
+          return Boolean(
+            main &&
+            main.innerText.trim().length > 0 &&
+            document.documentElement.lang === locale &&
+            canonicalLink &&
+            canonicalLink.href === canonical &&
+            document.title.trim().length > 8
+          );
+        },
+        { timeout: 30000 },
+        expectedLocale,
+        expectedCanonical,
+      );
+    } catch (error) {
+      const state = await page.evaluate(() => ({
+        title: document.title,
+        lang: document.documentElement.lang,
+        canonical: document.querySelector('link[rel="canonical"]')?.href || null,
+        mainTextLength: document.querySelector("main")?.innerText?.trim().length || 0,
+        translationStatus: document.documentElement.dataset.translationStatus || "missing",
+      }));
+      throw new Error("Could not prepare " + route + ": " + JSON.stringify(state) + ". " + error.message);
+    }
 
+    // Give visible-text translation a short head start without making the build
+    // depend on every third-party translation request completing successfully.
+    await new Promise((resolveDelay) => setTimeout(resolveDelay, 500));
     await page.evaluate(
       () => new Promise((resolveFrame) => requestAnimationFrame(() => requestAnimationFrame(resolveFrame))),
     );
