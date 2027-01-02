@@ -109,7 +109,6 @@ function Home({lang,t}){
     <p>Journey through ancient cities, majestic mountains, and timeless traditions. Experience the untold beauty of a land where history breathes.</p>
     <div className="home-hero-actions">
      <Link className="home-primary-btn" to="/tours">Start Your Adventure <ArrowRight size={19}/></Link>
-     <a className="home-outline-btn" href="https://www.youtube.com/results?search_query=Afghanistan+travel+and+tourism" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▷</span> Watch Video</a>
      <a className="home-outline-btn" href="https://eafghans.com/e-visa/" target="_blank" rel="noopener noreferrer">♧ Apply for e-Visa</a>
     </div>
     <div className="home-visa-inline">Apply for your Afghanistan visa online — <a href="https://eafghans.com/e-visa/" target="_blank" rel="noopener noreferrer">eafghans.com/e-visa</a></div>
