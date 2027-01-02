@@ -9,7 +9,7 @@ const productionUrl=process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const raw=configuredUrl||(productionUrl?"https://"+productionUrl:"https://afghanistan-hidyatullah.vercel.app");
 const siteUrl=new URL(raw).origin.replace(/\/$/,"");
 const nl=String.fromCharCode(10);
-const fixed=["/","/tours","/destinations","/guides","/tourism","/afghanistan-travel-guide","/historical-places","/gallery","/blog","/team","/faq","/about","/contact","/book","/terms","/privacy"];
+const fixed=["/","/tours","/destinations","/guides","/tourism","/afghanistan-travel-guide","/historical-places","/gallery","/blog","/team","/faq","/about","/contact","/book","/terms","/privacy","/sitemap"];
 const extract=(name,field)=>{
  const start=source.indexOf("export const "+name);
  if(start<0)return[];
