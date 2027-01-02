@@ -1836,3 +1836,53 @@ footer{padding:34px 0 14px;border-top-width:3px}
 @media(max-width:900px){.guide-hero-panel{grid-template-columns:1fr}.guide-hero-aside{display:grid;grid-template-columns:auto 1fr;column-gap:15px;align-items:center}.guide-aside-icon{grid-row:span 2;margin:0}.guide-hero-aside p{margin:6px 0}.guide-hero-aside small{grid-column:1/-1;margin-top:12px}.guide-price-grid{grid-template-columns:1fr 1fr}.guide-price-grid article:last-child{grid-column:1/-1}.guide-team-layout{grid-template-columns:1fr 1.2fr}}
 @media(max-width:650px){.guide-hero-panel{padding:22px 18px;border-radius:13px}.guide-hero-copy h2{font-size:30px}.guide-hero-aside{display:block;padding:19px}.guide-aside-icon{margin-bottom:12px}.guide-price-grid{grid-template-columns:1fr}.guide-price-grid article:last-child{grid-column:auto}.guide-price-grid .guide-price-featured{transform:none}.guide-pricing{padding:21px 16px}.guide-team-layout{grid-template-columns:1fr}.guide-team-photo,.guide-team-photo img{min-height:210px;max-height:260px}.guide-region-grid article{min-height:0}.guide-final-cta{align-items:stretch;flex-direction:column}.guide-final-cta .gold{justify-content:center;white-space:normal}.guide-benefit-grid article:hover,.guide-region-grid article:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.guide-benefit-grid article,.guide-region-grid article,.guide-faq details{transition:none}}
+
+
+/* Afghanistan Travel Guide: search-focused editorial layout */
+.travel-guide-page{color:#263c31}
+.travel-guide-hero{padding:clamp(54px,8vw,100px) 0;background:linear-gradient(115deg,rgba(8,30,23,.96),rgba(20,53,41,.88)),url("https://upload.wikimedia.org/wikipedia/commons/e/ee/Band_Amir.jpg") center/cover;color:#fff}
+.travel-guide-hero .container{max-width:1180px}
+.travel-guide-breadcrumb{display:flex;gap:10px;align-items:center;margin-bottom:30px;color:rgba(255,255,255,.7);font-size:13px}
+.travel-guide-breadcrumb a{color:#e2c18b;text-decoration:none}
+.travel-guide-kicker{display:block;margin-bottom:13px;color:#a8844f;font-size:11px;font-weight:850;letter-spacing:.16em}
+.travel-guide-hero .travel-guide-kicker{color:#e1c18c}
+.travel-guide-hero h1{max-width:920px;margin:0 0 20px;color:#fff;font-family:Georgia,serif;font-size:clamp(34px,5.4vw,62px);line-height:1.1;letter-spacing:-.025em}
+.travel-guide-lead{max-width:790px;color:rgba(255,255,255,.86);font-size:clamp(16px,1.5vw,19px);line-height:1.85}
+.travel-guide-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:28px}
+.travel-guide-actions .home-outline-btn{display:inline-flex;align-items:center;gap:10px}
+.travel-guide-reading{max-width:900px}
+.travel-guide-intro{padding:55px 0 35px}
+.travel-guide-intro h2,.travel-guide-heading h2,.travel-guide-reading h2{margin:0 0 16px;color:#294638;font-family:Georgia,serif;font-size:clamp(27px,3.5vw,39px);line-height:1.2}
+.travel-guide-page p{font-size:15px;line-height:1.9}
+.travel-guide-intro p:last-child{padding:17px 20px;border-left:3px solid #b28e56;background:#f6f5ef;color:#4d5e52}
+.travel-guide-places,.travel-guide-topics{padding:55px 0}
+.travel-guide-places{background:#f7f7f2}
+.travel-guide-heading{max-width:780px;margin-bottom:27px}
+.travel-guide-place-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.travel-guide-place-grid article{display:flex;gap:18px;min-width:0;padding:22px;border:1px solid #e7e7df;border-radius:12px;background:#fff;transition:transform .2s ease,box-shadow .2s ease}
+.travel-guide-place-grid article:hover{transform:translateY(-3px);box-shadow:0 12px 25px rgba(25,47,35,.07)}
+.travel-guide-number{flex:0 0 38px;color:#b18a50;font-family:Georgia,serif;font-size:23px}
+.travel-guide-place-grid h3,.travel-guide-topic-grid h3{margin:0 0 8px;color:#294638;font-size:18px}
+.travel-guide-place-grid p,.travel-guide-topic-grid p{margin:0 0 13px;color:#647168;font-size:13px;line-height:1.8}
+.travel-guide-place-grid a,.travel-guide-topic-grid a,.travel-guide-faq a{display:inline-flex;align-items:center;gap:7px;color:#8a6a3d;font-size:13px;font-weight:750;text-decoration:none}
+.travel-guide-topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.travel-guide-topic-grid article{padding:25px;border:1px solid #e8e6dd;border-radius:13px;background:#fff}
+.travel-guide-topic-grid article>svg{width:27px;height:27px;margin-bottom:18px;color:#9c7b4b}
+.travel-guide-tour-types{padding:55px 0;background:#f6f5ef}
+.travel-guide-tour-links{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.travel-guide-tour-links a{padding:11px 15px;border:1px solid #ddd6c7;border-radius:30px;background:#fff;color:#365341;font-size:13px;font-weight:700;text-decoration:none}
+.travel-guide-tour-links a:hover{border-color:#a88a5b;background:#fdfbf6}
+.travel-guide-faq{padding:55px 0}
+.travel-guide-faq details{margin:10px 0;padding:0 18px;border:1px solid #e5e5dd;border-radius:10px;background:#fff}
+.travel-guide-faq summary{padding:17px 0;color:#294638;font-weight:750;cursor:pointer}
+.travel-guide-faq details p{margin:0 0 16px;color:#647168}
+.travel-guide-faq details a{margin:0 0 17px}
+.travel-guide-final{padding:38px 0;background:#263f33;color:#fff}
+.travel-guide-final .container{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.travel-guide-final .travel-guide-kicker{color:#dfc18f}
+.travel-guide-final h2{margin:0 0 9px;color:#fff;font-family:Georgia,serif;font-size:clamp(25px,3vw,35px)}
+.travel-guide-final p{max-width:680px;margin:0;color:rgba(255,255,255,.8)}
+.travel-guide-final .container>div:last-child{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:850px){.travel-guide-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.travel-guide-final .container{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.travel-guide-hero{padding:48px 0}.travel-guide-hero h1{font-size:34px}.travel-guide-actions{align-items:stretch;flex-direction:column}.travel-guide-actions>*{justify-content:center}.travel-guide-place-grid,.travel-guide-topic-grid{grid-template-columns:1fr}.travel-guide-place-grid article{padding:18px}.travel-guide-intro,.travel-guide-places,.travel-guide-topics,.travel-guide-tour-types,.travel-guide-faq{padding:38px 0}.travel-guide-final .container>div:last-child{width:100%;flex-direction:column}.travel-guide-final .container>div:last-child>*{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.travel-guide-place-grid article{transition:none}}
