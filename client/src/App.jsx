@@ -113,9 +113,11 @@ function Home({lang,t}){
     </div>
     <div className="home-visa-inline">Apply for your Afghanistan visa online — <a href="https://eafghans.com/e-visa/" target="_blank" rel="noopener noreferrer">eafghans.com/e-visa</a></div>
     <div className="home-operator-badge"><span>✦</span><strong>Licensed Tour Operator — <b>ATO-KBL-478</b></strong><span>✦</span></div>
+    <div className="home-scroll-label">SCROLL</div>
+    <div className="home-highlights"><div className="home-highlight-grid"><div><b>34</b><span>Provinces</span></div><div><b>5000+</b><span>Years of History</span></div><div><b>100+</b><span>Historic Sites</span></div></div></div>
    </div>
   </section>
-  <section className="home-highlights"><div className="container home-highlight-grid"><div><b>34</b><span>Provinces</span></div><div><b>5000+</b><span>Years of History</span></div><div><b>100+</b><span>Historic &amp; Cultural Sites</span></div></div></section>
+  
   <section className="section home-destinations"><div className="container"><div className="home-section-heading"><div><small>AFGHANISTAN / DESTINATIONS</small><h2>{c.destinations}</h2><p>{c.destLead}</p></div><Link className="home-text-link" to="/destinations">{c.allTours} <ArrowRight size={16}/></Link></div><div className="home-destination-grid">{featured.map((d,i)=><Link className={"home-destination-card home-destination-"+i} to={"/destinations/"+d.slug} key={d.slug}><img src={d.image} alt={d.name} loading="lazy" decoding="async"/><span>{d.name}</span><b>{c.discover} <ArrowRight size={15}/></b></Link>)}</div></div></section>
   <section className="home-experiences"><div className="container"><div className="home-section-heading"><div><small>TRAVEL INSPIRATION</small><h2>{c.experiences}</h2><p>{c.experienceLead}</p></div></div><div className="home-experience-grid">{experiences.map((item,i)=><article className="home-experience-card" key={item.title}><img src={item.image} alt={item.title} loading="lazy" decoding="async"/><div><span>0{i+1}</span><h3>{item.title}</h3><p>{item.text}</p></div></article>)}</div></div></section>
   <section className="section home-tours"><div className="container"><div className="home-section-heading"><div><small>CURATED JOURNEYS</small><h2>{c.tours}</h2><p>{c.tourLead}</p></div><Link className="home-text-link" to="/tours">{c.allTours} <ArrowRight size={16}/></Link></div><div className="cards">{tours.slice(0,3).map(tour=><Card key={tour.id} tour={tour} lang={lang} t={t}/>)}</div></div></section>
