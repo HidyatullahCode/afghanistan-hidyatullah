@@ -1,3 +1,6 @@
+import {useEffect} from "react";
+import {useLocation} from "react-router-dom";
+import {tours,destinations} from "./data.js";
 import {SEO_COPY,SEO_LANGUAGES} from "./localized-seo.js";
 const copy={
 en:{
