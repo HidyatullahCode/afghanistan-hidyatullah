@@ -2283,3 +2283,22 @@ input,select,textarea,button{max-width:100%}
   width:auto;
   height:auto;
 }
+
+
+/* Refined traveler-story cards: replace the pale white outline with a warm, subtle gold edge. */
+.home-reviews .review-card{
+  border:1px solid rgba(227,180,111,.34);
+  background:rgba(12,29,58,.24);
+  box-shadow:0 10px 28px rgba(7,20,48,.16),inset 0 1px 0 rgba(227,180,111,.08);
+  transition:border-color .25s ease,background .25s ease,transform .25s ease,box-shadow .25s ease;
+}
+.home-reviews .review-card:hover{
+  border-color:rgba(227,180,111,.68);
+  background:rgba(12,29,58,.34);
+  box-shadow:0 15px 34px rgba(7,20,48,.22);
+  transform:translateY(-3px);
+}
+.home-reviews .review-avatar{
+  background:#e3b46f;
+  color:#203b73;
+}
