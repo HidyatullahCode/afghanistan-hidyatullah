@@ -1,3 +1,4 @@
+import {SEO_COPY,SEO_LANGUAGES} from "./localized-seo.js";
 const copy={
 en:{
  "/":["Afghanistan Tours | Discover Afghanistan with Local Travel Guides","Explore Afghanistan tours, destination guides and cultural heritage. Discover Bamiyan, Band-e-Amir, Kabul and Herat, then send a travel enquiry."],
@@ -93,14 +94,17 @@ export default function SEO({lang="en"}){
  useEffect(()=>{
   const language=SUPPORTED.includes(lang)?lang:"en";
   const locale=LOCALES[language];
-  const path=normalizedPath(pathname);
+  const rawPath=normalizedPath(pathname);
+  const rawSegments=rawPath.split("/").filter(Boolean);
+  const path=SEO_LANGUAGES.includes(rawSegments[0])?normalizedPath("/"+rawSegments.slice(1).join("/")):rawPath;
   const segments=path.split("/").filter(Boolean);
+  const localizedUrl=(code,route)=>ORIGIN+(code==="en"?(route==="/"?"/":route):"/"+code+(route==="/"?"/":route));
   const tour=segments[0]==="tours"&&segments[1]?tours.find(item=>item.id===segments[1]):null;
   const place=segments[0]==="destinations"&&segments[1]?destinations.find(item=>item.slug===segments[1]):null;
   const isAdmin=path==="/admin";
   const isDetail=(segments[0]==="tours"&&segments.length===2&&Boolean(tour))||(segments[0]==="destinations"&&segments.length===2&&Boolean(place));
   const isKnown=KNOWN_STATIC_ROUTES.has(path)||isDetail;
-  let [title,description]=(copy[language]||copy.en)[path]||(defaults[language]||defaults.en);
+  let [title,description]=SEO_COPY[language]?.[path]||SEO_COPY.en[path]||(copy[language]||copy.en)[path]||(defaults[language]||defaults.en);
   if(segments[0]==="tours"&&segments.length===2){
    title=tour?(tour.title?.[language]||tour.title?.en)+" | "+(language==="ps"?"د افغانستان سفر":language==="fa"?"تور افغانستان":"Afghanistan Tour"):"Afghanistan Tour Not Found";
    description=tour?(tour.description?.[language]||tour.description?.en)+" "+(language==="ps"?"د نېټو او ترتیباتو په اړه پوښتنه وکړئ.":language==="fa"?"د تاریخ و ترتیبات سفر پرسش کنید.":"Enquire about dates, inclusions and travel arrangements."):"This tour could not be found. Browse our Afghanistan tour ideas and destination guides.";
@@ -109,7 +113,7 @@ export default function SEO({lang="en"}){
    description=place?(place.description?.[language]||place.description?.en):"This destination could not be found. Explore our Afghanistan destination guides.";
   }
   description=cleanDescription(description);
-  const canonical=ORIGIN+(path==="/"?"/":path);
+  const canonical=localizedUrl(language,path);
   const shareImage=tour?.image||place?.image||FALLBACK_IMAGE;
   const imageAlt=tour?(tour.title?.[language]||tour.title?.en):place?place.name+" in Afghanistan":"Afghanistan landscapes, cultural heritage and travel destinations";
   document.title=title;
@@ -139,6 +143,9 @@ export default function SEO({lang="en"}){
   setMeta("twitter:image",shareImage);
   setMeta("twitter:image:alt",imageAlt);
   setLink("canonical",canonical);
+  document.head.querySelectorAll("link[data-site-hreflang]").forEach(node=>node.remove());
+  SEO_LANGUAGES.forEach(code=>{const link=document.createElement("link");link.rel="alternate";link.hreflang=({en:"en",ps:"ps-AF",fa:"fa-AF",ru:"ru",de:"de",nl:"nl",ar:"ar",fr:"fr",zh:"zh-CN",ur:"ur-PK"})[code];link.href=localizedUrl(code,path);link.setAttribute("data-site-hreflang","true");document.head.appendChild(link);});
+  const defaultAlternate=document.createElement("link");defaultAlternate.rel="alternate";defaultAlternate.hreflang="x-default";defaultAlternate.href=localizedUrl("en",path);defaultAlternate.setAttribute("data-site-hreflang","true");document.head.appendChild(defaultAlternate);
 
   const graph={"@context":"https://schema.org","@graph":[
    {"@type":"Organization","@id":ORGANIZATION_ID,"name":"Afghanistan Tours","url":ORIGIN,"description":"Afghanistan destination information, travel guides and tour enquiry support.","areaServed":{"@type":"Country","name":"Afghanistan"},"knowsAbout":["Afghanistan travel information","Afghanistan destinations","Afghan cultural heritage","Bamiyan","Band-e-Amir","Kabul","Herat","Afghanistan tour planning"],"image":shareImage,"email":"hidyatullah602@gmail.com","telephone":"+93770808269","address":{"@type":"PostalAddress","streetAddress":"Shahr-e-Naw, Ansari Square","addressLocality":"Kabul","addressCountry":"AF"},"contactPoint":{"@type":"ContactPoint","contactType":"customer enquiries","email":"hidyatullah602@gmail.com","telephone":"+93770808269","availableLanguage":["English","Pashto","Dari","Russian","German","Dutch","Arabic","French","Chinese","Urdu"]}},
@@ -156,13 +163,13 @@ export default function SEO({lang="en"}){
   }
   if(path==="/destinations"||path==="/tours"){
    const collection=path==="/destinations"?destinations:tours;
-   graph["@graph"].push({"@type":"ItemList","@id":canonical+"#list","name":path==="/destinations"?"Afghanistan travel destinations":"Afghanistan tour ideas","numberOfItems":collection.length,"itemListOrder":"https://schema.org/ItemListOrderAscending","itemListElement":collection.map((item,index)=>({"@type":"ListItem","position":index+1,"name":path==="/destinations"?item.name:(item.title?.[language]||item.title?.en),"url":ORIGIN+(path==="/destinations"?"/destinations/"+item.slug:"/tours/"+item.id)}))});
+   graph["@graph"].push({"@type":"ItemList","@id":canonical+"#list","name":path==="/destinations"?"Afghanistan travel destinations":"Afghanistan tour ideas","numberOfItems":collection.length,"itemListOrder":"https://schema.org/ItemListOrderAscending","itemListElement":collection.map((item,index)=>({"@type":"ListItem","position":index+1,"name":path==="/destinations"?item.name:(item.title?.[language]||item.title?.en),"url":localizedUrl(language,path==="/destinations"?"/destinations/"+item.slug:"/tours/"+item.id)}))});
   }
   if(path!=="/"){
-   const crumbs=[{"@type":"ListItem","position":1,"name":"Home","item":ORIGIN+"/"}];
+   const crumbs=[{"@type":"ListItem","position":1,"name":"Home","item":localizedUrl(language,"/")}];
    if(segments.length===2){
     const parent=segments[0]==="tours"?"Tours":"Destinations";
-    crumbs.push({"@type":"ListItem","position":2,"name":parent,"item":ORIGIN+"/"+segments[0]});
+    crumbs.push({"@type":"ListItem","position":2,"name":parent,"item":localizedUrl(language,"/"+segments[0])});
     crumbs.push({"@type":"ListItem","position":3,"name":tour?(tour.title?.[language]||tour.title?.en):place?.name||title,"item":canonical});
    }else{
     crumbs.push({"@type":"ListItem","position":2,"name":title,"item":canonical});
