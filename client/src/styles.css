@@ -1890,3 +1890,77 @@ footer{padding:34px 0 14px;border-top-width:3px}
 
 /* Accessible fallback while a route chunk loads */
 .route-loading{min-height:45vh;display:grid;place-items:center;padding:40px 20px;color:#355344;font-size:15px;font-weight:700}
+
+
+/* Modern, visual tour-guide landing page refresh */
+.guide-page-content{gap:clamp(30px,4vw,52px);padding:4px 0 36px}
+.guide-page-content h2{font-family:"DM Sans",Arial,sans-serif;font-weight:800;letter-spacing:-.045em}
+.guide-page-content p{font-size:14px;line-height:1.8}
+.guide-section-kicker{font-size:10px;letter-spacing:.17em}
+.guide-hero-panel{position:relative;isolation:isolate;overflow:hidden;min-height:470px;grid-template-columns:minmax(0,1.45fr) minmax(240px,.65fr);gap:clamp(22px,4vw,44px);padding:clamp(28px,5vw,58px);border:0;border-radius:22px;background:linear-gradient(90deg,rgba(8,25,20,.94) 0%,rgba(10,34,26,.82) 58%,rgba(10,34,26,.52) 100%),url("https://upload.wikimedia.org/wikipedia/commons/e/ee/Band_Amir.jpg") center/cover;color:#fff;box-shadow:0 22px 55px rgba(13,38,29,.16)}
+.guide-hero-copy,.guide-hero-aside{position:relative;z-index:1}
+.guide-hero-copy .guide-section-kicker{color:#e2c18c}
+.guide-hero-copy h2{max-width:700px;color:#fff;font-size:clamp(34px,4.6vw,58px);line-height:1.07;letter-spacing:-.05em}
+.guide-hero-copy>p{max-width:700px;color:rgba(255,255,255,.86);font-size:14px;line-height:1.8}
+.guide-hero-languages{border-left:3px solid #d6b477;background:rgba(255,255,255,.1);color:#fff!important}
+.guide-hero-aside{align-self:center;padding:26px;border:1px solid rgba(255,255,255,.24);border-radius:18px;background:rgba(9,27,21,.72);box-shadow:0 16px 36px rgba(0,0,0,.16);backdrop-filter:blur(12px)}
+.guide-aside-icon{background:rgba(220,190,139,.16);color:#e4c58e}
+.guide-hero-aside strong{color:#fff;font-family:"DM Sans",Arial,sans-serif;font-size:21px;font-weight:800}
+.guide-hero-aside p{color:rgba(255,255,255,.78)}
+.guide-hero-aside small{border-color:rgba(255,255,255,.2);color:#e3c58f}
+.guide-cta-row{gap:12px}
+.guide-cta-row .gold{border-radius:8px;padding:14px 18px;background:#d8b77e;color:#172b22;font-size:13px;box-shadow:0 8px 20px rgba(0,0,0,.12);transition:transform .2s ease,background .2s ease}
+.guide-cta-row .gold:hover{transform:translateY(-2px);background:#edcf98}
+.guide-secondary-link{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding:9px 0}
+.guide-definition{max-width:none;padding:clamp(24px,4vw,42px);border:1px solid #e8e9e2;border-radius:18px;background:#fff;box-shadow:0 12px 34px rgba(22,45,35,.045)}
+.guide-definition h2{font-size:clamp(27px,3.2vw,38px)}
+.guide-definition>p{max-width:1000px}
+.guide-important-note{border:0;border-left:4px solid #b58d50;border-radius:0 10px 10px 0;background:#f5f2e9}
+.guide-pricing{border:0;border-radius:20px;background:#f0f3ef}
+.guide-pricing h2,.guide-benefits h2,.guide-regions h2,.guide-faq h2{font-size:clamp(28px,3.4vw,40px)}
+.guide-price-grid{gap:18px}
+.guide-price-grid article{min-height:100%;padding:26px;border:1px solid #e4e9e2;border-radius:16px;box-shadow:0 12px 28px rgba(21,47,34,.055);transition:transform .2s ease,box-shadow .2s ease}
+.guide-price-grid article:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(21,47,34,.1)}
+.guide-price-grid .guide-price-featured{border:1px solid #c7a56e;transform:translateY(-7px);background:#fffdf8}
+.guide-price-grid .guide-price-featured:hover{transform:translateY(-10px)}
+.guide-price{font-size:clamp(29px,3vw,38px);letter-spacing:-.04em}
+.guide-price-footnote{border:0;border-left:3px solid #b18a4e;border-radius:0 9px 9px 0}
+.guide-why{max-width:900px;padding:8px 0}
+.guide-benefit-grid{gap:14px}
+.guide-benefit-grid article{padding:23px;border:1px solid #e7eae3;border-radius:15px;background:linear-gradient(150deg,#fff,#f8faf7);box-shadow:0 10px 26px rgba(25,47,35,.045)}
+.guide-benefit-grid article>span{width:40px;height:40px;border-radius:12px;background:#edf2ec;color:#45654f;font-size:11px}
+.guide-benefit-grid h3,.guide-region-grid h3{font-family:"DM Sans",Arial,sans-serif;font-weight:800;letter-spacing:-.02em}
+.guide-team-panel{padding:clamp(20px,3.5vw,38px);border:0;border-radius:20px;background:#f0f3ef}
+.guide-team-layout{grid-template-columns:minmax(260px,.9fr) minmax(0,1.2fr);gap:clamp(22px,4vw,42px)}
+.guide-team-photo{min-height:390px;border-radius:16px}
+.guide-team-photo img{min-height:390px}
+.guide-team-layout h2{font-size:clamp(28px,3.2vw,40px)}
+.guide-team-layout ul{display:grid;grid-template-columns:1fr 1fr;gap:7px 18px;padding-left:18px}
+.guide-team-layout li{font-size:13px;line-height:1.65;color:#52665a}
+.guide-team-layout .guide-secondary-link{color:#365744;border-color:#9cae9f}
+.guide-region-grid{gap:14px}
+.guide-region-grid article{min-height:220px;padding:23px;border:1px solid #e7eae3;border-radius:15px;background:#fff;box-shadow:0 9px 24px rgba(25,47,35,.04)}
+.guide-region-number{color:#9c7946}
+.guide-region-grid a{color:#365744;font-weight:800}
+.guide-faq details{margin:9px 0;border:1px solid #e7eae3;border-radius:12px;box-shadow:0 5px 16px rgba(25,47,35,.025)}
+.guide-faq summary{font-family:"DM Sans",Arial,sans-serif;font-size:14px;font-weight:800}
+.guide-final-cta{padding:clamp(25px,4vw,42px);border-radius:20px;background:linear-gradient(115deg,#173b2e,#294d3d);box-shadow:0 16px 34px rgba(20,53,39,.14)}
+.guide-final-cta h2{font-family:"DM Sans",Arial,sans-serif;font-size:clamp(27px,3.2vw,38px);letter-spacing:-.04em}
+@media(max-width:900px){.guide-team-layout{grid-template-columns:1fr 1fr}.guide-team-photo,.guide-team-photo img{min-height:310px}}
+@media(max-width:650px){
+ .guide-page-content{gap:30px;padding-top:0}
+ .guide-hero-panel{min-height:0;grid-template-columns:1fr;padding:25px 20px;border-radius:16px;background:linear-gradient(180deg,rgba(8,25,20,.91),rgba(10,34,26,.88)),url("https://upload.wikimedia.org/wikipedia/commons/e/ee/Band_Amir.jpg") center/cover}
+ .guide-hero-copy h2{font-size:clamp(32px,9vw,42px)}
+ .guide-hero-copy>p{font-size:13px}
+ .guide-hero-aside{padding:19px}
+ .guide-definition{padding:23px 19px}
+ .guide-price-grid article{padding:22px}
+ .guide-price-grid .guide-price-featured,.guide-price-grid .guide-price-featured:hover{transform:none}
+ .guide-team-layout{grid-template-columns:1fr}
+ .guide-team-photo,.guide-team-photo img{min-height:220px;max-height:270px}
+ .guide-team-layout ul{grid-template-columns:1fr}
+ .guide-benefit-grid,.guide-region-grid{grid-template-columns:1fr}
+ .guide-region-grid article{min-height:0}
+ .guide-final-cta{padding:25px 20px}
+}
+@media(prefers-reduced-motion:reduce){.guide-price-grid article,.guide-cta-row .gold{transition:none}}
