@@ -1508,3 +1508,28 @@ html{width:100%;overflow-x:clip;scroll-padding-top:90px}body,#root,.app,main{wid
 @media(max-width:420px){.container{width:calc(100% - 28px)}.brand{font-size:9px;letter-spacing:.7px;gap:5px}.brand-flag{width:30px;height:30px;flex-basis:30px}.brand small{font-size:5.5px;letter-spacing:.7px}.nav-actions{gap:5px}.lang{max-width:90px;padding:5px}.lang select{width:59px;max-width:59px;font-size:9px}.nav-book{padding:9px 7px;font-size:8px}.nav-book svg{width:12px}.mobile{width:34px;height:34px;flex-basis:34px}.hero{min-height:520px;padding:58px 0}.hero h1{font-size:clamp(39px,11vw,49px)}.hero p{font-size:12px}.places{gap:8px}.places article{height:155px}.places b{font-size:15px}.gallery-grid{gap:8px}.gallery-grid article{height:145px}.footer-columns{gap:22px 12px}.footer-column h3{font-size:13px}.footer-column a{font-size:11px}.stats{gap:9px}.stats article{padding:14px}.stats strong{font-size:29px}.destination-card>div{padding:16px}}
 @media(orientation:landscape) and (max-height:520px) and (max-width:900px){.hero{min-height:430px;padding:45px 0}.destination-hero{min-height:400px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Header top row: brand stays at the upper-left, language and booking at upper-right */
+@media (min-width:1100px){
+  .nav-shell{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:center;
+    gap:0;
+  }
+  .nav-top{
+    width:100%;
+    min-height:82px;
+    flex:0 0 auto;
+  }
+  .nav-actions{margin-left:auto}
+  .links{
+    width:100%;
+    flex:0 0 auto;
+    justify-content:center;
+    padding:10px 0 13px;
+    border-top:1px solid var(--line);
+  }
+}
