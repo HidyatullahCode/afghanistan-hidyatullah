@@ -109,7 +109,7 @@ export default function SEO({lang="en"}){
    description=place?(place.description?.[language]||place.description?.en):"This destination could not be found. Explore our Afghanistan destination guides.";
   }
   description=cleanDescription(description);
-  const canonical=ORIGIN+path;
+  const canonical=ORIGIN+(path==="/"?"/":path);
   const shareImage=tour?.image||place?.image||FALLBACK_IMAGE;
   const imageAlt=tour?(tour.title?.[language]||tour.title?.en):place?place.name+" in Afghanistan":"Afghanistan landscapes, cultural heritage and travel destinations";
   document.title=title;
@@ -141,7 +141,7 @@ export default function SEO({lang="en"}){
   setLink("canonical",canonical);
 
   const graph={"@context":"https://schema.org","@graph":[
-   {"@type":"Organization","@id":ORGANIZATION_ID,"name":"Afghanistan Tours","url":ORIGIN,"description":"Afghanistan destination information, travel guides and tour enquiry support.","image":shareImage,"email":"hidyatullah602@gmail.com","telephone":"+93770808269","address":{"@type":"PostalAddress","streetAddress":"Shahr-e-Naw, Ansari Square","addressLocality":"Kabul","addressCountry":"AF"},"contactPoint":{"@type":"ContactPoint","contactType":"customer enquiries","email":"hidyatullah602@gmail.com","telephone":"+93770808269","availableLanguage":["English","Pashto","Dari","Russian","German","Dutch","Arabic","French","Chinese","Urdu"]}},
+   {"@type":"Organization","@id":ORGANIZATION_ID,"name":"Afghanistan Tours","url":ORIGIN,"description":"Afghanistan destination information, travel guides and tour enquiry support.","areaServed":{"@type":"Country","name":"Afghanistan"},"knowsAbout":["Afghanistan travel information","Afghanistan destinations","Afghan cultural heritage","Bamiyan","Band-e-Amir","Kabul","Herat","Afghanistan tour planning"],"image":shareImage,"email":"hidyatullah602@gmail.com","telephone":"+93770808269","address":{"@type":"PostalAddress","streetAddress":"Shahr-e-Naw, Ansari Square","addressLocality":"Kabul","addressCountry":"AF"},"contactPoint":{"@type":"ContactPoint","contactType":"customer enquiries","email":"hidyatullah602@gmail.com","telephone":"+93770808269","availableLanguage":["English","Pashto","Dari","Russian","German","Dutch","Arabic","French","Chinese","Urdu"]}},
    {"@type":"WebSite","@id":WEBSITE_ID,"url":ORIGIN,"name":"Afghanistan Tours","inLanguage":SUPPORTED.map(code=>LOCALES[code]),"publisher":{"@id":ORGANIZATION_ID}},
    {"@type":"WebPage","@id":canonical+"#webpage","url":canonical,"name":title,"description":description,"isPartOf":{"@id":WEBSITE_ID},"inLanguage":locale,"primaryImageOfPage":{"@type":"ImageObject","url":shareImage,"caption":imageAlt}}
   ]};
