@@ -239,3 +239,73 @@ select {
     display: none;
   }
 }
+
+
+/* Accessibility-focused navigation and site-wide readability upgrade. */
+html { font-size: 16px; }
+body { font-size: 17px; line-height: 1.7; }
+p { font-size: 16px; line-height: 1.85; }
+button, input, textarea, select { font-size: 16px; }
+.contact label, .admin label { font-size: 15px; }
+.contact input, .contact textarea, .contact select, .admin input { font-size: 16px; }
+.footer-column h3 { font-size: 16px; }
+.footer-column a, .footer-contact a, .footer-address, .footer-contact,
+.footer-brand > p, .footer-app p, .payment-intro { font-size: 14px; line-height: 1.8; }
+.copy { font-size: 13px; }
+.card p, .extra-card p, .home-visa-steps p, .home-seo-services span,
+.aatg-price-note span { font-size: 15px; line-height: 1.8; }
+.card small, .card b, .destination-card span { font-size: 14px; }
+
+header .links a,
+header .links a.active,
+header .more-menu summary {
+  font-size: clamp(12px, .98vw, 15px);
+  font-weight: 700;
+  line-height: 1.35;
+  padding: 11px 5px;
+  letter-spacing: 0;
+}
+header .links { gap: clamp(5px, .7vw, 12px); }
+header .nav-book { font-size: 13px; padding: 12px 14px; }
+header .lang select { font-size: 13px; min-height: 34px; }
+header .brand { font-size: 12px; }
+header .brand small { font-size: 9px; letter-spacing: 1.2px; }
+
+@media (min-width: 1100px) {
+  header .nav-shell { min-height: 88px; gap: clamp(8px, 1vw, 16px); }
+  header .links a,
+  header .links a.active { font-size: clamp(12px, .98vw, 15px); padding: 12px 4px; }
+  header .nav-book { font-size: 13px; padding: 12px 13px; }
+  header .lang select { font-size: 12px; }
+}
+@media (max-width: 1099px) {
+  header .links a,
+  header .links a.active,
+  header .more-menu summary { font-size: 16px; padding: 12px 8px; }
+}
+@media (max-width: 620px) {
+  header { min-height: 70px; }
+  header .links { gap: 5px; padding: 16px 22px 22px; }
+  header .links a,
+  header .links a.active,
+  header .more-menu summary {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 10px;
+    font-size: 18px;
+    line-height: 1.4;
+    border-bottom: 1px solid #e8e5dc;
+  }
+  header .links a.active:after { display: none; }
+  header .nav-book { min-height: 44px; font-size: 14px; }
+  header .lang select { font-size: 13px; }
+  body { font-size: 16px; }
+  p, .hero p, .intro p, .about p, .section p { font-size: 16px; }
+  .footer-column a, .footer-contact a, .footer-address, .footer-contact { font-size: 14px; }
+  .copy { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
