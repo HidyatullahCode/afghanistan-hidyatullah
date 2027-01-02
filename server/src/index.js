@@ -125,6 +125,8 @@ function auth(req, res, next) {
   try {
     const payload = jwt.verify(match[1], process.env.JWT_SECRET, {
       algorithms: ["HS256"],
+      issuer: "afghanistan-tours-api",
+      audience: "afghanistan-tours-admin",
     });
     if (payload.role !== "admin") {
       return res.status(403).json({ error: "Administrator access required." });
