@@ -1672,3 +1672,7 @@ footer{padding:34px 0 14px;border-top-width:3px}
 .destination-image-credit a:hover{color:#e7c27c}
 .destination-image-credit a:focus-visible{outline:2px solid #d6ad64;outline-offset:3px;border-radius:2px}
 .destination-detail-image-credit{margin:13px 0 18px}
+
+.destination-directory-content .destination-image-credit{color:#68756d}
+.destination-directory-content .destination-image-credit a{text-decoration-color:rgba(104,117,109,.45)}
+.destination-directory-content .destination-image-credit a:hover{color:#987746}
