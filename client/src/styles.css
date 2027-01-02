@@ -2013,3 +2013,22 @@ footer{padding:34px 0 14px;border-top-width:3px}
 @media(max-width:900px){.guide-city-style .guide-region-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
 @media(max-width:600px){.guide-city-style{padding:42px 0 48px}.guide-city-heading{margin-bottom:28px}.guide-city-heading h2{font-size:clamp(29px,8vw,38px)}.guide-city-heading p{font-size:15px}.guide-city-style .guide-region-grid{width:calc(100% - 32px);grid-template-columns:1fr;gap:14px}.guide-city-style .guide-region-grid article{padding:23px 19px;border-radius:14px}.guide-city-style .guide-region-grid article h3{gap:13px;margin-bottom:12px;font-size:21px}.guide-city-style .guide-region-grid article p{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.guide-city-style .guide-region-grid article{transition:none}}
+
+/* Newsletter strip inspired by the supplied footer reference */
+footer{background:#171a29;color:#e9eaf0}
+.newsletter-bar{border-bottom:1px solid rgba(220,224,238,.12);padding:18px 0 70px}
+.newsletter-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:42px}
+.newsletter-copy h2{font:600 34px/1.15 "Playfair Display",Georgia,serif;color:#f5f2ec;margin:0 0 12px;letter-spacing:-.7px}
+.newsletter-copy p{font-size:15px;line-height:1.55;color:#aeb2c0;margin:0;max-width:570px}
+.newsletter-form{display:flex;align-items:center;gap:18px;width:min(590px,52%);margin-top:21px}
+.newsletter-form input{height:60px;min-width:0;flex:1;padding:0 19px;border:1px solid #505363;border-radius:15px;background:#2b2e3d;color:#f5f5f7;font:inherit;font-size:15px;outline:none;transition:border-color .2s,box-shadow .2s}
+.newsletter-form input::placeholder{color:#d0d1d8}
+.newsletter-form input:focus{border-color:#c87850;box-shadow:0 0 0 3px rgba(200,120,80,.16)}
+.newsletter-form button{height:60px;padding:0 23px;border:0;border-radius:14px;background:#c36e49;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:17px;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .2s,transform .2s}
+.newsletter-form button:hover{background:#d17b55;transform:translateY(-2px)}
+.footer-top{padding-top:120px}
+footer .footer-column h3{color:#f1f0ed}
+footer .footer-column a,footer .footer-brand p,footer .footer-address,footer .footer-contact a{color:#aeb2c0}
+footer .copy{border-color:rgba(220,224,238,.12)}
+@media(max-width:760px){.newsletter-bar{padding:30px 0 42px}.newsletter-inner{flex-direction:column;gap:20px}.newsletter-copy h2{font-size:30px}.newsletter-copy p{font-size:14px}.newsletter-form{width:100%;margin-top:0;gap:10px}.newsletter-form input,.newsletter-form button{height:54px}.newsletter-form button{padding:0 16px;gap:9px}.footer-top{padding-top:55px}.newsletter-break{display:none}}
+@media(max-width:390px){.newsletter-form{flex-direction:column;align-items:stretch}.newsletter-form button{width:100%}}
