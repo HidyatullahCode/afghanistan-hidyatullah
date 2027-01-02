@@ -2273,3 +2273,13 @@ input,select,textarea,button{max-width:100%}
  .home-highlight-grid span{font-size:10px}
  .footer-columns{grid-template-columns:1fr}
 }
+
+
+/* The traveler-stories intro is a section heading, not a sticky site header. */
+.home-reviews-intro{
+  position:static!important;
+  top:auto!important;
+  z-index:auto!important;
+  width:auto;
+  height:auto;
+}
