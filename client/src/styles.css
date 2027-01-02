@@ -2073,3 +2073,12 @@ footer .copy{border-color:rgba(220,224,238,.12)}
     background:rgba(255,205,35,.14)!important;
   }
 }
+
+
+/* Align newsletter email field at the upper-right of the footer strip */
+.newsletter-inner{align-items:center}
+.newsletter-form{margin-top:0;margin-left:auto;align-self:flex-start}
+@media(max-width:760px){
+  .newsletter-inner{align-items:stretch}
+  .newsletter-form{margin-left:0;align-self:stretch}
+}
